@@ -1598,3 +1598,9 @@ html {
   touch-action: auto;
   -ms-touch-action: auto;
 }
+
+@media screen and (max-width: 767px) {
+  body {
+    max-height: 80%;
+  }
+}
