@@ -1,0 +1,54 @@
+{% if menu %}
+<ul class="navbar-nav">
+	{% for item in items %}
+		{% if item.children %}
+			<li class="{{ item.classes | join(' ') }} nav-item">
+				<a target="{{ item.target }}" href="#" class="nav-link text-uppercase open">{{ item.title }}</a>
+				<div class="mega-menu ">
+					<div class="overlay"></div>
+					<div class="mega_menu_box">
+						<div class="container-fluid">
+							<div class="row">
+								<div class="col mr-md-5">
+									<h3 class="text-white text-uppercase">{{ item.title }}</h3>
+								</div>
+								<div class="col-auto mr-md-5">
+									<ul class="mega-menu_wrap first_menu_wrap">
+										{% for children in item.children|slice(0,5) %}
+											<li class="mega_menu-item {{ children.classes | join(' ') }}">
+												<a target="{{ children.target }}" class="mega_menu-link" href="{{ children.url }}">{{ children.title }}</a>
+											</li>
+										{% endfor %}
+									</ul>
+								</div>
+								{% if item.children|length > 5 %}
+									<div class="col-auto ">
+										<ul class="mega-menu_wrap first_menu_wrap">
+											{% for children in item.children|slice(5,10) %}
+												<li class="mega_menu-item {{ children.classes | join(' ') }}">
+													<a target="{{ children.target }}" class="mega_menu-link" href="{{ children.url }}">{{ children.title }}</a>
+												</li>
+											{% endfor %}
+										</ul>
+									</div>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+				<ul class="mobile-submenu">
+					{% for children in item.children|slice(0,5) %}
+						<li class="mega_menu-item {{ children.classes | join(' ') }}">
+							<a target="{{ children.target }}" class="mega_menu-link" href="{{ children.url }}">{{ children.title }}</a>
+						</li>
+					{% endfor %}
+				</ul>
+			</li>
+		{% else %}
+			<li class="{{ item.classes | join(' ') }} nav-item">
+				<a target="{{ item.target }}" href="{{ item.url }}" class="nav-link text-uppercase">{{ item.title }}</a>
+			</li>
+		{% endif %}
+	{% endfor %}
+</ul>
+{% endif %}

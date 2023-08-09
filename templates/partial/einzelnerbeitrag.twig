@@ -1,0 +1,22 @@
+<section class="propose pt-0 pt-md-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-10 offset-xl-1 text-center text-md-start">
+              <h2>{{contentItem.zeile1}}</h2>
+              <p>{{contentItem.zeile2}}</p>
+            </div>
+            <div class="col-12 mt-5 position-relative">
+              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{Image(contentItem.bild).src}}" alt="image">
+                <div class="news-item-desc"><i class="text-white text-uppercase">{{contentItem.thema}}</i>
+                  <h2><a class="text-decoration-none text-white" href="#">{{contentItem.titel}} </a></h2>
+                  <p class="text-white">{{contentItem.beschreibung}}</p><a class="btn btn-light btn-lg text-start" href="{{contentItem.link}}">Mehr erfahren
+                    <svg>
+                      <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
+                    </svg></a>
+                </div>
+              </div>
+              <div class="pattern-image"><img class="d-none d-md-block" src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
+            </div>
+          </div>
+        </div>
+      </section>

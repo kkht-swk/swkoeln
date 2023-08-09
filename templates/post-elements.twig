@@ -1,0 +1,19 @@
+{% if contentItem %}
+    {% if contentItem.acf_fc_layout == 'normal_text' %}
+    <div class="row">
+            <div class="col-xl-6 offset-xl-3">
+        <div id="{{contentItem.segment|replace({' ': '-', 'ä': '', 'ü': '', 'ö': ''})|lower }}">
+            {{ function('do_shortcode', contentItem.text) }}
+        </div>
+        </div>
+        </div>
+
+
+    {% elseif contentItem.acf_fc_layout == 'bilderslide' %}
+
+        {% include "partial/bilderslide.twig" with {'contentItem': contentItem} %}
+    {% elseif contentItem.acf_fc_layout == 'linksbildtext' %}
+
+        {% include "partial/linksbildtext.twig" with {'contentItem': contentItem} %}
+    {% endif %}
+{% endif %}

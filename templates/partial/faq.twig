@@ -1,0 +1,26 @@
+<section class="propose py-0 py-md-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-10 offset-xl-1 text-center text-md-start">
+              <h2>{{contentItem.titel}}</h2>
+              <p>{{contentItem.beschreibung}}</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xl-10 offset-xl-1">
+              <div class="accordion accordion-flush" id="accordionFlushExample">
+              {% for qna in contentItem.qna %}
+                <div class="accordion-item px-0">
+                  <h2 class="accordion-header" id="flush-headingOne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapse{{loop.index}}" aria-expanded="false" aria-controls="flush-collapse{{loop.index}}">{{qna.frage}}</button>
+                  </h2>
+                  <div class="accordion-collapse collapse" id="flush-collapse{{loop.index}}" aria-labelledby="flush-heading{{loop.index}}" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body px-0">{{qna.antwort}}</div>
+                  </div>
+                </div>
+              {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

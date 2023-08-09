@@ -1,0 +1,15 @@
+
+<div class="row mt-5">
+            <div class="col-xl-8 offset-xl-2">
+              <div class="news-detail-slider">
+              {% for bild in contentItem.bilder %}
+                
+                  
+                    <img src="{{Image(bild.image).src}}" style="object-fit:cover; width:800px; 
+     height:500px" alt="news-image">
+                  
+                
+              {% endfor %}
+              </div>
+            </div>
+          </div>

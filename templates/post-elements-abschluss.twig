@@ -1,0 +1,9 @@
+{% if contentItem %}
+    {# Text image left - Content #}
+        {% if contentItem.acf_fc_layout == 'news' %}
+
+    {% include "partial/news.twig" with {'contentItem': contentItem} %}
+
+    {% endif %}
+    
+{% endif %}

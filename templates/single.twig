@@ -1,0 +1,75 @@
+
+{% extends "base.twig" %}
+
+{% block content %}
+<section class="news-detail">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-6 offset-xl-3">
+              <p class="news-date text-uppercase"><i>{{post.date}}</i></p>
+			    </div>
+			  </div>
+
+          {% for contentItem in post.get_field('content') %}
+	          {% include "post-elements.twig" with {'contentItem': contentItem, 'contentLoop': loop } %}
+          {% endfor %}
+          <div class="row mt-5">
+            <div class="col-xl-6 offset-xl-3">
+              <hr class="news-line">
+              <div class="row">
+                <div class="col-6">
+                  <p class="news-share-title"><strong>News teilen <img src="{{ site.theme.link }}/images/share-icon.svg" alt="share-icon" class="ms-2"></strong></p>
+                </div>
+                <div class="col-6">
+                  <div class="news-share d-flex justify-content-end"><a href="https://instagram.com/kkhtschwarzweisskoeln?igshid=YmMyMTA2M2Y=">
+                      <svg>
+                        <use xlink:href="{{ site.theme.link }}/images/sprite.svg#instagram-dark"></use>
+                      </svg></a><a href="https://twitter.com/intent/tweet?url={{post.link}}">
+                      <svg>
+                        <use xlink:href="{{ site.theme.link }}/images/sprite.svg#twitter-dark"></use>
+                      </svg></a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&amp;src=sdkpreparse">
+                      <svg>
+                        <use xlink:href="{{ site.theme.link }}/images/sprite.svg#facebook-dark"></use>
+                      </svg></a></div>
+                  </div>
+                </div>
+               </div>
+              </div>
+			      </div>           
+</section>
+
+<section class="news">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-7 offset-xl-1 text-center text-md-start">
+              <h2>Weitere News</h2>
+            </div>
+            <div class="col-12 position-relative">
+              <div class="news-slider">
+			  	{% for post in posts %}
+                <div class="news-item card d-block border-0 mt-5 with-overlay overflow-hidden rounded-0 p-0"><img src="{{ Image(post.thumbnail).src }}" style="object-fit:cover; width:800px; 
+                    height:500px" alt="image"><a class="news-item-tag" href="#">
+                    <svg>
+                      <use xlink:href="{{ site.theme.link }}/images/sprite.svg#icon-h"></use>
+                    </svg></a>
+                  <div class="news-item-desc">
+                    <h4><a class="text-decoration-none" href="{{post.guid}}">{{ post.title }}</a></h4><a class="btn btn-light btn-sm text-start" href="{{post.guid}}">Mehr
+                      <svg>
+                        <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
+                      </svg></a>
+                  </div>
+                </div>
+
+               {% endfor %}
+              </div>
+              <div class="text-center mt-5"><a class="btn btn-dark text-start d-inline-block d-md-none" href="#">Alle News
+                  <svg>
+                    <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-dark"></use>
+                  </svg></a></div>
+              <div class="pattern-image"><img src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+		
+{% endblock %}

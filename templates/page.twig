@@ -1,0 +1,25 @@
+{% extends "base.twig" %}
+
+{% block content %}
+
+	{% for contentItem in post.get_field('content') %}
+
+        {% include "page-elements.twig" with {'contentItem': contentItem} %}
+
+    {% endfor %}
+
+{#}
+    {% set a = random_posts.main %}
+    {{a.temp}}
+
+    {% set b = random_posts.weather %}
+    {{b[0].description}}
+
+    {{random_posts.name}}
+#}
+
+
+    
+
+
+{% endblock %}

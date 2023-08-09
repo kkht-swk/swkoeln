@@ -1,0 +1,40 @@
+<section class="news">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-7 offset-xl-1 text-center text-md-start">
+              <h2>{{contentItem.newstitle}}</h2>
+              <p>{{contentItem.newsbeschreibung}}</p>
+            </div>
+            <div class="col-md-4">
+              <div class="text-end"><a class="btn btn-dark text-start d-none d-md-inline-block" href="{{contentItem.buttonlink}}&cat={{contentItem.tax}}">{{contentItem.buttonbeschriftung}}
+                    <svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-dark"></use>
+                  </svg></a></div>
+            </div>
+            <div class="col-12 position-relative">
+              <div class="news-slider">
+			  	{% for post in newsPosts %}
+                <div class="news-item card d-block border-0 mt-5 with-overlay overflow-hidden rounded-0 p-0"><img src="{{ Image(post.thumbnail).src }}" style="object-fit:cover; width:800px; 
+                    height:500px" alt="image"><a class="news-item-tag" href="#">
+                    <svg>
+                      <use xlink:href="{{ site.theme.link }}/images/sprite.svg#icon-h"></use>
+                    </svg></a>
+                  <div class="news-item-desc">
+                    <h4><a class="text-decoration-none" href="{{post.guid}}">{{ post.title }}</a></h4><a class="btn btn-light btn-sm text-start" href="{{post.guid}}">Mehr
+                      <svg>
+                        <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
+                      </svg></a>
+                  </div>
+                </div>
+
+               {% endfor %}
+              </div>
+              <div class="text-center mt-5"><a class="btn btn-dark text-start d-inline-block d-md-none" href="#">Alle News
+                  <svg>
+                    <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-dark"></use>
+                  </svg></a></div>
+              <div class="pattern-image"><img src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      

@@ -1,0 +1,136 @@
+{% block html_head_container %}
+
+{% include 'html-header.twig' %}
+	{% block head %}
+	{% endblock %}
+	</head>
+{% endblock %}
+
+	<body>
+		
+		
+		{% block header %}
+
+			    <!-- Header start-->
+    <header>
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-10 offset-xl-1">
+            <div class="top-bar-nav text-end d-none d-lg-block">{% for item in top_menu.get_items() %}<a href="{{item.link}}">{{item.name}}</a>{% endfor %}</div> 
+            <nav class="navbar navbar-expand-lg p-0">
+              <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+              <div class="logo"><a href="{{ site.home }}"><img src="{{ site.theme.link }}/images/logo.png" alt="logo"></a></div>
+              <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav align-items-lg-center justify-content-between w-100">
+				{% for item in menu.get_items %}
+										{% if item.children %}
+                  <li class="nav-item mb-0  {{ item.classes | join(' ') }}">
+				  <a class="nav-link text-uppercase" href="{{ item.link }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+				  	{{item.title}}
+                      <svg class="d-inline-block d-lg-none">
+                        <use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-down"></use>
+                      </svg></a>
+                    <!-- Default dropdown menu-->
+                    <ul class="dropdown-menu rounded-0 border-0">
+					{% for child in item.children %}
+                      <li class=" {{ child.classes | join(' ') }}"><a class="dropdown-item" href="{{ child.link }}">{{ child.title }}</a></li>
+					{% endfor %}
+                    </ul>
+                  </li>
+				  {% else %}
+                  		<li class="nav-item mb-0  {{ item.classes | join(' ') }}"><a class="nav-link text-uppercase" href="{{ item.link }}">{{ item.title }}</a></li>
+				  {% endif %}
+				  {% endfor %}
+                  <li class="nav-item mb-0 d-block d-lg-none"><a class="nav-link text-uppercase" href="#">Trainingszeiten</a></li>
+                  <li class="nav-item mb-0 d-block d-lg-none"><a class="nav-link text-uppercase" href="#">Kontakt</a></li>
+                  <li class="nav-item mb-0 d-none d-lg-block"><a class="social-link" href="{{options.facebook_url}}">
+                      <svg>
+                        <use xlink:href="{{site.theme.link}}/images/sprite.svg#facebook"></use>
+                      </svg></a><a class="social-link" href="{{options.instagram_url}}">
+                      <svg>
+                        <use xlink:href="{{site.theme.link}}/images/sprite.svg#instagram"></use>
+                      </svg></a></li>
+
+                </ul>
+                <p class="d-block d-lg-none text-white text-center mb-0 header-copyright">© Schwarz-Weiß Köln 2022</p>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+	<main>
+
+		{% if post.get_field('header-slide') %}
+			{% include "partial/hero-section.twig" with {'contentItem': post.get_field('header-slide'), 'stats': post.get_field('stats')} %}
+		{% endif %}
+
+
+
+
+{% endblock %}
+
+		{% block content %}
+		{% endblock %}
+		</main>
+
+{% block footer %}
+	<footer id="footer">
+		{% include 'footer.twig' %}
+	</footer>
+  {{ function('wp_footer') }}
+		 <!-- jQuery-->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <!-- Slick Slider-->
+    <script src="{{site.theme.link}}/js/slick.min.js"></script>
+    <!-- Main js file-->
+    <script src="{{site.theme.link}}/js/main.js"></script>
+    <!-- script -->
+    <script type="text/javascript">
+    $('.sponsor-slide').slick({
+  dots: false,
+  arrows: false,
+  infinite: true,
+  speed: 300,
+  slidesToShow: 4,
+  slidesToScroll: 2,
+  autoplay: true,
+  autoplaySpeed: 2000,
+  variableWidth: true,
+  centerMode: true,
+  responsive: [
+    {
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 3,
+        infinite: true,
+        dots: true
+      }
+    },
+    {
+      breakpoint: 600,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
+    },
+    {
+      breakpoint: 480,
+      settings: {
+        slidesToShow: 1,
+        slidesToScroll: 1
+      }
+    }
+    // You can unslick at a given breakpoint now by adding:
+    // settings: "unslick"
+    // instead of a settings object
+  ]
+});
+    </script>
+{% endblock %}
+	</body>
+</html>

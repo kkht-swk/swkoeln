@@ -1,0 +1,43 @@
+<section class="pt-0 pt-md-5">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-7 offset-xl-1 text-center text-md-start">
+              <h2>{{contentItem.beschreibung}}</h2>
+              <p>{{contentItem.beschreibung}}</p>
+            </div>
+            <div class="col-md-4">
+              <div class="text-end"><a class="btn btn-dark text-start d-none d-md-inline-block" href="#">mehr
+                  <svg>
+                    <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-dark"></use>
+                  </svg></a></div>
+            </div>
+          </div>
+          <div class="row mt-3 mt-md-5">
+            <div class="col-lg-10 offset-lg-1 position-relative">
+              <div class="table-data extend-table bg-white">
+                <div class="table-header bg-dark text-white d-none d-md-block">
+                  <div class="table-row d-flex">
+                    <div class="table-col w-33 text-uppercase">Mannschaft</div>
+                    <div class="table-col w-33 text-uppercase">Liga</div>
+                    <div class="table-col w-33 text-uppercase">Spielpläne</div>
+                  </div>
+                </div>
+                <div class="table-content">
+                {% for ter in contentItem.termine %}
+                  <div class="table-row d-flex border-bottom">
+                    <div class="table-col w-33"><strong>{{ter.mannschaft}}</strong></div>
+                    <div class="table-col w-33"><strong>{{ter.liga}}</strong></div>
+                    <div class="table-col w-33"><a href="#">{{ter.linktext}}</a></div>
+                  </div>
+                {% endfor %}
+                </div>
+              </div>
+              <div class="pattern-image"><img class="d-none d-md-block" src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
+            </div>
+          </div>
+          <div class="text-center mt-5"><a class="btn btn-dark text-start d-inline-block d-md-none" href="#">Alle anzeigen
+              <svg>
+                <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-dark"></use>
+              </svg></a></div>
+        </div>
+      </section>

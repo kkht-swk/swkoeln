@@ -1,0 +1,58 @@
+
+{% extends "base.twig" %}
+
+{% block content %}
+<section class="hero-section inner-hero p-0">
+{% set a = post.get_field('mannschaft') %}
+        <div class="hero-slide with-overlay"><img src="{{Image(a.bild).src}}" alt="hero-slide">
+          <div class="container">
+            <div class="row">
+              <div class="col-xl-6 offset-xl-3 text-center">
+                <h1 class="hero-title text-white">{{  a.name }}</h1>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section>
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-xl-10 offset-xl-1 text-center text-md-start">
+              <h2>Spielerübersicht </h2>
+              <p>{{a.saison}}</p>
+            </div>
+          </div>
+          <div class="row mt-5">
+          {% for item in a.spielergruppe %}
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+              <div class="player-item position-relative h-100">
+                <div class="align-items-center d-flex h-100 justify-content-center position-absolute start-0 text-white top-0 type-of-player w-100">{{item.gruppenbeschreibung}}</div>
+              </div>
+            </div>
+            {% for spieler in item.spieler %}
+            {% set b = spieler.get_field('spieler') %}
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+              <div class="player-item with-overlay">
+                <div class="player-item-image text-center"><img src="{{Image(b.bild).src}}" style="object-fit:cover; width:250px; 
+     height:340px" alt="player-photo"></div>
+                <div class="player-item-info bg-dark d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ b.spielername }}</span>
+                  <div class="player-item-number">{{ b.nummer }}</div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+            
+          
+
+          </div>
+        </div>
+      </section>
+
+{% for contentItem in post.get_field('content') %}
+	{% include "page-elements.twig" with {'contentItem': contentItem, 'contentLoop': loop } %}
+
+{% endfor %}
+
+{% endblock %}

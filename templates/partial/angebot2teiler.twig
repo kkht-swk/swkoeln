@@ -1,0 +1,36 @@
+<section>
+<div class="container">
+<div class="row mb-5 py-5">
+            <div class="col-xl-10 offset-xl-1 text-center text-md-start">
+              <h2>{{contentItem.zeile1}}</h2>
+              <p>{{contentItem.zeile2}}</p>
+            </div>
+            {% set angebote = contentItem.angebote.0 %}
+            <div class="col-md-6 mt-4 position-relative">
+              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ Image(angebote.bild).src }}" style="object-fit:cover; width:700px; height:500px; ">
+                <div class="news-item-desc"><i class="text-white text-uppercase">{{angebote.thema}}</i>
+                  <h2><a class="text-decoration-none text-white" href="#">{{angebote.titel}}</a></h2>
+                  <p class="text-white">{{angebote.beschreibung}}</p><a class="btn btn-light btn-lg text-start" href="{{angebote.link}}">Mehr erfahren
+                    <svg>
+                      <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
+                    </svg></a>
+                </div>
+              </div>
+              {% set angebote = contentItem.angebote.1 %}
+              <div class="pattern-image overflow-hidden medium-pattern"><img src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
+            </div>
+            <div class="col-md-6 mt-4">
+              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ Image(angebote.bild).src }}" style="object-fit:cover; width:700px; height:500px;">
+                <div class="news-item-desc"><i class="text-white text-uppercase">{{angebote.thema}}</i>
+                  <h2><a class="text-decoration-none text-white" href="#">{{angebote.titel}}</a></h2>
+                  <p class="text-white">{{angebote.beschreibung}}</p><a class="btn btn-light btn-lg text-start" href="{{angebote.link}}">Mehr erfahren
+                    <svg>
+                      <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
+                    </svg></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

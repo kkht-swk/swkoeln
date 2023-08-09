@@ -1,0 +1,15 @@
+<section>
+        <div class="container">
+          <div class="row">
+            {% for mitglied in contentItem.mitglied %}
+            <div class="col-lg-2 col-md-3 col-6 mb-5">
+              <div class="management-cover bg-grey">
+              <img src="{{Image(mitglied.image).src}}" style="object-fit:cover; width:189px;height:189px" alt="sponsor-image">
+              </div>
+              <p class="fs-15 management-type text-uppercase"><span>{{mitglied.position}}</span></p>
+              <div class="management-name">{{mitglied.name}}</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>

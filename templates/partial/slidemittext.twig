@@ -1,0 +1,18 @@
+<section>
+<div class="container">
+<div class="row py-5 align-items-center flex-lg-row-reverse">
+            <div class="col-lg-6 offset-md-1 col-md-10 offset-md-1">
+              <div class="news-detail-slider mt-0">
+                {% for bild in contentItem.bilder %}
+                <div><img src="{{ Image(bild.bild).src }}" style="object-fit:cover; width:600px; height:400px; " alt="gastronom-slider"></div>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="col-xl-4 offset-xl-1">
+              <div class="news-detail">
+                {{contentItem.text}}
+              </div>
+            </div>
+          </div>
+        </div>
+</section>
