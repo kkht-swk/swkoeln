@@ -4127,10 +4127,10 @@ function swk_change_title_text( $title ){
 		$title = 'Titel des neuen Termins';
 	}
 	elseif ( 'spielplan' == $screen->post_type ) {
-		$title = 'Name der Mannschaft';
+		$title = 'Name der neuen Mannschaft';
 	}
 	elseif ( 'sponsor' == $screen->post_type ) {
-		$title = 'Name der Sponsors';
+		$title = 'Name des neuen Sponsors';
 	}
 	return $title;
 }
