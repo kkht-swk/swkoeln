@@ -10,13 +10,13 @@
  - Font size too small in FAQ answers [#6]
  - Page titles not wrapped on small screens [#7]
  - Statistics on start page not properly aligned [#8]
- - Google fonts and bootstrap not locally installed [#9]
  - Standard editor shown in backend although not needed [#10]
  - ACF and CPT UIs not working [#11]
  - Datenschutzerklärung needs an update [#12]
 
 ## Closed
 
+ - Google fonts and bootstrap not locally installed [#9]
 
 
 

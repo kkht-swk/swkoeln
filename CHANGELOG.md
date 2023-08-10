@@ -32,6 +32,14 @@ _Third release_
  - Improve display of CPTs in backend
 
 
+## [1.7.0] - 2023-08-10
+
+_Fourth release_
+
+## Changed
+
+ - Implement local versions of Bootstrap, jQuery and Google fonts [#9]
+
 
 
 
