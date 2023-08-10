@@ -21,6 +21,15 @@ _Second release_
  - Remove lot of unnecessary content (template stuff, design mockups)
  - Replace theme screenshot
 
+## [1.6.0] - 2023-08-10
+
+__Third release_
+
+## Changed
+
+ - Add some documentation
+ - Remove unnecessary Gutenberg styles
+ - Improve display of CPTs in backend
 
 
 
