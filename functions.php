@@ -213,6 +213,14 @@ class StarterSite extends Timber\Site {
 
 }
 
+// Unload Gutenberg-related stylesheets - they are not needed in this template
+function remove_block_css() {
+    wp_dequeue_style( 'wp-block-library' ); // Wordpress core
+    wp_dequeue_style( 'wp-block-library-theme' ); // Wordpress core
+    wp_dequeue_style( 'wc-block-style' ); // WooCommerce
+    wp_dequeue_style( 'storefront-gutenberg-blocks' ); // Storefront theme
+}
+add_action( 'wp_enqueue_scripts', 'remove_block_css', 100 );
 
 if( function_exists('acf_add_local_field_group') ):
 
