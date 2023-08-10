@@ -1,0 +1,28 @@
+# Changelog
+
+## [1.0.0] - 2023-07-27
+
+_First release_ 
+
+### Added
+
+- Handover by SmartLemon, installed on SWK infrastructure.
+
+## [1.5.0] - 2023-08-09
+
+_Second release_ 
+
+### Fixed
+
+ - Scrolling issue on small devices (< 767px width)
+
+### Changed
+
+ - Remove lot of unnecessary content (template stuff, design mockups)
+ - Replace theme screenshot
+
+
+
+
+
+
