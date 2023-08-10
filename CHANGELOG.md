@@ -23,7 +23,7 @@ _Second release_
 
 ## [1.6.0] - 2023-08-10
 
-__Third release_
+_Third release_
 
 ## Changed
 
