@@ -41,7 +41,7 @@ _Fourth release_
  - Implement local versions of Bootstrap, jQuery and Google fonts [#9]
 
 
-## [1.8.0] - 2023-08-121
+## [1.8.0] - 2023-08-11
 
 _Fifth release_
 
@@ -54,4 +54,14 @@ _Fifth release_
  - Fix for non-working newsletter anmeldung (UGLY)
  - Cleanup lot of code and content
 
+
+## [1.9.0] - 2023-08-11
+
+_Sixth release_
+
+## Changed
+
+ - Fix template problem introduced with v1.8.0
+ - Fix font size in FAQ answers [#6]
+ - Use links instead of UIDs for "Mannschaften"
 

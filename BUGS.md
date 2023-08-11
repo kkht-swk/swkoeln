@@ -5,7 +5,6 @@
  - Options not considered in "statistiken" - seem to be hardcoded [#1]
  - Newsletter registration not working [#2]
  - Spielplan should be Trainingsplan (some display fixes done) [#4]
- - Font size too small in FAQ answers [#6]
  - Page titles not wrapped on small screens [#7]
  - Standard editor shown in backend although not needed [#10]
  - ACF and CPT UIs not working [#11]
@@ -17,6 +16,7 @@
  - "Draft" status not considered in frontend [#5]
  - Type "vollbildmitzahlen" has description that is not needed [#3]
  - Statistics on start page not properly aligned [#8]
+ - Font size too small in FAQ answers [#6]
 
 
 
