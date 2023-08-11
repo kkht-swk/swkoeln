@@ -1297,7 +1297,7 @@ footer .footer-links a {
 .accordion-flush .accordion-item:last-child {
   border-bottom: 1px solid #7d7d7d;
 }
-.accordion-flush .accordion-item .accordion-button {
+.accordion-flush .accordion-item .accordion-button,.accordion-body {
   font-size: 20px;
   font-weight: 400;
   padding: 38px 0;
@@ -1330,7 +1330,7 @@ footer .footer-links a {
 }
 
 @media screen and (max-width: 767px) {
-  .accordion-flush .accordion-item .accordion-button {
+  .accordion-flush .accordion-item .accordion-button,.accordion-body {
     font-size: 14px;
     padding: 18px 0;
     line-height: 22px;
