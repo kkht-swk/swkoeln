@@ -1,90 +1,73 @@
 {% block html_head_container %}
-
 {% include 'html-header.twig' %}
-	{% block head %}
-	{% endblock %}
-	</head>
+{% block head %}
+{% endblock %}
+</head>
 {% endblock %}
 
-	<body>
-		
-		
-		{% block header %}
-
-			    <!-- Header start-->
+<body>
+{% block header %}
     <header>
-      <div class="container">
-        <div class="row">
-          <div class="col-xl-10 offset-xl-1">
-            <div class="top-bar-nav text-end d-none d-lg-block">{% for item in top_menu.get_items() %}<a href="{{item.link}}">{{item.name}}</a>{% endfor %}</div> 
-            <nav class="navbar navbar-expand-lg p-0">
-              <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-              <div class="logo"><a href="{{ site.home }}"><img src="{{ site.theme.link }}/images/logo.png" alt="logo"></a></div>
-              <div class="collapse navbar-collapse" id="nav">
-                <ul class="navbar-nav align-items-lg-center justify-content-between w-100">
-				{% for item in menu.get_items %}
-										{% if item.children %}
-                  <li class="nav-item mb-0  {{ item.classes | join(' ') }}">
-				  <a class="nav-link text-uppercase" href="{{ item.link }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-				  	{{item.title}}
-                      <svg class="d-inline-block d-lg-none">
-                        <use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-down"></use>
-                      </svg></a>
-                    <!-- Default dropdown menu-->
-                    <ul class="dropdown-menu rounded-0 border-0">
-					{% for child in item.children %}
-                      <li class=" {{ child.classes | join(' ') }}"><a class="dropdown-item" href="{{ child.link }}">{{ child.title }}</a></li>
-					{% endfor %}
-                    </ul>
-                  </li>
-				  {% else %}
-                  		<li class="nav-item mb-0  {{ item.classes | join(' ') }}"><a class="nav-link text-uppercase" href="{{ item.link }}">{{ item.title }}</a></li>
-				  {% endif %}
-				  {% endfor %}
-                  <li class="nav-item mb-0 d-block d-lg-none"><a class="nav-link text-uppercase" href="#">Trainingszeiten</a></li>
-                  <li class="nav-item mb-0 d-block d-lg-none"><a class="nav-link text-uppercase" href="#">Kontakt</a></li>
-                  <li class="nav-item mb-0 d-none d-lg-block"><a class="social-link" href="{{options.facebook_url}}">
-                      <svg>
-                        <use xlink:href="{{site.theme.link}}/images/sprite.svg#facebook"></use>
-                      </svg></a><a class="social-link" href="{{options.instagram_url}}">
-                      <svg>
-                        <use xlink:href="{{site.theme.link}}/images/sprite.svg#instagram"></use>
-                      </svg></a></li>
-
-                </ul>
-                <p class="d-block d-lg-none text-white text-center mb-0 header-copyright">© Schwarz-Weiß Köln 2022</p>
-              </div>
-            </nav>
-          </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-10 offset-xl-1">
+                    <div class="top-bar-nav text-end d-none d-lg-block">{% for item in top_menu.get_items() %}<a href="{{item.link}}">{{item.name}}</a>{% endfor %}</div> 
+                    <nav class="navbar navbar-expand-lg p-0">
+                        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+                        <div class="logo"><a href="{{ site.home }}"><img src="{{ site.theme.link }}/images/logo.png" alt="logo"></a></div>
+                        <div class="collapse navbar-collapse" id="nav">
+                            <ul class="navbar-nav align-items-lg-center justify-content-between w-100">
+{% for item in menu.get_items %}
+    {% if item.children %}
+                                <li class="nav-item mb-0  {{ item.classes | join(' ') }}">
+                                    <a class="nav-link text-uppercase" href="{{ item.link }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        {{item.title}}<svg class="d-inline-block d-lg-none"><use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-down"></use></svg>
+                                    </a>
+                                    <ul class="dropdown-menu rounded-0 border-0">
+        {% for child in item.children %}
+                                        <li class=" {{ child.classes | join(' ') }}"><a class="dropdown-item" href="{{ child.link }}">{{ child.title }}</a></li>
+        {% endfor %}
+                                    </ul>
+                                </li>
+    {% else %}
+                                <li class="nav-item mb-0  {{ item.classes | join(' ') }}"><a class="nav-link text-uppercase" href="{{ item.link }}">{{ item.title }}</a></li>
+    {% endif %}
+{% endfor %}
+                                <!-- Special entry on small screens -->
+                                <li class="nav-item mb-0 d-block d-lg-none"><a class="nav-link text-uppercase" href="/klub/buero/">Kontakt</a></li>
+                                <!-- Special entry on large screens -->
+                                <li class="nav-item mb-0 d-none d-lg-block">
+                                    <a class="social-link" href="{{options.facebook_url}}"><svg><use xlink:href="{{site.theme.link}}/images/sprite.svg#facebook"></use></svg></a>
+                                    <a class="social-link" href="{{options.instagram_url}}"><svg><use xlink:href="{{site.theme.link}}/images/sprite.svg#instagram"></use></svg></a>
+                                </li>
+                            </ul>
+                            <p class="d-block d-lg-none text-white text-center mb-0 header-copyright">© Schwarz-Weiß Köln 2022</p>
+                        </div>
+                    </nav>
+                </div>
+            </div>
         </div>
-      </div>
     </header>
+{% endblock %}  {# header #}
 
-
-	<main>
-
-		{% if post.get_field('header-slide') %}
-			{% include "partial/hero-section.twig" with {'contentItem': post.get_field('header-slide'), 'stats': post.get_field('stats')} %}
-		{% endif %}
-
-
-
-
-{% endblock %}
-
-		{% block content %}
-		{% endblock %}
-		</main>
+    <main>
+{% if post.get_field('header-slide') %}
+    {% include "partial/hero-section.twig" with {'contentItem': post.get_field('header-slide'), 'stats': post.get_field('stats')} %}
+{% endif %}
+{% block content %}
+{# each template .twig overwrites content block #}
+{% endblock %} 
+    </main>
 
 {% block footer %}
-	<footer id="footer">
-		{% include 'footer.twig' %}
-	</footer>
-  {{ function('wp_footer') }}
+    <footer id="footer">
+        {% include 'footer.twig' %}
+    </footer>
+        {{ function('wp_footer') }}
     <script src="{{ site.theme.link }}/js/jquery.min.js"></script>
     <script src="{{ site.theme.link }}/js/bootstrap.bundle.min.js"></script>
     <script src="{{site.theme.link}}/js/slick.min.js"></script>
     <script src="{{site.theme.link}}/js/main.js"></script>
-{% endblock %}
-	</body>
+{% endblock %} {# footer #}
+</body>
 </html>
