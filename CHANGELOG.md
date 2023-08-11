@@ -41,5 +41,17 @@ _Fourth release_
  - Implement local versions of Bootstrap, jQuery and Google fonts [#9]
 
 
+## [1.8.0] - 2023-08-121
+
+_Fifth release_
+
+## Changed
+
+ - "vollbildmitzahlen" now properly aligned ad without description [#3, #8]
+ - Show only published elements (for CPTs) [#5]
+ - Show correct numbers in statistics on Tennis page []
+ - Add missing bootstrap JS map file
+ - Fix for non-working newsletter anmeldung (UGLY)
+ - Cleanup lot of code and content
 
 
