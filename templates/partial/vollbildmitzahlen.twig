@@ -6,14 +6,17 @@
               <p>{{contentItem.kurztext}}</p>
             </div>
             <div class="col-12 mt-2 mt-md-5 position-relative">
-              <div class="bg-dark d-flex align-items-center justfify-content-between">
+              <div class="bg-dark d-flex align-items-center justify-content-between">
+{#
                 <div class="description offset-xl-1">
                   <p class="mb-0 ps-4 ps-xl-0 d-none d-lg-block text-white">{{contentItem.beschreibung}}</p>
                 </div>
-                <div class="club-number">
+#}
+                <div class="club-number align-items-start">
                 {% for item in contentItem.zahl_mit_text %}
-                  <div class="number-item text-center">
-                    <div class="number text-white">{{item.zahl}}</div><b class="text-white">{{item.beschriftung}}</b>
+                  <div class="number-item text-center ">
+                    <div class="number text-white">{{item.zahl}}</div>
+                    <b class="text-white">{{item.beschriftung}}</b>
                   </div>
                 {% endfor %}  
                 </div>
