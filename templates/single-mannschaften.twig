@@ -27,22 +27,22 @@
             </div>
         </div>
         <div class="row mt-5">
-{% for item in team.spielergruppe %}
+{% for group in team.spielergruppe %}
             <div class="col-xl-3 col-lg-4 col-sm-6">
                 <div class="player-item position-relative h-100">
-                    <div class="align-items-center d-flex h-100 justify-content-center position-absolute start-0 text-white top-0 type-of-player w-100">{{item.gruppenbeschreibung}}</div>
+                    <div class="align-items-center d-flex h-100 justify-content-center position-absolute start-0 text-white top-0 type-of-player w-100">{{group.gruppenbeschreibung}}</div>
                 </div>
             </div>
-    {% for spieler in item.spieler|filter(elem => elem.post_status == 'publish') %}
-        {% set player = spieler.get_field('spieler') %}
+    {% for spieler in group.spieler|filter(elem => elem.post_status == 'publish') %}
             <div class="col-xl-3 col-lg-4 col-sm-6">
                 <div class="player-item with-overlay">
-                    <div class="player-item-image text-center"><img src="{{Image(player.bild).src}}" style="object-fit:cover; width:250px; height:340px" alt="player-photo"></div>
-                    <div class="player-item-info bg-dark d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ player.spielername }}</span>
-        {% if (player.nummer == "0") %}
+                {% set img = Image(spieler.bild) %}
+                    <div class="player-item-image text-center"><img src="{{ img.src }}" style="object-fit:cover; width:250px; height:340px" alt="{{ img.alt }}"></div>
+                    <div class="player-item-info bg-dark d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ spieler.title }}</span>
+        {% if (spieler.rueckennummer == "0") %}
                         <div class="player-item-number">&nbsp;</div>
         {% else %}
-                        <div class="player-item-number">{{ player.nummer }}</div>
+                        <div class="player-item-number">{{ spieler.rueckennummer }}</div>
         {% endif %}
                     </div>
                 </div>

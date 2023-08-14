@@ -8,7 +8,7 @@ function create_swk_posttypes()
         array(
             'labels' => array(
                 'name' => __('Spieler'),
-                'singular_name' => __('Spieler:in'),
+                'singular_name' => __('Spieler'),
                 'menu_name' => __('Spieler'),
                 'all_items' => __('Alle Spieler'),
                 'add_new' => __('Neu hinzufügen'),
@@ -45,7 +45,7 @@ function create_swk_posttypes()
             'rewrite' => array('slug' => 'spieler'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-universal-access',
-            'supports' => array('title', 'editor')
+            'supports' => array('title', 'author', 'revisions')
         )
     );
 
@@ -242,7 +242,7 @@ add_action('init', 'create_swk_posttypes');
 //  add_action( 'init', 'add_author_support_to_posts' );
  
  
- function swk_change_title_text($title) {
+function swk_change_title_text($title) {
     $screen = get_current_screen();
 
     if ('spieler' == $screen->post_type) {
@@ -259,4 +259,15 @@ add_action('init', 'create_swk_posttypes');
     return $title;
 }
 add_filter('enter_title_here', 'swk_change_title_text');
+
+function sort_alphabetically($query) {
+	if ( $query->is_archive() && $query->is_main_query() ) { 
+        $pt = get_query_var( 'post_type' );
+        if ( 'spieler' == $pt || 'mannschaften' == $pt || "sponsor" == $pt ) { 
+          $query->set( 'order', 'ASC' );
+          $query->set( 'orderby', 'title' );
+        };
+      };
+}
+add_action( 'pre_get_posts', 'sort_alphabetically');
 
