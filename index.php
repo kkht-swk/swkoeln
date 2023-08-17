@@ -20,16 +20,11 @@ $context = Timber::context();
 $timber_post     = new Timber\Post();
 $context['post1'] = $timber_post;
 
-
-
-	
 $context['posts'] = new Timber\PostQuery();
 $context['foo']   = 'bar';
 $templates        = array( 'index.twig' );
 if ( is_home() ) {
-	array_unshift( $templates, 'front-page.twig', 'home.twig' );
+    array_unshift( $templates, 'front-page.twig', 'home.twig' );
 }
-	
-	
 
 Timber::render( 'index.twig ', $context );

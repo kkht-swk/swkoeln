@@ -26,29 +26,23 @@ $context = Timber::context();
 $timber_post     = new Timber\Post();
 $context['post'] = $timber_post;
 
+// load relevant posts 
 $args = array(
-    // Get post type project
     'post_type' => 'post',
-    // Get all posts
     'posts_per_page' => -1,
-    // Order by post date
     'orderby' => array(
         'date' => 'DESC'
-    ));
-    
-    $context['posts'] = Timber::get_posts( $args );
+));
+$context['posts'] = Timber::get_posts( $args );
 
+// load all sponsors - needed in footer
 $args = array(
-    // Get post type project
     'post_type' => 'sponsor',
-    // Get all posts
     'posts_per_page' => -1,
-    // Order by post date
     'orderby' => array(
         'date' => 'DESC'
-    ));
-        
-    $context['sponsoren'] = Timber::get_posts( $args );
+));
+$context['sponsoren'] = Timber::get_posts( $args );
 
 /*try {
 ini_set("allow_url_fopen", 1);
@@ -60,26 +54,23 @@ $context['random_posts'] = $obj;
     echo 'Exception abgefangen: ',  $e->getMessage(), "\n";
 }
 */
+
+// if we are to display news, make sure to filter only relevant items
 foreach($timber_post->get_field('content') as &$contentItem) {
-
-    if($contentItem['acf_fc_layout'] === 'news') {
-           if($contentItem['allposts']==false) {
-                
+    if ( $contentItem['acf_fc_layout'] === 'news' ) {
+           if ($contentItem['allposts'] == false) {
                 $context['newsPosts'] = Timber::get_posts('cat='.$contentItem['tax']);
-
            }
-           else{
-            $context['newsPosts'] = new Timber\PostQuery([
-                'post_type' => 'post',
-                'posts_per_page' => 9,
-                'orderby' => array(
-                    'date' => 'DESC'
-                )]
-        );
+           else {
+                $context['newsPosts'] = new Timber\PostQuery([
+                    'post_type' => 'post',
+                    'posts_per_page' => 9,
+                    'orderby' => array (
+                        'date' => 'DESC'
+                    )
+                ]);
            }
-           
     }
-
 }
 
 
