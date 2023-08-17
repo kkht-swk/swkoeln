@@ -1,29 +1,29 @@
-<section class="club with-overlay" style="background: url({{TimberImage(contentItem.image).src}}) center top/cover no-repeat;">
+
+    <section class="club with-overlay" style="background: url({{TimberImage(contentItem.image).src}}) center top/cover no-repeat;">
         <div class="container position-relative">
-          <div class="row">
-            <div class="col-xl-5 offset-xl-1 text-center text-md-start">
-              <h2>{{contentItem.uberschrift}} </h2>
-              <p>{{contentItem.kurztext}}</p>
-            </div>
-            <div class="col-12 mt-2 mt-md-5 position-relative">
-              <div class="bg-dark d-flex align-items-center justify-content-between">
+            <div class="row">
+                <div class="col-xl-5 offset-xl-1 text-center text-md-start">
+                    <h2>{{contentItem.uberschrift}} </h2>
+                    <p>{{contentItem.kurztext}}</p>
+                </div>
+                <div class="col-12 mt-2 mt-md-5 position-relative">
+                    <div class="bg-dark d-flex align-items-center justify-content-between">
 {#
-                <div class="description offset-xl-1">
-                  <p class="mb-0 ps-4 ps-xl-0 d-none d-lg-block text-white">{{contentItem.beschreibung}}</p>
-                </div>
+                        <div class="description offset-xl-1">
+                            <p class="mb-0 ps-4 ps-xl-0 d-none d-lg-block text-white">{{contentItem.beschreibung}}</p>
+                        </div>
 #}
-                <div class="club-number align-items-start">
+                        <div class="club-number align-items-start">
                 {% for item in contentItem.zahl_mit_text %}
-                  <div class="number-item text-center ">
-                    <div class="number text-white">{{item.zahl}}</div>
-                    <b class="text-white">{{item.beschriftung}}</b>
-                  </div>
+                            <div class="number-item text-center text-white">
+                                <div class="number">{{item.zahl}}</div>
+                                <div class="fw-bold">{{item.beschriftung}}</div>
+                            </div>
                 {% endfor %}  
+                        </div>
+                    </div>
+                    <div class="pattern-image overflow-hidden"><img class="d-none d-md-block" src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
                 </div>
-                
-              </div>
-              <div class="pattern-image overflow-hidden"><img class="d-none d-md-block" src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
-            </div>
           </div>
         </div>
-</section>
+    </section>
