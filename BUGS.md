@@ -8,10 +8,10 @@
  - Page titles not wrapped on small screens [#7]
  - Standard editor shown in backend although not needed [#10]
  - ACF and CPT UIs not working [#11]
- - Datenschutzerklärung needs an update [#12]
 
 ## Closed
 
+ - Datenschutzerklärung needs an update [#12]
  - Google fonts and bootstrap not locally installed [#9]
  - "Draft" status not considered in frontend [#5]
  - Type "vollbildmitzahlen" has description that is not needed [#3]

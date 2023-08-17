@@ -65,3 +65,23 @@ _Sixth release_
  - Fix font size in FAQ answers [#6]
  - Use links instead of UIDs for "Mannschaften"
 
+## [1.9.1] - 2023-08-14
+
+_Seventh release_
+
+## Changed
+
+ - Some changes in CPT/ACF - included DB changes!
+
+
+## [1.9.2] - 2023-08-17
+
+_Eigth release_
+
+## Changed
+
+ - Fix HTML validation errors and warnings (esp. in footer)
+ - Refactor lot of templates, mainly source cleanup
+ - Fix display of vorstand
+
+
