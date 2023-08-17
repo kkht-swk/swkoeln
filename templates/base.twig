@@ -60,10 +60,10 @@
     </main>
 
 {% block footer %}
-    <footer id="footer">
-        {% include 'footer.twig' %}
-    </footer>
-        {{ function('wp_footer') }}
+{#    <footer id="footer"> #}
+    {% include 'footer.twig' %}
+{#    </footer> #}
+    {{ function('wp_footer') }}
     <script src="{{ site.theme.link }}/js/jquery.min.js"></script>
     <script src="{{ site.theme.link }}/js/bootstrap.bundle.min.js"></script>
     <script src="{{site.theme.link}}/js/slick.min.js"></script>
