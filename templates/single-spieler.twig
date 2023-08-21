@@ -1,0 +1,30 @@
+
+{% extends "base.twig" %}
+
+{% block content %}
+<!-- TWIGTMPL: single-spieler.twig -->
+
+{% set player = post %}
+
+<section class="single-post">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-10 offset-xl-1 text-center text-md-start">
+                <h2 class="text-center">{{ player.title }}<h2>
+                <div class="player-item with-overlay">
+                {% set img = Image(player.bild) %}
+                    <div class="player-item-image text-center"><img src="{{ img.src }}" style="object-fit:cover; width:250px; height:340px" alt="{{ img.alt }}"></div>
+                    <div class="player-item-info bg-dark d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ player.title }}</span>
+{% if (player.rueckennummer == "0") %}
+                        <div class="player-item-number">&nbsp;</div>
+{% else %}
+                        <div class="player-item-number">{{ player.rueckennummer }}</div>
+{% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,3 +1,14 @@
+.single-post {
+  margin-top: 100px;
+  padding-bottom: 0;
+}
+@media screen and (max-width: 991px) {
+  .single-post {
+    margin-top: 40px;
+  }
+}
+
+
 @media (min-width: 1400px) {
   .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
     max-width: 1280px;
@@ -20,14 +31,14 @@ a {
   background-image: linear-gradient(to bottom, #4e3737, #4e3737);
 }
 
-.Rectangle {
+/* .Rectangle {
   width: 41px;
   height: 41px;
   margin: 51px 46px 53px 38.1px;
   padding: 9px 0;
   border-radius: 20.5px;
   background-color: #dadada;
-}
+} */
 
 section {
   padding-top: 70px;
