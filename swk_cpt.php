@@ -184,7 +184,7 @@ function create_swk_posttypes()
         )
     );
     register_post_type(
-        'Sponsor',
+        'sponsor',
         // CPT Options
         array(
             'labels' => array(
@@ -227,6 +227,7 @@ function create_swk_posttypes()
             'rewrite' => array('slug' => 'sponsoren'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-money-alt',
+            'supports' => array('title', 'author', 'revisions')
         )
     );
 }

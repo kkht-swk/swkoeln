@@ -84,4 +84,10 @@ _Eigth release_
  - Refactor lot of templates, mainly source cleanup
  - Fix display of vorstand
 
+## [1.9.3] - 2023-08-26
 
+_Ninth release_
+
+## Changed
+
+ - Optimization of CPT Sonsor and its ACF - included DB changes! 
