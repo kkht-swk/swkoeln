@@ -1509,7 +1509,7 @@ if (function_exists('acf_add_local_field_group')) :
                                     'id' => '',
                                 ),
                                 'post_type' => array(
-                                    0 => 'mannschaften',
+                                    0 => 'mannschaft',
                                 ),
                                 'taxonomy' => '',
                                 'allow_null' => 0,
@@ -2762,7 +2762,7 @@ if (function_exists('acf_add_local_field_group')) :
                                     'id' => '',
                                 ),
                                 'post_type' => array(
-                                    0 => 'mannschaften',
+                                    0 => 'mannschaft',
                                 ),
                                 'taxonomy' => '',
                                 'filters' => array(
@@ -2797,7 +2797,7 @@ if (function_exists('acf_add_local_field_group')) :
                 array(
                     'param' => 'post_type',
                     'operator' => '==',
-                    'value' => 'mannschaften',
+                    'value' => 'mannschaft',
                 ),
             ),
         ),
@@ -3027,7 +3027,7 @@ if (function_exists('acf_add_local_field_group')) :
                 array(
                     'param' => 'post_type',
                     'operator' => '==',
-                    'value' => 'mannschaften',
+                    'value' => 'mannschaft',
                 ),
             ),
         ),

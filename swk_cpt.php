@@ -50,7 +50,7 @@ function create_swk_posttypes()
     );
 
     register_post_type(
-        'mannschaften',
+        'mannschaft',
         array(
             'labels' => array(
                 'name' => __('Mannschaften'),
@@ -88,7 +88,7 @@ function create_swk_posttypes()
             ),
             'public' => true,
             'has_archive' => true,
-            'rewrite' => array('slug' => 'mannschaften'),
+            'rewrite' => array('slug' => 'mannschaft'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-groups'
         )
@@ -248,12 +248,12 @@ function swk_change_title_text($title) {
 
     if ('spieler' == $screen->post_type) {
         $title = 'Names des/der neue:n Spieler:in';
-    } elseif ('mannschaften' == $screen->post_type) {
+    } elseif ('mannschaft' == $screen->post_type) {
         $title = 'Name der neuen Mannschaft';
     } elseif ('termine' == $screen->post_type) {
         $title = 'Titel des neuen Termins';
     } elseif ('spielplan' == $screen->post_type) {
-        $title = 'Name der neuen Mannschaft';
+        $title = 'Titel des neuen Trainingsplans';
     } elseif ('sponsor' == $screen->post_type) {
         $title = 'Name des neuen Sponsors';
     }
@@ -264,7 +264,7 @@ add_filter('enter_title_here', 'swk_change_title_text');
 function sort_alphabetically($query) {
 	if ( $query->is_archive() && $query->is_main_query() ) { 
         $pt = get_query_var( 'post_type' );
-        if ( 'spieler' == $pt || 'mannschaften' == $pt || "sponsor" == $pt ) { 
+        if ( 'spieler' == $pt || 'mannschaft' == $pt || "sponsor" == $pt ) { 
           $query->set( 'order', 'ASC' );
           $query->set( 'orderby', 'title' );
         };

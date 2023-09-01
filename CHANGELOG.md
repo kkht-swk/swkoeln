@@ -91,3 +91,12 @@ _Ninth release_
 ## Changed
 
  - Optimization of CPT Sonsor and its ACF - included DB changes! 
+
+## [1.9.4] - 2023-09-01
+
+_Tenth release_
+
+## Changed
+
+ - Renamed CPT "mannschaften" to "mannschaft" which makes more sense - included DB changes!
+ 
