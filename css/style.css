@@ -1,3 +1,49 @@
+/* 
+
+Extra small devices (phones, 600px and down) 
+@media only screen and (max-width: 600px) {...}
+
+Small devices (portrait tablets and large phones, 600px and up) 
+@media only screen and (min-width: 600px) {...}
+
+Medium devices (landscape tablets, 768px and up) 
+@media only screen and (min-width: 768px) {...}
+
+Large devices (laptops/desktops, 992px and up) 
+@media only screen and (min-width: 992px) {...}
+
+Extra large devices (large laptops and desktops, 1200px and up) 
+@media only screen and (min-width: 1200px) {...}
+
+
+ipad 9,7: logische Auflösung 1024x768
+ipad 10,5/11: logische auflösung 1112x834
+
+
+  Some rules on screen width (27):
+
+   - For screens larger 1400 px width (1): 
+       - max container width to 1280px
+   - For screen max 1400 px (1):
+       - table padding 
+   - For screen max 1200 px (1):  // large screens
+       - table padding 
+   - For screen max 991 px (8): // landscape tablets
+       - Mobile menu!
+       - Reduced font sizes for headings and paragraphs
+       - A lot of margins, paddings to be tweaked
+       - Also sizes of buttons etc.
+   - For screen max 767 px (11): // typically portrait tablets
+       - A LOT rules on padding, sizes etc.
+   - For screen max 576 px (5):  // usually phones, might also be 600px
+       - some additional padding on containers, but reduced width
+       - some tweaks in header and nav paddings/margins to make menu fit
+       - some padding/margin tweaks on news
+       - management height fixes (TBV)
+       - some padding/margin tweaks on accordion
+
+*/
+
 .single-post {
   margin-top: 100px;
   padding-bottom: 0;
@@ -180,7 +226,7 @@ p {
     font-size: 32px;
   }
   h1.hero-title {
-    margin-bottom: 50px;
+    margin-bottom: 20px;
     font-size: 42px;
     line-height: 1.36;
     letter-spacing: 1.15px;
@@ -659,18 +705,18 @@ footer .footer-links a {
 @media screen and (max-width: 991px) {
   .hero-section .hero-slide {
     height: 100vh;
-    max-height: 778px;
+    max-height: 480px;
   }
   .hero-section .hero-slide img {
     height: 100vh;
-    max-height: 778px;
+    max-height: 480px;
   }
   .hero-section .hero-slide .container .row div[class*=col] {
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 115px;
+    padding-top: 95px;
   }
   .hero-section .hero-slide p {
     font-size: 20px;
@@ -1511,6 +1557,8 @@ button[data-bs-toggle=collapse].show svg {
     margin-bottom: 20px;
   }
 }
+
+/* disabled as only form is newsletter
 form input {
   width: 100%;
   height: 47px;
@@ -1529,6 +1577,7 @@ form input::-moz-placeholder {
 form input::-webkit-input-placeholder {
   color: #fff;
 }
+*/
 
 * {
   margin: 0;
