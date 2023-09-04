@@ -100,3 +100,16 @@ _Tenth release_
 
  - Renamed CPT "mannschaften" to "mannschaft" which makes more sense - included DB changes!
  
+## [1.9.5] - 2023-09-04
+
+_Eleventh release_
+
+## Changed
+
+ - Improved ACF names in backend (not fully done yet, will require another
+   update after content changes)
+ - Switched off unused editor on pages [#10]
+ - Added Mitgliedsantraege to mobile menu
+ - Various small code refactorings/fixes 
+
+ 

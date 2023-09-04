@@ -6,8 +6,6 @@
  - Newsletter registration not working [#2]
  - Spielplan should be Trainingsplan (some display fixes done) [#4]
  - Page titles not wrapped on small screens [#7]
- - Standard editor shown in backend although not needed [#10]
- - ACF and CPT UIs not working [#11]
 
 ## Closed
 
@@ -17,6 +15,8 @@
  - Type "vollbildmitzahlen" has description that is not needed [#3]
  - Statistics on start page not properly aligned [#8]
  - Font size too small in FAQ answers [#6]
+ - ACF and CPT UIs not working [#11]
+ - Standard editor shown in backend although not needed [#10]
 
 
 
