@@ -395,7 +395,7 @@ if (function_exists('acf_add_local_field_group')) :
                                 'name' => 'text',
                                 'type' => 'wysiwyg',
                                 'instructions' => 'Der Input aus dem Eingabefeld wird inkl. Formatierungen übernommen.',
-                                'required' => 0,
+                                'required' => 1,
                                 'conditional_logic' => 0,
                                 'default_value' => '',
                                 'tabs' => 'all',
@@ -3233,7 +3233,7 @@ if (function_exists('acf_add_local_field_group')) :
             array(
                 'key' => 'field_6380e73a79e51',
                 'label' => 'Homepage-Link',
-                'name' => 'link',
+                'name' => 'homepage',
                 'type' => 'url',
                 'instructions' => 'Link zur Homepage des Sponsors',
                 'required' => 0,
