@@ -348,6 +348,9 @@ footer .footer-links a {
 .with-overlay {
   position: relative;
 }
+.without-image {
+  position: relative;           /* 230903: needed for non-image content to appear on right slides */
+}
 .with-overlay:after {
   content: "";
   position: absolute;

@@ -1,68 +1,69 @@
 <!-- Hero section-->
-    {% set a = 0 %}
-    {% for content in contentItem %}
-    {% if stats == true %}
-    <section class="hero-section inner-hero p-0" {% if contentItem.bild %} {% endif %}>
-    <div class="hero-slider mb-0">
-    {% elseif a == 0 %}
-    <section class="hero-section p-0" {% if contentItem.bild %} {% endif %}>
-    <div class="hero-slider mb-0">
-    {% endif %}
-    
+{# will only be called if contentItem | length is at least one (header-slide) #}
+
+    <section class="hero-section {{ stats ? 'inner-hero' : '' }} p-0">
+        <div class="hero-slider mb-0">
+{% for content in contentItem %}
     {% if content.headerbild %}
-        <div class="hero-slide with-overlay"><img src="{{ Image(content.headerbild).src }}" alt="hero-slide">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-8 offset-xl-2 text-center">
-                        <h1 class="hero-title text-white">{{content.headerheadline}}</h1>
-                        <p class="text-white mb-3 pb-xl-5">{{ content.headersubline }}</p>{% if content.mitbutton %}<a class="btn btn-lg btn-light" href="{{content.link}}">{{content.buttonbeschriftung}}
-                        <svg>
-                            <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
-                        </svg></a>{% endif %}
+
+            <div class="hero-slide with-overlay">
+                <img src="{{ Image(content.headerbild).src }}" alt="hero-slide">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-8 offset-xl-2 text-center">
+                            <h1 class="hero-title text-white">{{content.headerheadline}}</h1>
+                            <p class="text-white mb-3 pb-xl-5">{{ content.headersubline }}</p>
+        {% if content.mitbutton %}
+                            <a class="btn btn-lg btn-light" href="{{content.link}}">{{content.buttonbeschriftung}}
+                                <svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
+                            </a>
+        {% endif %}
+                        </div>
                     </div>
                 </div>
             </div>
-            {% if (contentItem | length) == 1  %}
-
-            {% endif %}
-            {% else %}
-    <div class="hero-slide without-image">
-          <div class="container">
-            <div class="row justify-content-end">
-              <div class="col-xl-8 offset-xl-2 text-center justify-content-end pb-0">
-                <h1 class="hero-title mb-3">{{content.headerheadline}}{{(stat)}}</h1>
-              </div>
+    {% else %}
+            <div class="hero-slide without-image">
+                <div class="container">
+                    <div class="row justify-content-end ">
+                        <div class="col-xl-8 offset-xl-2 text-center pb-0">
+                            <h1 class="hero-title mb-3">{{content.headerheadline}}</h1>
+                            <p class="mb-3 pb-xl-5">{{ content.headersubline }}</p>
+        {% if content.mitbutton %}
+                            <a class="btn btn-lg btn-light" href="{{content.link}}">{{content.buttonbeschriftung}}
+                                <svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
+                            </a>
+        {% endif %}
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
     {% endif %}
-        </div>
-        {% set a = a+1 %}
-    {% endfor %}  
-    </div> 
+{% endfor %}  
+        </div> 
 
-    {# TODO: Funktionier aktuell NUR auf der Tennisseite, weil alles hardcodiert ist...#}
-    {% if stats == true %}
-     <div class="hero-number bg-dark">
-          <div class="container h-auto position-relative start-0">
-            <div class="row h-auto flex-row">
-              <div class="col-md-4 text-center">
-                <div class="number text-white">20</div>
-                <h4 class="text-white">Außenplätze</h4>
-              </div>
-              <div class="col-md-4 text-center">
-                <div class="number text-white">3</div>
-                <h4 class="text-white">Hallenplätze</h4>
-              </div>
-              <div class="col-md-4 text-center">
-                <div class="number text-white">33</div>
-                <h4 class="text-white">Mannschaften</h4>
-              </div>
+{# TODO: Funktioniert aktuell NUR auf der Tennisseite, weil alles hardcodiert ist...#}
+{% if stats == true %}
+        <div class="hero-number bg-dark">
+            <div class="container h-auto position-relative start-0">
+                <div class="row h-auto flex-row">
+                    <div class="col-md-4 text-center">
+                        <div class="number text-white">20</div>
+                        <h4 class="text-white">Außenplätze</h4>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="number text-white">3</div>
+                        <h4 class="text-white">Hallenplätze</h4>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="number text-white">33</div>
+                        <h4 class="text-white">Mannschaften</h4>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-    {% endif %}
+        </div> <!-- hero-number -->
+{% endif %}
      
 
-</section>
+    </section>
 

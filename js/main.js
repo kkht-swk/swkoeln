@@ -5,13 +5,14 @@ $(function () {
       $(this).toggleClass('open');
     });
 
+
     // Hero section slider
     $('.hero-slider').slick({
-        infinite: true,
+        // infinite: true,
         arrows: false,
         dots: true,
-        slidesToShow: 1,
-        slidesToScroll: 1
+        // slidesToShow: 1,
+        // slidesToScroll: 1
     });
 
     // News slider
