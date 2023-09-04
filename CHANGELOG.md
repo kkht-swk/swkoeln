@@ -112,4 +112,13 @@ _Eleventh release_
  - Added Mitgliedsantraege to mobile menu
  - Various small code refactorings/fixes 
 
+## [1.9.6] - 2023-09-04
+
+_Twelvth release_
+
+## Changed
+
+ - Fix bug not displaying sponsor homepages
+
+ 
  
