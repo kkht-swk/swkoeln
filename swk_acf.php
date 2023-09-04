@@ -520,7 +520,7 @@ if (function_exists('acf_add_local_field_group')) :
                                 'min' => 1,
                                 'max' => 0,
                                 'layout' => 'table',
-                                'button_label' => '',
+                                'button_label' => 'Bild hinzufügen',
                                 'sub_fields' => array(
                                     array(
                                         'key' => 'field_63569156ab466',
@@ -703,7 +703,7 @@ if (function_exists('acf_add_local_field_group')) :
                             ),
                             array(
                                 'key' => 'field_6357ceb29b039',
-                                'label' => 'Angebote',
+                                'label' => 'Einträge',
                                 'name' => 'angebote',
                                 'type' => 'repeater',
                                 'instructions' => '',
@@ -780,7 +780,7 @@ if (function_exists('acf_add_local_field_group')) :
                                         'key' => 'field_6357cf039b03d',
                                         'label' => 'Link',
                                         'name' => 'link',
-                                        'type' => 'text',
+                                        'type' => 'url',
                                         'instructions' => '',
                                         'required' => 1,
                                         'conditional_logic' => 0,
@@ -834,7 +834,7 @@ if (function_exists('acf_add_local_field_group')) :
                             ),
                             array(
                                 'key' => 'field_6357af2d10b13',
-                                'label' => 'Angebote',
+                                'label' => 'Einträge',
                                 'name' => 'angebote',
                                 'type' => 'repeater',
                                 'instructions' => '',
@@ -933,7 +933,7 @@ if (function_exists('acf_add_local_field_group')) :
                     'layout_635254aee84d6' => array(
                         'key' => 'layout_635254aee84d6',
                         'name' => 'sportarten',
-                        'label' => 'Sportarten',
+                        'label' => 'Sportartenblock',
                         'display' => 'block',
                         'sub_fields' => array(
                             array(
@@ -1210,7 +1210,7 @@ if (function_exists('acf_add_local_field_group')) :
                                 'label' => 'Beschreibung',
                                 'name' => 'beschreibung',
                                 'type' => 'text',
-                                'instructions' => '',
+                                'instructions' => 'Wird aktuell ignoriert und nicht',
                                 'required' => 0,
                                 'conditional_logic' => 0,
                                 'wrapper' => array(
@@ -2432,6 +2432,7 @@ if (function_exists('acf_add_local_field_group')) :
                     ),
 
                     /* ALT Slide mit Text - zweispaltiges Design mit Text und daneben Bildern im Slider */
+                    /*
                     'layout_63579bc126b24' => array(
                         'key' => 'layout_63579bc126b24',
                         'name' => 'slidemittext',
@@ -2491,7 +2492,10 @@ if (function_exists('acf_add_local_field_group')) :
                         'min' => '',
                         'max' => '',
                     ),
+                    */
+
                     /* Historieüberschrift */
+                    /*
                     'layout_635690a8ab461' => array(
                         'key' => 'layout_635690a8ab461',
                         'name' => 'historytitel',
@@ -2521,6 +2525,7 @@ if (function_exists('acf_add_local_field_group')) :
                         'min' => '',
                         'max' => '',
                     ),
+                    */
 
                 ),
                 'button_label' => 'Inhaltsbereich hinzufügen',
