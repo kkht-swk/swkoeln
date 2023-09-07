@@ -1023,11 +1023,11 @@ footer .footer-links a {
   padding-top: 20px;
   font-size: 18px;
 }
-.news-detail p {
+/* .news-detail p {
   font-size: 18px;
   line-height: 28px;
   letter-spacing: 1.8px;
-}
+} */
 .news-detail p.news-date {
   margin-bottom: 40px;
   font-size: 15px;
