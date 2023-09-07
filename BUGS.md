@@ -4,8 +4,8 @@
 
  - Options not considered in "statistiken" - seem to be hardcoded [#1]
  - Newsletter registration not working [#2]
- - Spielplan should be Trainingsplan (some display fixes done) [#4]
  - Page titles not wrapped on small screens [#7]
+ - 404 page not working well [#13]
 
 ## Closed
 
@@ -17,6 +17,7 @@
  - Font size too small in FAQ answers [#6]
  - ACF and CPT UIs not working [#11]
  - Standard editor shown in backend although not needed [#10]
+ - Spielplan should be Trainingsplan (some display fixes done) [#4]
 
 
 

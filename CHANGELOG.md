@@ -120,5 +120,13 @@ _Twelvth release_
 
  - Fix bug not displaying sponsor homepages
 
- 
- 
+## [1.9.7] - 2023-09-07
+
+_Thirteenth release_
+
+## Changed
+
+ - Rename Spielplan to Trainingsplan - requires DB change!
+ - UI adaptations in Trainingsplan ACF
+ - Introduce single page for Trainingspläne
+ - Some small font size fixes
