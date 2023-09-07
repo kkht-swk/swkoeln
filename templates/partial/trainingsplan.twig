@@ -1,40 +1,42 @@
+
+{% set trainingslist = contentItem %}
 <section class="pb-5 pb-sm-0">
     <div class="container">
         <div class="row align-items-center mb-5 pb-0 pb-md-5">
             <div class="col-xl-11 offset-xl-1 text-center text-md-start">
-                <h2>{{contentItem.titel}} </h2>
-                <p>{{contentItem.beschreibung}}</p>
+                <h2>{{ trainingslist.titel }} </h2>
+                <p>{{ trainingslist.beschreibung }}</p>
             </div>
         </div>
-{% for a in contentItem.gruppe %}
-        <h4 class="fs-3 mb-3 mb-md-5 position-relative"><span class="d-sm-block">{{a.bereich}}</span>
+{% for abschnitt in trainingslist.gruppe %}
+        <h4 class="fs-3 mb-3 mb-md-5 position-relative"><span class="d-sm-block">{{abschnitt.bereich}}</span>
             <button class="bg-transparent d-inline-block d-sm-none btn-collapse" data-bs-toggle="collapse" data-bs-target="#plane-1" aria-expanded="false" aria-controls="plane-1">
                 <svg><use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-right-black"></use></svg>
             </button>
         </h4>
         <div class="row mb-5 collapse d-sm-flex" id="plane-1">
-    {% set all_trainings = a.plane|filter(elem => elem.post_status == 'publish') %}
-    {% if all_trainings|length == 0 %}
+    {% set plaene = abschnitt.plane|filter(elem => elem.post_status == 'publish') %}
+    {% if plaene|length == 0 %}
             <p>Aktuell kein Training!</p>
     {% endif %}
-    {% for b in all_trainings %}
-        {% set c = b.get_field('spielplan') %}
+    {% for p in plaene %}
+         {% set tp = p.get_field('trainingsplan') %} 
             <div class="col-lg-3 col-sm-6">
                 <div class="team-item plane-item position-relative">
                     <div class="team-item-desc bg-grey">
-                        <div class="team-item-title bg-dark text-white position-relative mt-0 top-0 start-0">{{c.name}}</div>
-                        <p class="mt-2 ps-3">{{c.jahrgang}}</p>
+                        <div class="team-item-title bg-dark text-white position-relative mt-0 top-0 start-0">{{tp.name}}</div>
+                        <p class="mt-2 ps-3">{{tp.jahrgang}}</p>
                         <ul class="mb-0 ps-0">
-        {% for d in c.termine %}
-                            <li><strong class="d-block">{{d.tag}}</strong>{{d.uhrzeit}}</li>
+        {% for t in tp.termine %}
+                            <li><strong class="d-block">{{t.tag}}</strong>{{t.uhrzeit}}</li>
         {% endfor %}
                         </ul>
                     </div>
                 </div>
             </div>
-    {%  endfor %}
-      </div>
-      <hr class="bg-dark d-block d-sm-none collapse-line">
-{% endfor %}
+    {% endfor %} {# trainings #}
+        </div>
+        <hr class="bg-dark d-block d-sm-none collapse-line">
+{% endfor %} {# abschnitte #}
     </div>
 </section>

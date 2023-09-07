@@ -1,0 +1,34 @@
+
+{% extends "base.twig" %}
+
+{% block content %}
+<!-- TWIGTMPL: single-trainingsplan.twig -->
+
+{% set c = post.get_field('trainingsplan') %}
+
+<section class="single-post">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col">
+                <h2 class="text-center">Trainingsplan: {{ post.title }}<h2>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-3 col-sm-6 ">
+                <div class="team-item plane-item position-relative">
+                    <div class="team-item-desc bg-grey">
+                        <div class="team-item-title bg-dark text-white position-relative mt-0 top-0 start-0">{{c.name}}</div>
+                        <p class="mt-2 ps-3">{{c.jahrgang}}</p>
+                        <ul class="mb-0 ps-0">
+        {% for d in c.termine %}
+                            <li><strong class="d-block">{{d.tag}}</strong>{{d.uhrzeit}}</li>
+        {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

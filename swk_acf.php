@@ -1318,7 +1318,7 @@ if (function_exists('acf_add_local_field_group')) :
                     'layout_6357a12928b93' => array(
                         'key' => 'layout_6357a12928b93',
                         'name' => 'trainingsplan',
-                        'label' => 'Trainingsplan',
+                        'label' => 'Trainingsübersicht',
                         'display' => 'block',
                         'sub_fields' => array(
                             array(
@@ -1351,7 +1351,7 @@ if (function_exists('acf_add_local_field_group')) :
                             ),
                             array(
                                 'key' => 'field_6358ddb1e38e1',
-                                'label' => 'Gruppe',
+                                'label' => 'Abschnitte',
                                 'name' => 'gruppe',
                                 'type' => 'repeater',
                                 'instructions' => '',
@@ -1360,12 +1360,12 @@ if (function_exists('acf_add_local_field_group')) :
                                 'collapsed' => '',
                                 'min' => 0,
                                 'max' => 0,
-                                'layout' => 'table',
+                                'layout' => 'row',
                                 'button_label' => '',
                                 'sub_fields' => array(
                                     array(
                                         'key' => 'field_6358de03e38e2',
-                                        'label' => 'Bereich',
+                                        'label' => 'Titel',
                                         'name' => 'bereich',
                                         'type' => 'text',
                                         'instructions' => '',
@@ -1379,21 +1379,20 @@ if (function_exists('acf_add_local_field_group')) :
                                     ),
                                     array(
                                         'key' => 'field_6358de42e38e3',
-                                        'label' => 'plane',
+                                        'label' => 'Trainings',
                                         'name' => 'plane',
                                         'type' => 'relationship',
-                                        'instructions' => '',
+                                        'instructions' => 'Wähle mindestens einen Trainingsplan',
                                         'required' => 0,
                                         'conditional_logic' => 0,
-                                        'post_type' => array(
-                                            0 => 'spielplan',
-                                        ),
+                                        // 'post_type' => array(
+                                        //     0 => 'trainingsplan',
+                                        // ),
+
+                                        'post_type' => 'trainingsplan',
+
                                         'taxonomy' => '',
-                                        'filters' => array(
-                                            0 => 'search',
-                                            1 => 'post_type',
-                                            2 => 'taxonomy',
-                                        ),
+                                        'filters' => 'search',
                                         'elements' => '',
                                         'min' => 1,
                                         'max' => '',
@@ -3039,24 +3038,19 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // Spielplandaten (eher Trainingszeiten)
+    // Trainingszeiten
     acf_add_local_field_group(array(
         'key' => 'group_6358dbbdf0112',
-        'title' => 'Spielplandaten',
+        'title' => 'Trainingszeiten',
         'fields' => array(
             array(
                 'key' => 'field_6358dbe2afc9c',
-                'label' => 'Spielplan',
-                'name' => 'spielplan',
+                // 'label' => 'Trainingsplan',
+                'name' => 'trainingsplan',
                 'type' => 'group',
                 'instructions' => '',
                 'required' => 0,
                 'conditional_logic' => 0,
-                'wrapper' => array(
-                    'width' => '',
-                    'class' => '',
-                    'id' => '',
-                ),
                 'layout' => 'block',
                 'sub_fields' => array(
                     array(
@@ -3064,14 +3058,9 @@ if (function_exists('acf_add_local_field_group')) :
                         'label' => 'Name',
                         'name' => 'name',
                         'type' => 'text',
-                        'instructions' => '',
-                        'required' => 0,
+                        'instructions' => 'Typischerweise die Altersklasse/der Teamname o.ä.',
+                        'required' => 1,
                         'conditional_logic' => 0,
-                        'wrapper' => array(
-                            'width' => '',
-                            'class' => '',
-                            'id' => '',
-                        ),
                         'default_value' => '',
                         'placeholder' => '',
                         'prepend' => '',
@@ -3083,14 +3072,9 @@ if (function_exists('acf_add_local_field_group')) :
                         'label' => 'Jahrgang',
                         'name' => 'jahrgang',
                         'type' => 'text',
-                        'instructions' => '',
+                        'instructions' => 'Optionale Angabe, für welche/n Jahrgang/Jahrgänge das Training relevant ist',
                         'required' => 0,
                         'conditional_logic' => 0,
-                        'wrapper' => array(
-                            'width' => '',
-                            'class' => '',
-                            'id' => '',
-                        ),
                         'default_value' => '',
                         'placeholder' => '',
                         'prepend' => '',
@@ -3102,14 +3086,9 @@ if (function_exists('acf_add_local_field_group')) :
                         'label' => 'Termine',
                         'name' => 'termine',
                         'type' => 'repeater',
-                        'instructions' => '',
-                        'required' => 0,
+                        'instructions' => 'Ein oder mehrere Termine',
+                        'required' => 1,
                         'conditional_logic' => 0,
-                        'wrapper' => array(
-                            'width' => '',
-                            'class' => '',
-                            'id' => '',
-                        ),
                         'collapsed' => '',
                         'min' => 1,
                         'max' => 0,
@@ -3118,17 +3097,12 @@ if (function_exists('acf_add_local_field_group')) :
                         'sub_fields' => array(
                             array(
                                 'key' => 'field_6358dc79afca0',
-                                'label' => 'Tag',
+                                'label' => 'Wochentag',
                                 'name' => 'tag',
                                 'type' => 'text',
                                 'instructions' => '',
-                                'required' => 0,
+                                'required' => 1,
                                 'conditional_logic' => 0,
-                                'wrapper' => array(
-                                    'width' => '',
-                                    'class' => '',
-                                    'id' => '',
-                                ),
                                 'default_value' => '',
                                 'placeholder' => '',
                                 'prepend' => '',
@@ -3141,13 +3115,8 @@ if (function_exists('acf_add_local_field_group')) :
                                 'name' => 'uhrzeit',
                                 'type' => 'text',
                                 'instructions' => '',
-                                'required' => 0,
+                                'required' => 1,
                                 'conditional_logic' => 0,
-                                'wrapper' => array(
-                                    'width' => '',
-                                    'class' => '',
-                                    'id' => '',
-                                ),
                                 'default_value' => '',
                                 'placeholder' => '',
                                 'prepend' => '',
@@ -3164,18 +3133,23 @@ if (function_exists('acf_add_local_field_group')) :
                 array(
                     'param' => 'post_type',
                     'operator' => '==',
-                    'value' => 'spielplan',
+                    'value' => 'trainingsplan',
                 ),
             ),
         ),
         'menu_order' => 0,
-        'position' => 'normal',
+        'position' => 'normal',  
+        // 'position' => 'acf_after_title',  
+        // 'position' => 'side',  
         'style' => 'default',
+        'style' => 'seamless',
         'label_placement' => 'top',
+        // 'label_placement' => 'left',
         'instruction_placement' => 'label',
-        'hide_on_screen' => array(
-            0 => 'the_content',
-        ),
+        // 'instruction_placement' => 'field',
+        // 'hide_on_screen' => array(
+        //     0 => 'the_content',
+        // ),
         'active' => true,
         'description' => '',
         'show_in_rest' => 0,

@@ -139,7 +139,7 @@ function create_swk_posttypes()
         )
     );
     register_post_type(
-        'spielplan',
+        'trainingsplan',
         // CPT Options
         array(
             'labels' => array(
@@ -181,6 +181,7 @@ function create_swk_posttypes()
             'rewrite' => array('slug' => 'trainingsplan'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-editor-table',
+            // 'publicly_queryable'  => false,
         )
     );
     register_post_type(
@@ -227,7 +228,7 @@ function create_swk_posttypes()
             'rewrite' => array('slug' => 'sponsoren'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-money-alt',
-            'supports' => array('title', 'author', 'revisions')
+            'supports' => array('title', 'author', 'revisions'),
         )
     );
 }
@@ -237,7 +238,7 @@ add_action('init', 'create_swk_posttypes');
 //     add_post_type_support( 'spieler', 'author' ); 
 //     add_post_type_support( 'mannschaften', 'author' ); 
 //     add_post_type_support( 'termine', 'author' ); 
-//     add_post_type_support( 'spielplan', 'author' ); 
+//     add_post_type_support( 'trainingsplan', 'author' ); 
 //     add_post_type_support( 'sponsor', 'author' ); 
 //  }
 //  add_action( 'init', 'add_author_support_to_posts' );
@@ -252,7 +253,7 @@ function swk_change_title_text($title) {
         $title = 'Name der neuen Mannschaft';
     } elseif ('termine' == $screen->post_type) {
         $title = 'Titel des neuen Termins';
-    } elseif ('spielplan' == $screen->post_type) {
+    } elseif ('trainingsplan' == $screen->post_type) {
         $title = 'Titel des neuen Trainingsplans';
     } elseif ('sponsor' == $screen->post_type) {
         $title = 'Name des neuen Sponsors';
@@ -264,7 +265,7 @@ add_filter('enter_title_here', 'swk_change_title_text');
 function sort_alphabetically($query) {
 	if ( $query->is_archive() && $query->is_main_query() ) { 
         $pt = get_query_var( 'post_type' );
-        if ( 'spieler' == $pt || 'mannschaft' == $pt || "sponsor" == $pt ) { 
+        if ( 'spieler' == $pt || 'mannschaft' == $pt || "sponsor" == $pt || "trainingsplan" == $pt ) { 
           $query->set( 'order', 'ASC' );
           $query->set( 'orderby', 'title' );
         };
