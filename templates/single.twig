@@ -47,20 +47,21 @@
             </div>
             <div class="col-12 position-relative">
               <div class="news-slider">
-			  	{% for post in posts %}
-                <div class="news-item card d-block border-0 mt-5 with-overlay overflow-hidden rounded-0 p-0"><img src="{{ Image(post.thumbnail).src }}" style="object-fit:cover; width:800px; 
+			  	{% for other in posts %}
+            {% if other.id != post.id %}
+                <div class="news-item card d-block border-0 mt-5 with-overlay overflow-hidden rounded-0 p-0"><img src="{{ Image(other.thumbnail).src }}" style="object-fit:cover; width:800px; 
                     height:500px" alt="image"><a class="news-item-tag" href="#">
                     <svg>
                       <use xlink:href="{{ site.theme.link }}/images/sprite.svg#icon-h"></use>
                     </svg></a>
                   <div class="news-item-desc">
-                    <h4><a class="text-decoration-none" href="{{post.guid}}">{{ post.title }}</a></h4><a class="btn btn-light btn-sm text-start" href="{{post.guid}}">Mehr
+                    <h4><a class="text-decoration-none" href="{{other.link}}">{{ other.title }}</a></h4><a class="btn btn-light btn-sm text-start" href="{{other.link}}">Mehr
                       <svg>
                         <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
                       </svg></a>
                   </div>
                 </div>
-
+               {% endif %}
                {% endfor %}
               </div>
               <div class="text-center mt-5"><a class="btn btn-dark text-start d-inline-block d-md-none" href="#">Alle News
