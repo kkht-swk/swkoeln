@@ -38,7 +38,7 @@
                 <div class="player-item with-overlay">
                 {% set img = Image(spieler.bild) %}
                     <div class="player-item-image text-center"><img src="{{ img.src }}" style="object-fit:cover; width:250px; height:340px" alt="{{ img.alt }}"></div>
-                    <div class="player-item-info bg-dark d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ spieler.title }}</span>
+                    <div class="player-item-info bg-black d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ spieler.title }}</span>
         {% if (spieler.rueckennummer == "0") %}
                         <div class="player-item-number">&nbsp;</div>
         {% else %}

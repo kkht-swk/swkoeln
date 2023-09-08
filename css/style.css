@@ -418,8 +418,8 @@ footer .footer-links a {
 }
 
 
-.bg-dark {
-  background: #000 !important;
+.bg-black {
+  background: #000 
 }
 
 .bg-grey {
@@ -1188,17 +1188,17 @@ footer .footer-links a {
 .club .container {
   z-index: 1;
 }
-.club .bg-dark {
+.club .bg-black {
   padding-top: 41px;
   padding-bottom: 48px;
   background: rgba(0, 0, 0, 0.9);
 }
-.club .bg-dark p {
+.club .bg-black p {
   line-height: 1.75;
   letter-spacing: 0.6px;
   font-size: 16px;
 }
-.club .bg-dark .description {
+.club .bg-black .description {
   max-width: 300px;
 }
 .club .pattern-image {
