@@ -5,10 +5,10 @@
  - Options not considered in "statistiken" - seem to be hardcoded [#1]
  - Newsletter registration not working [#2]
  - Page titles not wrapped on small screens [#7]
- - 404 page not working well [#13]
 
 ## Closed
 
+ - 404 page not working well [#13]
  - Datenschutzerklärung needs an update [#12]
  - Google fonts and bootstrap not locally installed [#9]
  - "Draft" status not considered in frontend [#5]

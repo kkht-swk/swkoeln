@@ -1,5 +1,27 @@
 {% extends "base.twig" %}
 
 {% block content %}
-	Sorry, we couldn't find what you're looking for.
+<section class="hero-section inner-hero p-0">
+    <div class="hero-slide with-overlay"><img src="{{ site.theme.link }}/images/hole-in-the-goal-net.jpg" alt="Loch im Netz">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6 offset-xl-3 text-center">
+                    <h1 class="hero-title text-white">{{  ueberschrift  }}...?!</h1>
+                    <p class="text-white mb-3 pb-xl-5">Auch 404 genannt</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-8">
+                <p>Unter dieser Adresse gibt es leider nichts - und eigentlich sollte man hier auch gar nicht hinkommen. Aber wie immer im Sport: Manchmal geht was daneben.
+                Dabei ist  <a href="/">unsere Homepage</a> voll mit spannenden Inhalten!
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
