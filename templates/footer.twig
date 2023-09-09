@@ -6,7 +6,7 @@
                     <div class="row mb-4 flex sponsor-slide">
             {% for sponsor in sponsoren %}
                         <div class="col-md-2 col-sm-1" style="display:flex;padding-left:20px;padding-right:20px;align-items: center; ">
-                            <a href="{{sponsor.homepage}}"><img src="{{ Image(sponsor.slider_image).src }}" style=" height:auto; max-height:100px;" 
+                            <a href="{{sponsor.homepage}}"><img src="{{ get_image(sponsor.slider_image).src }}" style=" height:auto; max-height:100px;" 
                                 alt="Sponsor {{ sponsor.title }}"></a>
                         </div>
             {% endfor %}

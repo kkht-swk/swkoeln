@@ -4,7 +4,7 @@
             <div class="col-lg-6 offset-md-1 col-md-10 offset-md-1">
               <div class="news-detail-slider mt-0">
                 {% for bild in contentItem.bilder %}
-                <div><img src="{{ Image(bild.bild).src }}" style="object-fit:cover; width:600px; height:400px; " alt="gastronom-slider"></div>
+                <div><img src="{{ get_image(bild.bild).src }}" style="object-fit:cover; width:600px; height:400px; " alt="gastronom-slider"></div>
                 {% endfor %}
               </div>
             </div>

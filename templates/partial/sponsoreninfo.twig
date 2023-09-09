@@ -19,7 +19,7 @@
               <div class="accordion accordion-flush mx-0 mb-5 mb-md-0">
               {% for daten in contentItem.daten %}
                 <div class="accordion-item small-item px-0">
-                  <h2 class="accordion-header"><a class="accordion-button collapsed text-decoration-none" href="{{Image(daten.datei).src}}" download>{{daten.dateibeschreibung}}</a></h2>
+                  <h2 class="accordion-header"><a class="accordion-button collapsed text-decoration-none" href="{{get_image(daten.datei).src}}" download>{{daten.dateibeschreibung}}</a></h2>
                 </div>
                 {% endfor %}
               </div>

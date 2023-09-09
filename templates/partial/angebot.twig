@@ -8,7 +8,7 @@
                 </div>
                 {% set angebot = contentItem.angebote.0 %}
                 <div class="col-12 mt-5 position-relative">
-                    <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ Image(angebot.bild).src }}">
+                    <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ get_image(angebot.bild).src }}">
                         <div class="news-item-desc"><i class="text-white text-uppercase">{{angebot.thema}}</i>
                             <h2><a class="text-decoration-none text-white" href="#">{{angebot.titel}} </a></h2>
                             <p class="text-white">{{angebot.beschreibung}}</p>
@@ -20,7 +20,7 @@
                 </div>
                 {% set angebot = contentItem.angebote.1 %}
                 <div class="col-md-6 mt-4">
-                    <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ Image(angebot.bild).src }}" alt="image">
+                    <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ get_image(angebot.bild).src }}" alt="image">
                         <div class="news-item-desc"><i class="text-white text-uppercase">{{angebot.thema}}</i>
                             <h2><a class="text-decoration-none text-white" href="#">{{angebot.titel}}</a></h2>
                             <p class="text-white">{{angebot.beschreibung}}</p>
@@ -31,7 +31,7 @@
                 </div>
                 {% set angebot = contentItem.angebote.2 %}
                 <div class="col-md-6 mt-4">
-                    <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ Image(angebot.bild).src }}" alt="image">
+                    <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ get_image(angebot.bild).src }}" alt="image">
                         <div class="news-item-desc"><i class="text-white text-uppercase">{{angebot.thema}}</i>
                             <h2><a class="text-decoration-none text-white" href="#">{{angebot.titel}}</a></h2>
                             <p class="text-white">{{angebot.beschreibung}}</p>

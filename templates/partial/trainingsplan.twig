@@ -19,8 +19,8 @@
     {% if plaene|length == 0 %}
             <p>Aktuell kein Training!</p>
     {% endif %}
-    {% for p in plaene %}
-         {% set tp = p.get_field('trainingsplan') %} 
+    {% for p in get_posts(plaene) %}
+         {% set tp = p.trainingsplan %} 
             <div class="col-lg-3 col-sm-6">
                 <div class="team-item plane-item position-relative">
                     <div class="team-item-desc bg-grey">
