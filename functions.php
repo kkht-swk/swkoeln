@@ -284,10 +284,17 @@ function remove_content_editor()
 }
 add_action('admin_head', 'remove_content_editor');
 
+
 if ( wp_get_environment_type() === 'production' ) {
     // Only allow fields to be edited on development
     add_filter( 'acf/settings/show_admin', '__return_false' );
 }
+
+function dequeue_acy_stuff(){
+    wp_dequeue_style( 'acy_front_messages_css' );
+    wp_dequeue_script('acy_front_messages_js');
+}
+add_action( 'wp_enqueue_scripts', 'dequeue_acy_stuff', 999 );
 
 
 
