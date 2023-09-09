@@ -2,7 +2,6 @@
 
 function create_swk_posttypes()
 {
-
     register_post_type(
         'spieler',
         array(
@@ -90,7 +89,9 @@ function create_swk_posttypes()
             'has_archive' => true,
             'rewrite' => array('slug' => 'mannschaft'),
             'show_in_rest' => true,
-            'menu_icon' => 'dashicons-groups'
+            'menu_icon' => 'dashicons-groups',
+            'supports' => array('title', 'author', 'revisions'),
+
         )
     );
     register_post_type(
@@ -107,7 +108,7 @@ function create_swk_posttypes()
                 'edit_item' => __('Termin bearbeiten'),
                 'new_item' => __('Termin neu hinzufügen'),
                 'view_item' => __('Termin anzeigen'),
-                'view_items' => __('Termin anzeigen'),
+                'view_items' => __('Termine anzeigen'),
                 'search_items' => __('Termine durchsuchen'),
                 'not_found' => __('Keine Termine gefunden'),
                 'not_found_in_trash' => __('Keine Termine im Papierkorb gefunden'),
@@ -136,6 +137,8 @@ function create_swk_posttypes()
             'rewrite' => array('slug' => 'termine'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-calendar-alt',
+            'supports' => array('title', 'author', 'revisions'),
+
         )
     );
     register_post_type(
@@ -152,7 +155,7 @@ function create_swk_posttypes()
                 'edit_item' => __('Trainingsplan bearbeiten'),
                 'new_item' => __('Trainingsplan neu hinzufügen'),
                 'view_item' => __('Trainingsplan anzeigen'),
-                'view_items' => __('Trainingsplan anzeigen'),
+                'view_items' => __('Trainingspläne anzeigen'),
                 'search_items' => __('Trainingspläne durchsuchen'),
                 'not_found' => __('Keine Trainingspläne gefunden'),
                 'not_found_in_trash' => __('Keine Trainingspläne im Papierkorb gefunden'),
@@ -181,6 +184,7 @@ function create_swk_posttypes()
             'rewrite' => array('slug' => 'trainingsplan'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-editor-table',
+            'supports' => array('title', 'author', 'revisions'),
             // 'publicly_queryable'  => false,
         )
     );
@@ -198,7 +202,7 @@ function create_swk_posttypes()
                 'edit_item' => __('Sponsor bearbeiten'),
                 'new_item' => __('Sponsor neu hinzufügen'),
                 'view_item' => __('Sponsor anzeigen'),
-                'view_items' => __('Sponsor anzeigen'),
+                'view_items' => __('Sponsoren anzeigen'),
                 'search_items' => __('Sponsoren durchsuchen'),
                 'not_found' => __('Keine Sponsoren gefunden'),
                 'not_found_in_trash' => __('Keine Sponsoren im Papierkorb gefunden'),
@@ -233,15 +237,6 @@ function create_swk_posttypes()
     );
 }
 add_action('init', 'create_swk_posttypes');
-
-// function add_author_support_to_posts() {
-//     add_post_type_support( 'spieler', 'author' ); 
-//     add_post_type_support( 'mannschaften', 'author' ); 
-//     add_post_type_support( 'termine', 'author' ); 
-//     add_post_type_support( 'trainingsplan', 'author' ); 
-//     add_post_type_support( 'sponsor', 'author' ); 
-//  }
-//  add_action( 'init', 'add_author_support_to_posts' );
  
  
 function swk_change_title_text($title) {
