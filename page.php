@@ -23,7 +23,7 @@
 
 $context = Timber::context();
 
-$timber_post     = new Timber\Post();
+$timber_post     = Timber::get_post();
 $context['post'] = $timber_post;
 
 // load relevant posts 
@@ -56,13 +56,13 @@ $context['random_posts'] = $obj;
 */
 
 // if we are to display news, make sure to filter only relevant items
-foreach($timber_post->get_field('content') as &$contentItem) {
+foreach($timber_post->meta('content') as &$contentItem) {
     if ( $contentItem['acf_fc_layout'] === 'news' ) {
            if ($contentItem['allposts'] == false) {
                 $context['newsPosts'] = Timber::get_posts('cat='.$contentItem['tax']);
            }
            else {
-                $context['newsPosts'] = new Timber\PostQuery([
+                $context['newsPosts'] = Timber::get_posts([
                     'post_type' => 'post',
                     'posts_per_page' => 9,
                     'orderby' => array (
@@ -72,6 +72,5 @@ foreach($timber_post->get_field('content') as &$contentItem) {
            }
     }
 }
-
 
 Timber::render( array( 'page-' . $timber_post->post_name . '.twig', 'page.twig' ), $context );

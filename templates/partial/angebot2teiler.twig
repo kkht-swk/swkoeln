@@ -7,7 +7,7 @@
             </div>
             {% set angebote = contentItem.angebote.0 %}
             <div class="col-md-6 mt-4 position-relative">
-              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ Image(angebote.bild).src }}" style="object-fit:cover; width:700px; height:500px; ">
+              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ get_image(angebote.bild).src }}" style="object-fit:cover; width:700px; height:500px; ">
                 <div class="news-item-desc"><i class="text-white text-uppercase">{{angebote.thema}}</i>
                   <h2><a class="text-decoration-none text-white" href="#">{{angebote.titel}}</a></h2>
                   <p class="text-white">{{angebote.beschreibung}}</p><a class="btn btn-light btn-lg text-start" href="{{angebote.link}}">Mehr erfahren
@@ -20,7 +20,7 @@
               <div class="pattern-image overflow-hidden medium-pattern"><img src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
             </div>
             <div class="col-md-6 mt-4">
-              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ Image(angebote.bild).src }}" style="object-fit:cover; width:700px; height:500px;">
+              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ get_image(angebote.bild).src }}" style="object-fit:cover; width:700px; height:500px;">
                 <div class="news-item-desc"><i class="text-white text-uppercase">{{angebote.thema}}</i>
                   <h2><a class="text-decoration-none text-white" href="#">{{angebote.titel}}</a></h2>
                   <p class="text-white">{{angebote.beschreibung}}</p><a class="btn btn-light btn-lg text-start" href="{{angebote.link}}">Mehr erfahren

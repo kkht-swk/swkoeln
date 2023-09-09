@@ -5,7 +5,7 @@
               {% for bild in contentItem.bilder %}
                 
                   
-                    <img src="{{Image(bild.image).src}}" style="object-fit:cover; width:800px; 
+                    <img src="{{get_image(bild.image).src}}" style="object-fit:cover; width:800px; 
      height:500px" alt="news-image">
                   
                 

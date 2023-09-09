@@ -11,16 +11,11 @@
 
 /* **************** Timber initialization ********************************** */
 
-/**
- * If you are installing Timber as a Composer dependency in your theme, you'll need this block
- * to load your dependencies and initialize Timber. If you are using Timber via the WordPress.org
- * plug-in, you can safely delete this block.
- */
-
+// Initialize Timber. At least try ;-)
 $composer_autoload = __DIR__ . '/vendor/autoload.php';
 if (file_exists($composer_autoload)) {
     require_once $composer_autoload;
-    $timber = new Timber\Timber();
+    Timber\Timber::init();
 }
 
 
@@ -137,12 +132,9 @@ class StarterSite extends Timber\Site
      */
     public function add_to_context($context)
     {
-        // $context['foo']   = 'bar';
-        // $context['stuff'] = 'I am a value set in your functions.php file';
-        // $context['notes'] = 'These values are available everytime you call Timber::context();';
-        $context['menu']  = new Timber\Menu("main_menu");
-        $context['footer_menu']  = new Timber\Menu("footer_menu");
-        $context['top_menu']  = new Timber\Menu("top_menu");
+        $context['menu']  = Timber::get_menu("main_menu");
+        $context['footer_menu']  = Timber::get_menu("footer_menu");
+        $context['top_menu']  = Timber::get_menu("top_menu");
         $context['site']  = $this;
         $context['options'] = get_fields('option');
         return $context;
@@ -243,7 +235,7 @@ add_action('wp_enqueue_scripts', 'remove_block_css', 100);
 
 
 /* On start page, make sure not to show more than 6 posts and enable paging */
-/* TODO: Does this work? offset always initilized to 0 */
+/* TODO: Does this work? offset always initialized to 0 */
 function myprefix_query_offset(&$query)
 {
 
@@ -288,7 +280,5 @@ if ( wp_get_environment_type() === 'production' ) {
     // Only allow fields to be edited on development
     add_filter( 'acf/settings/show_admin', '__return_false' );
 }
-
-
 
 new StarterSite();

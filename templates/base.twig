@@ -52,8 +52,8 @@
 {% endblock %}  {# header #}
 
     <main>
-{% if post.get_field('header-slide') %}
-    {% include "partial/hero-section.twig" with {'contentItem': post.get_field('header-slide'), 'stats': post.get_field('stats')} %}
+{% if post.meta('header-slide') %}
+    {% include "partial/hero-section.twig" with {'contentItem': post.meta('header-slide'), 'stats': post.meta('stats')} %}
 {% endif %}
 {% block content %}
 {# each template .twig overwrites content block #}

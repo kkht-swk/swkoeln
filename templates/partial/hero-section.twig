@@ -7,7 +7,7 @@
     {% if content.headerbild %}
 
             <div class="hero-slide with-overlay">
-                <img src="{{ Image(content.headerbild).src }}" alt="hero-slide">
+                <img src="{{ get_image(content.headerbild).src }}" alt="hero-slide">
                 <div class="container">
                     <div class="row">
                         <div class="col-xl-8 offset-xl-2 text-center">

@@ -4,10 +4,10 @@
 {% block content %}
 <!-- TWIGTMPL: single-mannschaft.twig -->
 
-{% set team = post.get_field('mannschaft') %}
+{% set team = post.meta('mannschaft') %}
 
 <section class="hero-section inner-hero p-0">
-    <div class="hero-slide with-overlay"><img src="{{Image(team.bild).src}}" alt="hero-slide">
+    <div class="hero-slide with-overlay"><img src="{{get_image(team.bild).src}}" alt="hero-slide">
         <div class="container">
             <div class="row">
                 <div class="col-xl-6 offset-xl-3 text-center">
@@ -36,9 +36,9 @@
     {% for spieler in group.spieler|filter(elem => elem.post_status == 'publish') %}
             <div class="col-xl-3 col-lg-4 col-sm-6">
                 <div class="player-item with-overlay">
-                {% set img = Image(spieler.bild) %}
+                {% set img = get_image(spieler.bild) %}
                     <div class="player-item-image text-center"><img src="{{ img.src }}" style="object-fit:cover; width:250px; height:340px" alt="{{ img.alt }}"></div>
-                    <div class="player-item-info bg-black d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ spieler.title }}</span>
+                    <div class="player-item-info bg-black d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ spieler.post_title }}</span>
         {% if (spieler.rueckennummer == "0") %}
                         <div class="player-item-number">&nbsp;</div>
         {% else %}
@@ -54,7 +54,7 @@
     </div>
 </section>
 
-{% for contentItem in post.get_field('content') %}
+{% for contentItem in post.meta('content') %}
 	{% include "page-elements.twig" with {'contentItem': contentItem, 'contentLoop': loop } %}
 {% endfor %}
 
