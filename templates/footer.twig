@@ -1,56 +1,64 @@
 
-   <section class="sponsorenslider py-0">
-        <div class="bg-black text-white overflow-hidden">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="row flex sponsor-slide" style="padding-top:20px;">
-              {% for sponsor in sponsoren %}
-                            <div class="col-md-2 col-sm-1" style="display:flex;padding-left:20px;padding-right:20px;align-items: center; ">
-                                <a href="{{sponsor.homepage}}"><img src="{{ Image(sponsor.slider_image).src }}" style=" height:auto; max-height:100px;" 
-                                  alt="Sponsor {{ sponsor.title }}"></a>
+    <footer id="footer" class="overflow-hidden">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 sponsorenslider text-white overflow-hidden">
+                    <div class="row mb-4 flex sponsor-slide">
+            {% for sponsor in sponsoren %}
+                        <div class="col-md-2 col-sm-1" style="display:flex;padding-left:20px;padding-right:20px;align-items: center; ">
+                            <a href="{{sponsor.homepage}}"><img src="{{ Image(sponsor.slider_image).src }}" style=" height:auto; max-height:100px;" 
+                                alt="Sponsor {{ sponsor.title }}"></a>
+                        </div>
+            {% endfor %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>Newsletter abonnieren</h5>
+                    <p style="width: 80%;">Immer gut informiert mit dem legendären Newsletter des SWK - hier bald registrieren</p>
+                    <form action="#" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation " novalidate>
+                        <div class="col-lg-7">
+<!--
+                            <input class="py-2 ps-2 border-bottom form-control " style="border: none; border-radius: 0px; color: white;" type="text" name="nl_name" placeholder="Name" required>
+                            <input class="py-2 ps-2 border-bottom form-control" style="border: none; border-radius: 0px;color: white;" type="email" name="nl_email" placeholder="E-Mail" required>
+                            <input type="hidden" name="action" value="subscribe">
+                            <div class="py-2 ms-2 form-check">
+                                <input class="form-check-input p-0" type="checkbox" id="dsgvo" required>
+                                <label class="form-check-label" for="dsgvo">Ich akzeptiere die <a class="" href="/datenschutzerklaerung">Datenschutzerklärung</a> des SWK.</label>
                             </div>
-              {% endfor %}
+-->
+                        </div>
+                        <div class="col-lg-5 align-self-end">
+                            <button class="btn btn-light text-start me-4 align-self-end" type="submit">Bald anmelden
+                                <svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-md-5 offset-md-1 g-2 mt-5 mt-md-0 d-flex flex-column footer-low">
+                    <h5>Kontakt & Adresse</h5>
+                    <div class="row g-2 d-flex flex-grow-1 justify-content-between">
+                        <div class="col-lg-5">
+                            <p class="fs-15">
+                                Kuhweg 2o<br>
+                                50735 Köln<br>
+                                <a href="mailto:buero@kkht.de">buero@kkht.de</a><br>
+                                <a href="tel:+492219762210">+49 (0)221 9762210</a>
+                            </p>
+                        </div>
+                        <div class="col-lg-7 align-self-end">
+                            <a class="btn btn-light btn-recovery  me-4 align-self-end" style="max-width:240px;"href="/mitglied-werden">Mitglied werden
+                                <svg class="d-none d-md-block"><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
+                                <svg class="d-block d-md-none"><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-dark"></use></svg>
+                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section> 
-
-    <footer id="footer" class="bg-black text-white overflow-hidden">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5>Newsletter abonnieren</h5>
-                    <p>{{options.newsletterdescription}}<br>&nbsp;&nbsp;demnächst hier!<br><br><br><br><br><br><br></p>
-                    <p></p>
-{#
-                <form class="mt-4" action="{{options.newsletter_link}}">
-                  <div class="form-row d-flex justify-content-between flex-column flex-lg-row">
-                    <input class="bg-black border-bottom" type="email" name="email" placeholder="E-Mailadresse eingeben">
-                    <button class="btn btn-light text-start mt-3 mt-lg-0" type="submit">Jetzt anmelden
-                      <svg>
-                        <use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use>
-                      </svg>
-                    </button>
-                  </div>
-                </form>
-#}
+                <div class="col footer-low">
+                    <hr class="mt-3 d-none d-md-block">
+                    <div class="text-center">
+                        <div class="logo position-relative top-0 start-0 d-none d-md-block"><a href="{{ site.home }}"><img src="{{ site.theme.link }}/images/logo.png" alt="logo"></a></div>
+                        <div class="footer-links">{% for item in footer_menu.get_items %}<a class="text-decoration-none" href="{{item.link}}">{{item.name}}</a>{% endfor %}</div>
+                    </div>
                 </div>
-                <div class="col-md-4 offset-md-2 mt-5 mt-md-0">
-                    <h5>Kontakt & Adresse</h5>
-                    <p class="mb-0">{{options.adress}}</p>
-                    <a class="btn btn-light btn-recovery text-start mt-3 mt-md-5" href="{{options.member}}">Mitglied werden 
-                        <svg class="d-none d-md-block"><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
-                        <svg class="d-block d-md-none"><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-dark"></use></svg>
-                    </a>
-                </div>
-            </div>
-            <hr class="d-none d-md-block">
-            <div class="text-center">
-                <div class="logo position-relative top-0 start-0 d-none d-md-block"><a href="{{ site.home }}"><img src="{{ site.theme.link }}/images/logo.png" alt="logo"></a></div>
-                <div class="footer-links">{% for item in footer_menu.get_items %}<a class="text-decoration-none" href="{{item.link}}">{{item.name}}</a>{% endfor %}</div>
-            </div>
         </div>
     </footer>

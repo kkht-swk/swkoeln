@@ -130,3 +130,14 @@ _Thirteenth release_
  - UI adaptations in Trainingsplan ACF
  - Introduce single page for Trainingspläne
  - Some small font size fixes
+
+## [1.9.8] - 2023-09-09
+
+_Fourteenth release_
+
+## Changed
+
+ - Replace bg-dark class by bg-black to avoid problems with Bootstrap
+ - Implement new footer (form not yet working...)
+
+

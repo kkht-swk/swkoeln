@@ -93,13 +93,6 @@ body {
   overflow-x: hidden;
 }
 
-/* hack to make site work on small devices?! */
-@media screen and (max-width: 767px) {
-  body {
-    max-height: 80%;
-  }
-}
-
 header {
   width: 100%;
   position: absolute;
@@ -241,8 +234,16 @@ p {
   }
 }
 
+/* Footer is usually black, but for screens < 767 (bootstrap size md)
+   we make it black in upper and white in lower part (class "footer-low") */
+
 footer {
-  padding: 50px 0;
+  background: black;
+  color: white;
+  padding: 25px 0 50px 0;
+}
+footer a {
+  color: white;
 }
 footer h5 {
   margin-bottom: 20px;
@@ -253,7 +254,7 @@ footer h5 + p {
   letter-spacing: 0.78px;
 }
 footer form input {
-  margin-right: 15px;
+  color: white;
 }
 footer hr {
   margin-top: 90px;
@@ -272,26 +273,20 @@ footer .footer-links a {
 }
 
 @media screen and (max-width: 767px) {
-  footer {
-    z-index: 1;
-    position: relative;
-    padding-bottom: 25px;
+  @media screen and (max-width: 767px) {
+    footer{ 
+      background-image: linear-gradient(black 0%, black 52%, white 48%, white 0%);
+      /* background-image: linear-gradient(black 0%, black 60%, white 40%, white 0%); */
+    }
+    .footer-low {
+      color: black;
+    }
+
+    .footer-low a {
+      color: black;
+    }
   }
-  footer form {
-    margin-bottom: 35px;
-  }
-  footer form button[type=submit] {
-    max-width: 200px;
-  }
-  footer:after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 50%;
-    left: 0;
-    bottom: -7%;
-    background: #fff;
-  }
+
   footer .col-md-4 {
     position: relative;
     z-index: 1;
@@ -313,7 +308,12 @@ footer .footer-links a {
     position: relative;
     z-index: 1;
   }
-  footer .footer-links:after {
+  footer .footer-links a {
+    font-size: 14px;
+    color: #000;
+  }
+  /* add a line with full page width */
+   footer .footer-links:after {
     content: "";
     position: absolute;
     width: 100vw;
@@ -322,10 +322,6 @@ footer .footer-links a {
     top: -1px;
     background: #000;
     transform: translateX(-50%);
-  }
-  footer .footer-links a {
-    font-size: 14px;
-    color: #000;
   }
 }
 
@@ -361,15 +357,6 @@ footer .footer-links a {
   opacity: 0.45;
   background-image: linear-gradient(to bottom, #4e3737, #4e3737);
 }
-
-/* .Rectangle {
-  width: 41px;
-  height: 41px;
-  margin: 51px 46px 53px 38.1px;
-  padding: 9px 0;
-  border-radius: 20.5px;
-  background-color: #dadada;
-} */
 
 .pattern-image {
   position: absolute;
@@ -1675,8 +1662,8 @@ button[data-bs-toggle=collapse].show svg {
   }
 }
 
-/* disabled as only form is newsletter
-form input {
+
+/* form input {
   width: 100%;
   height: 47px;
   padding-left: 28px;
@@ -1684,17 +1671,28 @@ form input {
   letter-spacing: 0.83;
   color: #fff;
   border-color: #fff;
+} */
+
+.form-control {
+  background: black;
+  font-style: italic;
+  max-width: 300px;
 }
-form input::placeholder {
+
+.form-control:focus {
+  background: black;
   color: #fff;
 }
-form input::-moz-placeholder {
+
+.form-control::placeholder {
   color: #fff;
 }
-form input::-webkit-input-placeholder {
+.form-control::-moz-placeholder {
   color: #fff;
 }
-*/
+.form-control::-webkit-input-placeholder {
+  color: #fff;
+}
 
 
 
