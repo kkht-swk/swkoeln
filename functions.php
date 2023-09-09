@@ -284,5 +284,11 @@ function remove_content_editor()
 }
 add_action('admin_head', 'remove_content_editor');
 
+if ( wp_get_environment_type() === 'production' ) {
+    // Only allow fields to be edited on development
+    add_filter( 'acf/settings/show_admin', '__return_false' );
+}
+
+
 
 new StarterSite();
