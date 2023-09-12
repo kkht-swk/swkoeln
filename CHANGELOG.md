@@ -140,4 +140,12 @@ _Fourteenth release_
  - Replace bg-dark class by bg-black to avoid problems with Bootstrap
  - Implement new footer (form not yet working...)
 
+## [1.9.9] - 2023-09-12
+
+_Fifteenth release_
+
+## Added
+
+ - Implement newsletter functionality (registration, sending), requires
+   AcyMailing plugin 
 

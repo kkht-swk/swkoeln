@@ -283,8 +283,8 @@ footer .footer-links a {
 @media screen and (max-width: 767px) {
   @media screen and (max-width: 767px) {
     footer{ 
-      background-image: linear-gradient(black 0%, black 52%, white 48%, white 0%);
-      /* background-image: linear-gradient(black 0%, black 60%, white 40%, white 0%); */
+      /* background-image: linear-gradient(black 0%, black 52%, white 48%, white 0%); */
+      background-image: linear-gradient(black 0%, black 60%, white 40%, white 0%);
     }
     .footer-low {
       color: black;

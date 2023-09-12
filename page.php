@@ -74,4 +74,8 @@ foreach($timber_post->get_field('content') as &$contentItem) {
 }
 
 
+$context['action'] = isset($_REQUEST['action']) ? $_REQUEST['action'] : "none";
+$context['command'] = isset($_REQUEST['nlcmd']) ? $_REQUEST['nlcmd'] : "none";
+$context['result'] = isset($_GET['result']) ? $_GET['result'] : "none";
+
 Timber::render( array( 'page-' . $timber_post->post_name . '.twig', 'page.twig' ), $context );

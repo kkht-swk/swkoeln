@@ -167,10 +167,13 @@ class StarterSite extends Timber\Site
 }
 
 /* load custom types */
-require 'swk_cpt.php';
+require_once 'swk_cpt.php';
 
-/* load advaced custom fields (foeld groups) */
-require 'swk_acf.php';
+/* load advanced custom field groups and layout */
+require_once 'swk_acf.php';
+
+/* handle newsletter form request */
+require_once 'nlp.php';
 
 /* Remove the "post format" (Beitragsformat) selection at new posts */
 function swk_remove_post_formats()
@@ -271,10 +274,17 @@ function remove_content_editor()
 }
 add_action('admin_head', 'remove_content_editor');
 
+
 if ( wp_get_environment_type() === 'production' ) {
     // Only allow fields to be edited on development
     add_filter( 'acf/settings/show_admin', '__return_false' );
 }
+
+function dequeue_acy_stuff(){
+    wp_dequeue_style( 'acy_front_messages_css' );
+    wp_dequeue_script('acy_front_messages_js');
+}
+add_action( 'wp_enqueue_scripts', 'dequeue_acy_stuff', 999 );
 
 
 

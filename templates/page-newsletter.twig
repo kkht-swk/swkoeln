@@ -1,0 +1,48 @@
+{% extends "base.twig" %}
+{% block content %}
+<!-- TWIGTMPL: page-newsletter.twig -->
+
+{% if result|default %}
+<section class="einfachertext py-4">
+    <div class="container bg-grey p-3">
+		<div class="row">
+			<div class="col-xl-10 offset-xl-1">
+				<div class="fs-18">
+					<p class="m-0">
+<!-- {{ result }} -->
+{% if result == "subscribe-success" %}
+Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+{% elseif result == "subscribe-alreadysubscribed" %}
+Unser Newsletter ist für die angegebene Email-Adresse bereits abonniert - Danke dafür!
+{% elseif result == "subscribe-reactivated" %}
+Wir haben den Newsletter reaktiviert - Danke dafür!
+{% elseif result == "subscribe-notconfirmed" %}
+Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+{% elseif result == "subscribe-resubscribe" %}
+Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+{% elseif result == "confirm-success" %}
+Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
+{% elseif result == "confirm-alreadydone" %}
+Das Newsletter-Abonnement war bereits bestätigt.
+{% elseif result == "confirm-notsubscribed" %}
+Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
+{% elseif result == "unsubscribe-success" %}
+Die Abmeldung vom Newsletter war erfolgreich - auf Wiedersehen!
+{% elseif result == "unsubscribe-alreadydone" %}
+Die Abmeldung vom Newsletter ist bereits erfolgt - auf Wiedersehen!
+{% else %}
+Ups. Das ('{{result}}') hätte nicht passieren sollen. Bitte noch einmal versuchen.
+{% endif %}
+					</p>
+                </div>
+			</div>
+		</div>
+    </div>
+</section>
+{% endif %}
+
+  	{% for contentItem in post.get_field('content') %}
+        {% include "page-elements.twig" with {'contentItem': contentItem} %}
+    {% endfor %}
+
+{% endblock %}
