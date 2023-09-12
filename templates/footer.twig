@@ -15,11 +15,13 @@
                 <div class="col-md-6">
                     <h5>Newsletter abonnieren</h5>
                     <p style="width: 80%;">Immer gut informiert mit dem legendären Newsletter des SWK - hier registrieren:</p>
-                    <form action="/klub/newsletter/" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation " novalidate>
+                    <form action="{{ site.link }}/" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation" novalidate>
+                    {# <form action="{{ site.link }}/wp-admin/admin-post.php" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation" novalidate> #}
                         <div class="col-lg-7">
-                            <input class="py-2 ps-2 border-bottom form-control " style="border: none; border-radius: 0px; color: white;" type="text" name="nl_name" placeholder="Name" required>
-                            <input class="py-2 ps-2 border-bottom form-control" style="border: none; border-radius: 0px;color: white;" type="email" name="nl_email" placeholder="E-Mail" required>
-                            <input type="hidden" name="action" value="subscribe">
+                            <input class="py-2 ps-2 border-bottom form-control " style="border: none; border-radius: 0px; color: white;" type="text" name="nlname" placeholder="Name" required>
+                            <input class="py-2 ps-2 border-bottom form-control" style="border: none; border-radius: 0px;color: white;" type="email" name="nlemail" placeholder="E-Mail" required>
+                            <input type="hidden" name="action" value="swknl">
+                            <input type="hidden" name="nlcmd" value="subscribe">
                             <div class="py-2 ms-2 form-check">
                                 <input class="form-check-input p-0" type="checkbox" id="dsgvo" required>
                                 <label class="form-check-label" for="dsgvo">Ich akzeptiere die <a class="" href="/datenschutzerklaerung">Datenschutzerklärung</a> des SWK.</label>

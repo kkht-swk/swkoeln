@@ -180,10 +180,13 @@ class StarterSite extends Timber\Site
 }
 
 /* load custom types */
-require 'swk_cpt.php';
+require_once 'swk_cpt.php';
 
-/* load advaced custom fields (foeld groups) */
-require 'swk_acf.php';
+/* load advanced custom field groups and layout */
+require_once 'swk_acf.php';
+
+/* handle newsletter form request */
+require_once 'nlp.php';
 
 /* Remove the "post format" (Beitragsformat) selection at new posts */
 function swk_remove_post_formats()
