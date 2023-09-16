@@ -73,9 +73,11 @@ foreach($timber_post->get_field('content') as &$contentItem) {
     }
 }
 
-
+// this part is (only) relevant for newsletter form processing
 $context['action'] = isset($_REQUEST['action']) ? $_REQUEST['action'] : "none";
 $context['command'] = isset($_REQUEST['nlcmd']) ? $_REQUEST['nlcmd'] : "none";
-$context['result'] = isset($_GET['result']) ? $_GET['result'] : "none";
+if (isset($_REQUEST['result'])) {
+    $context['result'] = $_GET['result'];
+}
 
 Timber::render( array( 'page-' . $timber_post->post_name . '.twig', 'page.twig' ), $context );
