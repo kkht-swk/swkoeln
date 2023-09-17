@@ -4,6 +4,14 @@
 
  - Options not considered in "statistiken" - seem to be hardcoded [#1]
  - Page titles not wrapped on small screens [#7]
+ - Page titles that break in two rows might not display if no hero-image or 
+   hero-image with limited height [#14]
+ - neusterbeitrag (sic!) does not work [#15]
+ - imgset not used to send appropriate image sizes [#16]
+ - no fallbacks for news without featured image in "news" layout [#17] 
+ - when adding simple text, image flow etc. ist not correct. Need quite some
+   CSS for it [#18]
+ - review breakpoints, especially content-section width [#19]
 
 ## Closed
 
