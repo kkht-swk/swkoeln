@@ -2,6 +2,7 @@
 
 function create_swk_posttypes()
 {
+    /* Spieler */
     register_post_type(
         'spieler',
         array(
@@ -48,6 +49,7 @@ function create_swk_posttypes()
         )
     );
 
+    /* Mannschaft */
     register_post_type(
         'mannschaft',
         array(
@@ -91,46 +93,48 @@ function create_swk_posttypes()
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-groups',
             'supports' => array('title', 'author', 'revisions'),
-
+            'taxonomies' => array('category' ),
         )
     );
+
+    /* Termin(e) (sic) */
     register_post_type(
         'termine',
         // CPT Options
         array(
             'labels' => array(
-                'name' => __('Termine'),
-                'singular_name' => __('Termin'),
-                'menu_name' => __('Termine'),
-                'all_items' => __('Alle Termine'),
+                'name' => __('Spieltermine'),
+                'singular_name' => __('Spieltermin'),
+                'menu_name' => __('Spieltermine'),
+                'all_items' => __('Alle Spieltermine'),
                 'add_new' => __('Neu hinzufügen'),
-                'add_new_item' => __('Neuen Termin hinzufügen'),
-                'edit_item' => __('Termin bearbeiten'),
-                'new_item' => __('Termin neu hinzufügen'),
-                'view_item' => __('Termin anzeigen'),
-                'view_items' => __('Termine anzeigen'),
-                'search_items' => __('Termine durchsuchen'),
-                'not_found' => __('Keine Termine gefunden'),
-                'not_found_in_trash' => __('Keine Termine im Papierkorb gefunden'),
-                'parent' => __('Übergeordneter Termin'),
-                'featured_image' => __('Beitragsbild für diesen Termin'),
-                'set_featured_image' => __('Beitragsbild für diesen Termin festlegen'),
-                'remove_featured_image' => __('Beitragsbild von diesem Termin entfernen'),
-                'use_featured_image' => __('Als Beitragsbild für diesen Termin verwenden'),
+                'add_new_item' => __('Neuen Spieltermin hinzufügen'),
+                'edit_item' => __('Spieltermin bearbeiten'),
+                'new_item' => __('Spieltermin neu hinzufügen'),
+                'view_item' => __('Spieltermin anzeigen'),
+                'view_items' => __('Spieltermine anzeigen'),
+                'search_items' => __('Spieltermine durchsuchen'),
+                'not_found' => __('Keine Spieltermine gefunden'),
+                'not_found_in_trash' => __('Keine Spieltermine im Papierkorb gefunden'),
+                'parent' => __('Übergeordneter Spieltermin'),
+                'featured_image' => __('Beitragsbild für diesen Spieltermin'),
+                'set_featured_image' => __('Beitragsbild für diesen Spieltermin festlegen'),
+                'remove_featured_image' => __('Beitragsbild von diesem Spieltermin entfernen'),
+                'use_featured_image' => __('Als Beitragsbild für diesen Spieltermin verwenden'),
                 'archives' => __('Termin-Archiv'),
-                'insert_into_item' => __('In Termin einfügen'),
-                'uploaded_to_this_item' => __('Zu diesem Termin hochladen'),
-                'filter_items_list' => __('Termin-Liste filtern'),
-                'items_list_navigation' => __('Navigation der Termin-Liste'),
-                'items_list' => __('Termin-Liste'),
+                'insert_into_item' => __('In Spieltermin einfügen'),
+                'uploaded_to_this_item' => __('Zu diesem Spieltermin hochladen'),
+                'filter_items_list' => __('Spieltermin-Liste filtern'),
+                'items_list_navigation' => __('Navigation der Spieltermin-Liste'),
+                'items_list' => __('Spieltermin-Liste'),
                 'attributes' => __('Termin-Eigenschaften'),
-                'name_admin_bar' => __('Termin'),
-                'item_published' => __('Termin veröffentlicht'),
-                'item_published_privately' => __('Termin privat veröffentlicht.'),
-                'item_reverted_to_draft' => __('Termin auf Entwurf zurückgesetzt.'),
-                'item_scheduled' => __('Termin geplant'),
-                'item_updated' => __('Termin aktualisiert.'),
-                'parent_item_colon' => __('Übergeordneter Termin'),
+                'name_admin_bar' => __('Spieltermin'),
+                'item_published' => __('Spieltermin veröffentlicht'),
+                'item_published_privately' => __('Spieltermin privat veröffentlicht.'),
+                'item_reverted_to_draft' => __('Spieltermin auf Entwurf zurückgesetzt.'),
+                'item_scheduled' => __('Spieltermin geplant'),
+                'item_updated' => __('Spieltermin aktualisiert.'),
+                'parent_item_colon' => __('Übergeordneter Spieltermin'),
             ),
             'public' => true,
             'has_archive' => true,
@@ -138,12 +142,14 @@ function create_swk_posttypes()
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-calendar-alt',
             'supports' => array('title', 'author', 'revisions'),
+            'taxonomies' => array('category' ),
 
         )
     );
+
+    /* Trainingsplan */
     register_post_type(
         'trainingsplan',
-        // CPT Options
         array(
             'labels' => array(
                 'name' => __('Trainingspläne'),
@@ -185,12 +191,14 @@ function create_swk_posttypes()
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-editor-table',
             'supports' => array('title', 'author', 'revisions'),
+            'taxonomies' => array('category' ),
             // 'publicly_queryable'  => false,
         )
     );
+
+    /* Sponsor */
     register_post_type(
         'sponsor',
-        // CPT Options
         array(
             'labels' => array(
                 'name' => __('Sponsoren'),
