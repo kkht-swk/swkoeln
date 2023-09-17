@@ -202,7 +202,7 @@ if (function_exists('acf_add_local_field_group')) :
                 'name' => 'header-slide',
                 'type' => 'flexible_content',
                 'instructions' => 'Füge ein oder mehrere Slides hinzu. Wenn mehr als ein Header-Slide eingefügt wird, werden diese in einem "Karousell" dargestelt.',
-                'required' => 0,
+                'required' => 1,
                 'conditional_logic' => 0,
                 'layouts' => array(
                     'layout_63527ab656a3b' => array(
@@ -311,7 +311,7 @@ if (function_exists('acf_add_local_field_group')) :
                                 'placeholder' => '',
                             ),
                         ),
-                        'min' => '',
+                        'min' => '1',
                         'max' => '',
                     ),
                 ),
@@ -364,6 +364,9 @@ if (function_exists('acf_add_local_field_group')) :
     //    einfacher Text, Vorstandmitglied, Ansprechpartner,
     //    Downloads, Sponsoren, Sponsoreninfo, Neuester Beitrag, Slide mit Text,
     //    Infoboxen, Zwei Angebote, Trainingsplan, Manschaftboxen, 
+    // Wird verwendet bei 
+    //    pages        - standard type
+    //    mannschaften - CPT
     acf_add_local_field_group(array(
         'key' => 'group_635248a6422ca',
         'title' => 'Inhalt',
@@ -1131,6 +1134,8 @@ if (function_exists('acf_add_local_field_group')) :
                     ),
                     
                     /* Neuester Beitrag */
+                    /* Disabled - does not work properly */
+                    /*
                     'layout_6357922b565f3' => array(
                         'key' => 'layout_6357922b565f3',
                         'name' => 'neuster_beitrag',
@@ -1158,13 +1163,14 @@ if (function_exists('acf_add_local_field_group')) :
                         'min' => '',
                         'max' => '',
                     ),
+                    */
 
 
                     /* Vollbildmitzahlen */
                     'layout_63525b1265227' => array(
                         'key' => 'layout_63525b1265227',
                         'name' => 'vollbildmitzahlen',
-                        'label' => 'Vollbildmitzahlen',
+                        'label' => 'Vollbild mit Zahlen',
                         'display' => 'block',
                         'sub_fields' => array(
                             array(
@@ -2564,11 +2570,11 @@ if (function_exists('acf_add_local_field_group')) :
     // Mannschaftsdaten
     acf_add_local_field_group(array(
         'key' => 'group_635114a491925',
-        'title' => 'mannschaft-daten',
+        'title' => 'Mannschaftsdaten',
         'fields' => array(
             array(
                 'key' => 'field_635114bf241c8',
-                'label' => 'mannschaft',
+                'label' => 'Mannschaft',
                 'name' => 'mannschaft',
                 'type' => 'group',
                 'instructions' => '',
@@ -2583,7 +2589,7 @@ if (function_exists('acf_add_local_field_group')) :
                 'sub_fields' => array(
                     array(
                         'key' => 'field_635114ea241c9',
-                        'label' => 'name',
+                        'label' => 'Name',
                         'name' => 'name',
                         'type' => 'text',
                         'instructions' => '',
@@ -2602,7 +2608,7 @@ if (function_exists('acf_add_local_field_group')) :
                     ),
                     array(
                         'key' => 'field_635115db241ce',
-                        'label' => 'bild',
+                        'label' => 'Mannschaftsbild',
                         'name' => 'bild',
                         'type' => 'image',
                         'instructions' => '',
@@ -2813,7 +2819,7 @@ if (function_exists('acf_add_local_field_group')) :
                     'layout_63565e828e1f4' => array(
                         'key' => 'layout_63565e828e1f4',
                         'name' => 'normal_text',
-                        'label' => 'Normaler text',
+                        'label' => 'Normaler Text',
                         'display' => 'block',
                         'sub_fields' => array(
                             array(
@@ -3245,7 +3251,7 @@ if (function_exists('acf_add_local_field_group')) :
         'fields' => array(
             array(
                 'key' => 'field_6357b6403c109',
-                'label' => 'Termin',
+                'label' => 'Spieltermin',
                 'name' => 'termin',
                 'type' => 'group',
                 'instructions' => '',
