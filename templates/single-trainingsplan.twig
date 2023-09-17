@@ -4,7 +4,7 @@
 {% block content %}
 <!-- TWIGTMPL: single-trainingsplan.twig -->
 
-{% set c = post.get_field('trainingsplan') %}
+{% set c = post.meta('trainingsplan') %}
 
 <section class="single-post">
     <div class="container">

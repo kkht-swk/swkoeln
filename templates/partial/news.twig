@@ -17,7 +17,7 @@
                 <div class="col-12 position-relative">
                     <div class="news-slider">
     {% for post in newsPosts %}
-        {% set imgsrc = Image(post.thumbnail).src %}
+        {% set imgsrc = get_image(post.thumbnail).src %}
         {% if imgsrc == null%}
             {% if post.categories is empty %}
             <!-- no category -->

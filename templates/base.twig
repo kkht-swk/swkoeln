@@ -14,7 +14,7 @@
                     <div class="top-bar-nav text-end d-none d-lg-block">{% for item in top_menu.get_items() %}<a href="{{item.link}}">{{item.name}}</a>{% endfor %}</div> 
                     <nav class="navbar navbar-expand-lg p-0">
                         <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-                        <div class="logo"><a href="{{ site.home }}"><img src="{{ site.theme.link }}/images/logo.png" alt="logo"></a></div>
+                        <div class="logo"><a href="{{ site.link }}"><img src="{{ site.theme.link }}/images/logo.png" alt="logo"></a></div>
                         <div class="collapse navbar-collapse" id="nav">
                             <ul class="navbar-nav align-items-lg-center justify-content-between w-100">
 {% for item in menu.get_items %}
@@ -52,8 +52,8 @@
 {% endblock %}  {# header #}
 
     <main>
-{% if post.get_field('header-slide') %}
-    {% include "partial/hero-section.twig" with {'contentItem': post.get_field('header-slide'), 'stats': post.get_field('stats')} %}
+{% if post.meta('header-slide') %}
+    {% include "partial/hero-section.twig" with {'contentItem': post.meta('header-slide'), 'stats': post.meta('stats')} %}
 {% endif %}
 {% block content %}
 {# each template .twig overwrites content block #}

@@ -11,6 +11,14 @@
 
 /* **************** Timber initialization ********************************** */
 
+// Initialize Timber. At least try ;-)
+$composer_autoload = __DIR__ . '/vendor/autoload.php';
+if (file_exists($composer_autoload)) {
+    require_once $composer_autoload;
+    Timber\Timber::init();
+}
+
+
 /**
  * This ensures that Timber is loaded and available as a PHP class.
  * If not, it gives an error message to help direct developers on where to activate
@@ -124,12 +132,9 @@ class StarterSite extends Timber\Site
      */
     public function add_to_context($context)
     {
-        // $context['foo']   = 'bar';
-        // $context['stuff'] = 'I am a value set in your functions.php file';
-        // $context['notes'] = 'These values are available everytime you call Timber::context();';
-        $context['menu']  = new Timber\Menu("main_menu");
-        $context['footer_menu']  = new Timber\Menu("footer_menu");
-        $context['top_menu']  = new Timber\Menu("top_menu");
+        $context['menu']  = Timber::get_menu("main_menu");
+        $context['footer_menu']  = Timber::get_menu("footer_menu");
+        $context['top_menu']  = Timber::get_menu("top_menu");
         $context['site']  = $this;
         $context['options'] = get_fields('option');
         return $context;
@@ -236,7 +241,7 @@ remove_action( 'wp_head', 'feed_links_extra', 3 );
 remove_action( 'wp_head', 'feed_links', 2 );
 
 /* On start page, make sure not to show more than 6 posts and enable paging */
-/* TODO: Does this work? offset always initilized to 0 */
+/* TODO: Does this work? offset always initialized to 0 */
 function myprefix_query_offset(&$query)
 {
 

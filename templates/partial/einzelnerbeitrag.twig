@@ -6,7 +6,7 @@
               <p>{{contentItem.zeile2}}</p>
             </div>
             <div class="col-12 mt-5 position-relative">
-              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{Image(contentItem.bild).src}}" alt="image">
+              <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{get_image(contentItem.bild).src}}" alt="image">
                 <div class="news-item-desc"><i class="text-white text-uppercase">{{contentItem.thema}}</i>
                   <h2><a class="text-decoration-none text-white" href="#">{{contentItem.titel}} </a></h2>
                   <p class="text-white">{{contentItem.beschreibung}}</p><a class="btn btn-light btn-lg text-start" href="{{contentItem.link}}">Mehr erfahren

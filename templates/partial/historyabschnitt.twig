@@ -5,8 +5,7 @@
     <div class="col-lg-6 col-md-10 offset-md-1 offset-lg-0">
       <div class="news-detail-slider mt-0">
       {% for bild in contentItem.bilder %}
-        <div><img src="{{ Image(bild).src }}" style="object-fit:cover; width:800px; 
-     height:auto" alt="history-slider"></div>
+        <div><img src="{{ get_image(bild.image).src }}" style="object-fit:cover; width:800px; height:auto" alt="history-slider"></div>
         {% endfor %}
       </div>
     </div>
@@ -25,8 +24,7 @@
   <div class="col-lg-6 col-md-10 offset-md-1 offset-lg-0">
       <div class="news-detail-slider mt-0">
       {% for bild in contentItem.bilder %}
-        <div><img src="{{ Image(bild).src }}" style="object-fit:cover; width:800px; 
-     height:auto" alt="history-slider"></div>
+        <div><img src="{{ get_image(bild.image).src }}" style="object-fit:cover; width:800px; height:auto" alt="history-slider"></div>
         {% endfor %}
       </div>
     </div>

@@ -1,39 +1,41 @@
-<section class="news pt-0 pt-md-5">
+    
+    <section class="news pt-0 pt-md-5">
         <div class="container">
-          <div class="row align-items-center">
-            <div class="col-md-7 offset-xl-1 text-center text-md-start">
-              <h2>{{contentItem.uberschrift}}</h2>
-              <p>{{contentItem.beschreibung}}</p>
-            </div>
-            <div class="col-md-4">
-              <div class="text-end"><a class="btn btn-dark text-start d-none d-md-inline-block" href="{{contentItem.link}}">mehr
-                  <svg>
-                    <use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-right-dark"></use>
-                  </svg></a></div>
-            </div>
-            <div class="col-12 position-relative">
-              <div class="news-slider-large">
-              {% for mannschaft in contentItem.mannschaften %}
-              {% set a = mannschaft.get_field('mannschaft' ) %}
-                <div class="news-item card d-block border-0 mt-0 mt-md-5 mb-4 mb-md-0 with-overlay overflow-hidden rounded-0 p-0 large-item"><img src="{{ Image(a.bild).src }}" style="object-fit:cover; width:800px; height:600px; "alt="image"><a class="news-item-tag" href="#">
-                    <svg>
-                      <use xlink:href="{{site.theme.link}}/images/sprite.svg#icon-t"></use>
-                    </svg></a>
-                  <div class="news-item-desc">
-                    <h4><a class="text-decoration-none" href="#">{{a.name}}</a></h4><a class="btn btn-light btn-sm text-start" href="{{mannschaft.link}}">Mehr
-                      <svg>
-                        <use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-right-black"></use>
-                      </svg></a>
-                  </div>
+            <div class="row align-items-center">
+                <div class="col-md-7 offset-xl-1 text-center text-md-start">
+                    <h2>{{contentItem.uberschrift}}</h2>
+                    <p>{{contentItem.beschreibung}}</p>
                 </div>
-                {% endfor %}
-              </div>
-              <div class="text-center mt-5"><a class="btn btn-dark text-start d-inline-block d-md-none" href="#">mehr
-                  <svg>
-                    <use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-right-dark"></use>
-                  </svg></a></div>
-              <div class="pattern-image"><img src="{{site.theme.link}}/images/pattern.svg" alt="pattern-image"></div>
+                <div class="col-md-4">
+                    <div class="text-end">
+                        <a class="btn btn-dark text-start d-none d-md-inline-block" href="{{contentItem.link}}">mehr
+                            <svg><use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-right-dark"></use></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 position-relative">
+                    <div class="news-slider-large">
+{% for p in get_posts(contentItem.mannschaften) %}
+{% set m = p.mannschaft %}
+                        <div class="news-item card d-block border-0 mt-0 mt-md-5 mb-4 mb-md-0 with-overlay overflow-hidden rounded-0 p-0 large-item">
+                            <img src="{{ get_image(m.bild).src }}" style="object-fit:cover; width:800px; height:600px; "alt="image">
+                            <a class="news-item-tag" href="#"><svg><use xlink:href="{{site.theme.link}}/images/sprite.svg#icon-t"></use></svg></a>
+                            <div class="news-item-desc">
+                                <h4><a class="text-decoration-none" href="{{ p.link }}">{{ m.name }}</a></h4>
+                                <a class="btn btn-light btn-sm text-start" href="{{p.link}}">Mehr
+                                    <svg><use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-right-black"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+{% endfor %}
+                    </div>
+                    <div class="text-center mt-5">
+                        <a class="btn btn-dark text-start d-inline-block d-md-none" href="#">mehr
+                            <svg><use xlink:href="{{site.theme.link}}/images/sprite.svg#arrow-right-dark"></use></svg>
+                        </a>
+                    </div>
+                    <div class="pattern-image"><img src="{{site.theme.link}}/images/pattern.svg" alt="pattern-image"></div>
+                </div>
             </div>
-          </div>
         </div>
-      </section>
+    </section>
