@@ -14,10 +14,12 @@ angepasst werden
 
 ## TODOs ##
 
+See BUGS.md
+
 ## ACF Namen vs Types vs twig Files ##
 
 Aus historischen Gründen werden für die ACFs Inhaltsbereichen teils merkwürdige interne Namen verwendet,was sich dann auch in den Namen der twig-Files wiederspiegeln:
-
+```
 Inhaltsbereich                interner Name
   Text einspaltig               einfachertext
   Text 4-spaltig                4grid
@@ -44,7 +46,7 @@ Inhaltsbereich                interner Name
 UNBENUTZ bzw. ERSETZT:
   Slidemittext                  slidemittext -> ist ersetzt durch historyabschnitt, da besser implementiert
   Historie Überschrift           historytitle -> ist ersetzt durch einfachertext
-
+```
 
 
 ## Settings/Daten ##

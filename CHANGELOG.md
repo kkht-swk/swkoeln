@@ -171,3 +171,20 @@ _Fifteenth release_
  - Implement newsletter functionality (registration, sending), requires
    AcyMailing plugin 
 
+## [2.0.0] - 2023-09-17
+
+_Sixteenth release_
+
+## Added
+
+ - Implement category selector for some CPTs
+ - Document ACF characteristics in README (preliminary version)
+ - Add a few bug descriptions
+
+## Changed
+
+ - Upgrade to Timber v2.0 (rc1)
+ - Some ACF name changes, to become more clear to end users (still not finished)
+ - Remove unnecessary feed links and editor in posts
+ 
+
