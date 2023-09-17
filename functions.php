@@ -231,6 +231,9 @@ function remove_block_css()
 }
 add_action('wp_enqueue_scripts', 'remove_block_css', 100);
 
+/* Remove feed links as we do not use them anyway */
+remove_action( 'wp_head', 'feed_links_extra', 3 );
+remove_action( 'wp_head', 'feed_links', 2 );
 
 /* On start page, make sure not to show more than 6 posts and enable paging */
 /* TODO: Does this work? offset always initilized to 0 */
@@ -271,6 +274,7 @@ add_action('pre_get_posts', 'myprefix_query_offset', 1);
 function remove_content_editor()
 { 
     remove_post_type_support('page', 'editor');        
+    remove_post_type_support('post', 'editor');        
 }
 add_action('admin_head', 'remove_content_editor');
 
