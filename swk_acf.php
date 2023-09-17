@@ -202,7 +202,7 @@ if (function_exists('acf_add_local_field_group')) :
                 'name' => 'header-slide',
                 'type' => 'flexible_content',
                 'instructions' => 'Füge ein oder mehrere Slides hinzu. Wenn mehr als ein Header-Slide eingefügt wird, werden diese in einem "Karousell" dargestelt.',
-                'required' => 1,
+                'required' => 0,
                 'conditional_logic' => 0,
                 'layouts' => array(
                     'layout_63527ab656a3b' => array(
@@ -311,12 +311,12 @@ if (function_exists('acf_add_local_field_group')) :
                                 'placeholder' => '',
                             ),
                         ),
-                        'min' => '1',
+                        'min' => '',
                         'max' => '',
                     ),
                 ),
                 'button_label' => 'Header-Slide hinzufügen',
-                'min' => '1',
+                'min' => '',
                 'max' => '',
             ),
             array(
