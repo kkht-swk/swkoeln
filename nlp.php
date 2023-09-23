@@ -29,13 +29,18 @@ function process_nl_form() {
     }
     
     if (empty($the_request)) {
-        redirect_and_die("null_request");
+        redirect_and_die("no_request");
     }
     
+    $botcheck = $the_request['nlreason'];
+    if (!empty($botcheck)) {
+        redirect_and_die("bot");
+    }
+
     $command = $the_request['nlcmd'];
     
     if (empty($command)) {
-        redirect_and_die();
+        redirect_and_die("no_cmd");
     }
 
     
