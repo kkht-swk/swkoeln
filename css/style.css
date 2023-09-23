@@ -1,64 +1,3 @@
-/* 
-
-Extra small devices (phones, 600px and down) 
-@media only screen and (max-width: 600px) {...}
-
-Small devices (portrait tablets and large phones, 600px and up) 
-@media only screen and (min-width: 600px) {...}
-
-Medium devices (landscape tablets, 768px and up) 
-@media only screen and (min-width: 768px) {...}
-
-Large devices (laptops/desktops, 992px and up) 
-@media only screen and (min-width: 992px) {...}
-
-Extra large devices (large laptops and desktops, 1200px and up) 
-@media only screen and (min-width: 1200px) {...}
-
-
-ipad 9,7: logische Auflösung 1024x768
-ipad 10,5/11: logische auflösung 1112x834
-
-
-  Some rules on screen width (27):
-
-   - For screens larger 1400 px width (1): 
-       - max container width to 1280px
-   - For screen max 1400 px (1):
-       - table padding 
-   - For screen max 1200 px (1):  // large screens
-       - table padding 
-   - For screen max 991 px (8): // landscape tablets
-       - Mobile menu!
-       - Reduced font sizes for headings and paragraphs
-       - A lot of margins, paddings to be tweaked
-       - Also sizes of buttons etc.
-   - For screen max 767 px (11): // typically portrait tablets
-       - A LOT rules on padding, sizes etc.
-   - For screen max 576 px (5):  // usually phones, might also be 600px
-       - some additional padding on containers, but reduced width
-       - some tweaks in header and nav paddings/margins to make menu fit
-       - some padding/margin tweaks on news
-       - management height fixes (TBV)
-       - some padding/margin tweaks on accordion
-
-  General understanding on breakpoints:
-    Menu:
-      - On large screens > 991 we have standard menus, height: 104px
-      - On screens smaller, we have a burger menu, height: 44px
-
-    Header with Hero-Image:
-       - 100% width 
-       - screens > 1400px: max height 900, then scaled
-       - screens < 992: max height: 480
-       
-    Header without hero-image
-       -
-
-
-*/
-
-/* Some very general setting: no margins, no padding, border-box etc. */
 * {
   margin: 0;
   padding: 0;
@@ -1701,8 +1640,6 @@ button[data-bs-toggle=collapse].show svg {
 .form-control::-webkit-input-placeholder {
   color: #fff;
 }
-
-
 
 /* needed as "spamschutz" for nl registration */
 input[name="nlreason"] {
