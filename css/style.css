@@ -1704,7 +1704,7 @@ button[data-bs-toggle=collapse].show svg {
 
 
 
-/* needed as "spamschutz" for nl registration
+/* needed as "spamschutz" for nl registration */
 input[name="nlreason"] {
   display: none;
 }

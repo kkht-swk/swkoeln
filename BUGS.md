@@ -3,7 +3,6 @@
 ## Open
 
  - Options not considered in "statistiken" - seem to be hardcoded [#1]
- - Page titles not wrapped on small screens [#7]
  - Page titles that break in two rows might not display if no hero-image or 
    hero-image with limited height [#14]
  - neusterbeitrag (sic!) does not work [#15]
@@ -26,6 +25,7 @@
  - Standard editor shown in backend although not needed [#10]
  - Spielplan should be Trainingsplan (some display fixes done) [#4]
  - Newsletter registration not working [#2]
+ - Page titles not wrapped on small screens [#7]
 
 
 
