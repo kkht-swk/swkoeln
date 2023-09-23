@@ -188,3 +188,15 @@ _Sixteenth release_
  - Remove unnecessary feed links and editor in posts
  
 
+## [2.0.1] - 2023-09-23
+
+_Sixteenth release_
+
+## Added
+
+ - Simple spam protection for newsletter subscription (honeypot field)
+
+## Changed
+
+ - New versions of bootstrap and jquery
+
