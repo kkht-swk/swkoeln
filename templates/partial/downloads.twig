@@ -1,34 +1,40 @@
-<section class="pb-5 pb-sm-0">
+
+    <section class="pb-5 pb-sm-0">
         <div class="container">
-          <div class="row">
-            <div class="col-11 offset-xl-1">
-              <h4>{{contentItem.titel}}</h4>
-            </div>
-            <div class="col-xl-5 offset-xl-1 col-md-6">
-              <div class="accordion accordion-flush mx-0">
-              {% set b = 1 %}
-              {% for download in contentItem.downloads %}
-              {% if (b%2)==1 %}
-                <div class="accordion-item small-item px-0">
-                  <h2 class="accordion-header"><a class="accordion-button collapsed text-decoration-none" href="{{get_image(download.datei).src}}" download>{{download.beschreibung}} </a></h2>
-                </div> 
-                {% endif %} 
-                {% set b = b+1 %}              
-                {% endfor %}
-              </div>
-            </div>
-            <div class="col-xl-5 col-md-6">
-              <div class="accordion accordion-flush mx-0">
-              {% set b = 1 %}
-              {% for download in contentItem.downloads %}
-              {% if (b%2)==0 %}
-                <div class="accordion-item small-item px-0">
-                  <h2 class="accordion-header"><a class="accordion-button collapsed text-decoration-none" href="{{get_image(download.datei).src}}" download>{{download.beschreibung}}</a></h2>
+            <div class="row">
+                <div class="col-11 offset-xl-1">
+                    <h4>{{contentItem.titel}}</h4>
                 </div>
-               {% endif %} 
-               {% set b = b+1 %}              
-               {% endfor %}
-              </div>
+                <div class="col-xl-5 offset-xl-1 col-md-6">
+                    <div class="accordion accordion-flush mx-0">
+                    {% set b = 1 %}
+                    {% for download in contentItem.downloads %}
+                        {% if (b%2)==1 %}
+                        <div class="accordion-item small-item px-0">
+                            <h2 class="accordion-header">
+                                <a class="accordion-button collapsed text-decoration-none" href="{{download.datei.url}}" download>{{download.beschreibung}} </a>
+                            </h2>
+                        </div> 
+                        {% endif %} 
+                        {% set b = b+1 %}              
+                    {% endfor %}
+                    </div>
+                </div>
+                <div class="col-xl-5 col-md-6">
+                    <div class="accordion accordion-flush mx-0">
+                    {% set b = 1 %}
+                    {% for download in contentItem.downloads %}
+                        {% if (b%2)==0 %}
+                        <div class="accordion-item small-item px-0">
+                            <h2 class="accordion-header">
+                                <a class="accordion-button collapsed text-decoration-none" href="{{download.datei.url}}" download>{{download.beschreibung}}</a>
+                            </h2>
+                        </div>
+                        {% endif %} 
+                        {% set b = b+1 %}              
+                    {% endfor %}
+                </div>
             </div>
-          </div>
-</section>
+        </div>
+    </section>
+    
