@@ -1,7 +1,7 @@
 {% if contentItem %}
     {% if contentItem.acf_fc_layout == 'normal_text' %}
     <div class="row">
-        <div class="col-xl-6 offset-xl-3">
+        <div class="col-xl-10 offset-xl-1">
             <div id="{{contentItem.segment|replace({' ': '-', 'ä': '', 'ü': '', 'ö': ''})|lower }}">
             {{ function('do_shortcode', contentItem.text) }}
             </div>
