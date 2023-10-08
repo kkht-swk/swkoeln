@@ -994,26 +994,21 @@ if (function_exists('acf_add_local_field_group')) :
 
 
                     
-                    /* News */
+                    /* Newsblock */
                     'layout_635248d009f46' => array(
                         'key' => 'layout_635248d009f46',
                         'name' => 'news',
-                        'label' => 'News',
+                        'label' => 'Newsblock',
                         'display' => 'block',
                         'sub_fields' => array(
                             array(
                                 'key' => 'field_635249c7fca97',
-                                'label' => 'newstitle',
+                                'label' => 'Überschrift',
                                 'name' => 'newstitle',
                                 'type' => 'text',
-                                'instructions' => '',
+                                'instructions' => 'Überschrift des Newsblocks',
                                 'required' => 0,
                                 'conditional_logic' => 0,
-                                'wrapper' => array(
-                                    'width' => '',
-                                    'class' => '',
-                                    'id' => '',
-                                ),
                                 'default_value' => '',
                                 'placeholder' => '',
                                 'prepend' => '',
@@ -1022,17 +1017,12 @@ if (function_exists('acf_add_local_field_group')) :
                             ),
                             array(
                                 'key' => 'field_6357ab0bbfa1a',
-                                'label' => 'Newsbeschreibung',
+                                'label' => 'Kurztext',
                                 'name' => 'newsbeschreibung',
                                 'type' => 'text',
-                                'instructions' => '',
+                                'instructions' => 'Kurzer Text zu den angezeigten News',
                                 'required' => 0,
                                 'conditional_logic' => 0,
-                                'wrapper' => array(
-                                    'width' => '',
-                                    'class' => '',
-                                    'id' => '',
-                                ),
                                 'default_value' => '',
                                 'placeholder' => '',
                                 'prepend' => '',
@@ -1041,10 +1031,10 @@ if (function_exists('acf_add_local_field_group')) :
                             ),
                             array(
                                 'key' => 'field_6357ab58bfa1b',
-                                'label' => 'Buttonbeschriftung',
+                                'label' => 'Button-Text',
                                 'name' => 'buttonbeschriftung',
                                 'type' => 'text',
-                                'instructions' => '',
+                                'instructions' => 'Text des Link-Buttons',
                                 'required' => 0,
                                 'conditional_logic' => 0,
                                 'wrapper' => array(
@@ -1060,17 +1050,12 @@ if (function_exists('acf_add_local_field_group')) :
                             ),
                             array(
                                 'key' => 'field_6357ab76bfa1c',
-                                'label' => 'Buttonlink',
+                                'label' => 'Button-Link',
                                 'name' => 'buttonlink',
                                 'type' => 'page_link',
-                                'instructions' => '',
+                                'instructions' => 'Ziel des Link-Buttons',
                                 'required' => 0,
                                 'conditional_logic' => 0,
-                                'wrapper' => array(
-                                    'width' => '',
-                                    'class' => '',
-                                    'id' => '',
-                                ),
                                 'post_type' => array(
                                     0 => 'page',
                                 ),
@@ -1081,17 +1066,12 @@ if (function_exists('acf_add_local_field_group')) :
                             ),
                             array(
                                 'key' => 'field_637f9108be19b',
-                                'label' => 'Alle Posts ?',
+                                'label' => 'Alle Posts?',
                                 'name' => 'allposts',
                                 'type' => 'true_false',
-                                'instructions' => '',
+                                'instructions' => 'Sollen Kategorien ignoriert werden?',
                                 'required' => 0,
                                 'conditional_logic' => 0,
-                                'wrapper' => array(
-                                    'width' => '',
-                                    'class' => '',
-                                    'id' => '',
-                                ),
                                 'message' => '',
                                 'default_value' => 0,
                                 'ui' => 0,
@@ -1103,7 +1083,7 @@ if (function_exists('acf_add_local_field_group')) :
                                 'label' => 'Kategorie',
                                 'name' => 'tax',
                                 'type' => 'taxonomy',
-                                'instructions' => '',
+                                'instructions' => 'Wähle die relevanten Kategorien',
                                 'required' => 0,
                                 'conditional_logic' => array(
                                     array(
@@ -1113,11 +1093,6 @@ if (function_exists('acf_add_local_field_group')) :
                                             'value' => '1',
                                         ),
                                     ),
-                                ),
-                                'wrapper' => array(
-                                    'width' => '',
-                                    'class' => '',
-                                    'id' => '',
                                 ),
                                 'taxonomy' => 'category',
                                 'field_type' => 'radio',
@@ -1133,38 +1108,6 @@ if (function_exists('acf_add_local_field_group')) :
                         'max' => '',
                     ),
                     
-                    /* Neuester Beitrag */
-                    /* Disabled - does not work properly */
-                    /*
-                    'layout_6357922b565f3' => array(
-                        'key' => 'layout_6357922b565f3',
-                        'name' => 'neuster_beitrag',
-                        'label' => 'Neuster Beitrag',
-                        'display' => 'block',
-                        'sub_fields' => array(
-                            array(
-                                'key' => 'field_63579246565f4',
-                                'label' => 'beitrag',
-                                'name' => 'beitrag',
-                                'type' => 'post_object',
-                                'instructions' => '',
-                                'required' => 0,
-                                'conditional_logic' => 0,
-                                'post_type' => array(
-                                    0 => 'post',
-                                ),
-                                'taxonomy' => '',
-                                'allow_null' => 0,
-                                'multiple' => 0,
-                                'return_format' => 'object',
-                                'ui' => 1,
-                            ),
-                        ),
-                        'min' => '',
-                        'max' => '',
-                    ),
-                    */
-
 
                     /* Vollbildmitzahlen */
                     'layout_63525b1265227' => array(
