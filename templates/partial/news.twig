@@ -29,8 +29,9 @@
             {# TODO: Make this a random link #}
             {% set imgsrc = site.theme.link ~ "/images/logo.png" %}
         {% endif %}
-                        <div class="news-item card d-block border-0 mt-5 with-overlay overflow-hidden rounded-0 p-0"><img src="{{ imgsrc }}" 
-                            style="object-fit:cover; width:800px; height:500px" alt="{{altname}}">
+                        <div class="news-item card d-block border-0 mt-5 with-overlay overflow-hidden rounded-0 p-0">
+                            <img src="{{ imgsrc }}" 
+                                style="object-fit:cover; width:800px; height:500px" alt="{{altname}}">
                             <a class="news-item-tag" href="#"><svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#icon-h"></use></svg></a>
                             <div class="news-item-desc">
                                 <h4><a class="text-decoration-none" href="{{post.link}}">{{ post.title }}</a></h4>
