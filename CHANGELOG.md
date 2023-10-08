@@ -166,7 +166,7 @@ _Fourteenth release_
 
 _Fifteenth release_
 
-## Added
+### Added
 
  - Implement newsletter functionality (registration, sending), requires
    AcyMailing plugin 
@@ -175,13 +175,13 @@ _Fifteenth release_
 
 _Sixteenth release_
 
-## Added
+### Added
 
  - Implement category selector for some CPTs
  - Document ACF characteristics in README (preliminary version)
  - Add a few bug descriptions
 
-## Changed
+### Changed
 
  - Upgrade to Timber v2.0 (rc1)
  - Some ACF name changes, to become more clear to end users (still not finished)
@@ -192,11 +192,11 @@ _Sixteenth release_
 
 _Seventeenth release_
 
-## Added
+### Added
 
  - Simple spam protection for newsletter subscription (honeypot field)
 
-## Changed
+### Changed
 
  - New versions of bootstrap and jquery
 
@@ -204,7 +204,7 @@ _Seventeenth release_
 
 _Eighteenth release_
 
-## Changed
+### Changed
 
  - Fix handling of download items so that it works for non-images [#20]
  - Preliminary fix to show lists in plain texts
