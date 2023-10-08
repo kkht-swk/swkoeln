@@ -190,7 +190,7 @@ _Sixteenth release_
 
 ## [2.0.1] - 2023-09-23
 
-_Sixteenth release_
+_Seventeenth release_
 
 ## Added
 
@@ -199,4 +199,13 @@ _Sixteenth release_
 ## Changed
 
  - New versions of bootstrap and jquery
+
+## [2.0.2] - 2023-10-08
+
+_Eighteenth release_
+
+## Changed
+
+ - Fix handling of download items so that it works for non-images [#20]
+ - Preliminary fix to show lists in plain texts
 

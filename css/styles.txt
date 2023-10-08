@@ -54,6 +54,8 @@ ipad 10,5/11: logische auflösung 1112x834
        
     Header without hero-image
        -
+    
+    Text Blocks
 
 
 */

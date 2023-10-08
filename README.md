@@ -14,7 +14,13 @@ angepasst werden
 
 ## TODOs ##
 
-See BUGS.md
+Also see BUGS.md
+
+ - Check (and align) breakpoints
+ - Check (and align) font sizes
+ - Use preprocessor for CSS
+ - Check if "H1" can be switched off in WP Editor
+
 
 ## ACF Namen vs Types vs twig Files ##
 
