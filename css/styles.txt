@@ -1,5 +1,19 @@
 /* 
 
+Bootstrap Breakpoints:
+  xxl:   >= 1400 px
+  xl:    >= 1200 px
+  lg:    >= 992 px
+  md:    >= 768 px
+  sm:    >= 576 px
+  (none) < 576 px
+
+container: sets "max-width" to respective breakpoints
+container-{bp} is 100% until breakpoint bp, e.g. container-xl is 100% until 1200, then 1200, 1400
+container-fluid is alway 100% wide
+
+----------------------------------
+
 Extra small devices (phones, 600px and down) 
 @media only screen and (max-width: 600px) {...}
 

@@ -55,18 +55,6 @@ section {
   padding-bottom: 70px;
 }
 
-article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {
-  display: block;
-}
-
-ol, ul {
-  list-style: none;
-}
-
-ol li, ul li {
-  margin-bottom: 10px;
-}
-
 blockquote, q {
   quotes: none;
 }
@@ -373,16 +361,6 @@ footer .footer-links a {
 
 .fs-18, p.fs-18 {
   font-size: 18px;
-}
-.fs-18 ul {
-  list-style-type: disc;
-  padding-left: 0;
-  margin-left: 20px;
-}
-.fs-18 ol {
-  list-style-type: decimal;
-  padding-left: 0;
-  margin-left: 20px;
 }
 
 .fs-15, p.fs-15 {
@@ -986,20 +964,6 @@ footer .footer-links a {
   width: 20px;
   height: 20px;
 }
-.news-detail ul {
-  list-style-type: disc;
-  padding-left: 0;
-  margin-left: 20px;
-}
-.news-detail ol {
-  list-style-type: decimal;
-  padding-left: 0;
-  margin-left: 20px;
-}
-.news-detail ul li {
-  line-height: 28px;
-  letter-spacing: 1.8px;
-}
 .news-detail-slider {
   margin: 80px 0;
 }
@@ -1212,6 +1176,7 @@ footer .footer-links a {
   height: 120px;
 }
 .card ul {
+  list-style: none;
   margin-top: 28px;
 }
 .card ul li {
@@ -1584,6 +1549,7 @@ footer .footer-links a {
   padding-bottom: 23px;
 }
 .team-item.plane-item ul {
+  list-style: none;
   font-size: 20px;
 }
 .team-item.plane-item ul li {
