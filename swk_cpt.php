@@ -45,7 +45,8 @@ function create_swk_posttypes()
             'rewrite' => array('slug' => 'spieler'),
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-universal-access',
-            'supports' => array('title', 'author', 'revisions')
+            'supports' => array('title', 'author', 'revisions'),
+            'publicly_queryable'  => false,
         )
     );
 
@@ -97,7 +98,8 @@ function create_swk_posttypes()
         )
     );
 
-    /* Termin(e) (sic) */
+    /* Termin(e) (sic) - NOT USED YET - there is an ACF group, but also not used */
+    /*
     register_post_type(
         'termine',
         // CPT Options
@@ -146,7 +148,7 @@ function create_swk_posttypes()
 
         )
     );
-
+*/
     /* Trainingsplan */
     register_post_type(
         'trainingsplan',
@@ -192,7 +194,7 @@ function create_swk_posttypes()
             'menu_icon' => 'dashicons-editor-table',
             'supports' => array('title', 'author', 'revisions'),
             'taxonomies' => array('category' ),
-            // 'publicly_queryable'  => false,
+            'publicly_queryable'  => false,
         )
     );
 
@@ -241,6 +243,7 @@ function create_swk_posttypes()
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-money-alt',
             'supports' => array('title', 'author', 'revisions'),
+            'publicly_queryable'  => false,
         )
     );
 }

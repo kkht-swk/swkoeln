@@ -357,7 +357,7 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // Inhaltsbereich - viele verschiedene Layouts:
+    // Inhaltsbereich - wird verwendet in post_type == page (Seite):
     //  - News, 4Grid, Sportarten, Angebot, Vollbildmitzahlen,
     //    Formulare und INfos, Einzelbeitrag, Terminübersicht
     //    Manschaftenslide, FAQ, Historienüberschrift, Historieabschnitt,
@@ -2510,7 +2510,7 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // Mannschaftsdaten
+    // Mannschaftsdaten - wird verwendet in post_type == mannschaft (CPT)
     acf_add_local_field_group(array(
         'key' => 'group_635114a491925',
         'title' => 'Mannschaftsdaten',
@@ -2735,7 +2735,7 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // News
+    // News - wird verwendet in post_type == post (Beiträge)
     acf_add_local_field_group(array(
         'key' => 'group_63565e6534714',
         'title' => 'News',
@@ -2919,7 +2919,7 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // Spielerdaten - für CPT "Spieler"
+    // Spielerdaten - wird verwendet in post_type == spielder (CPT)
     acf_add_local_field_group(array(
         'key' => 'group_63511317dc9cb',
         'title' => 'Spielerdaten',
@@ -2982,7 +2982,7 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // Trainingszeiten
+    // Trainingszeiten - wird verwendet in post_type == trainingsplan (CPT)
     acf_add_local_field_group(array(
         'key' => 'group_6358dbbdf0112',
         'title' => 'Trainingszeiten',
@@ -3099,7 +3099,7 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // Sponsoren daten
+    // Sponsorendaten - wird verwendet in post_typr == sponsor (CPT)
     acf_add_local_field_group(array(
         'key' => 'group_6380e6b524b40',
         'title' => 'Sponsordaten',
@@ -3182,7 +3182,8 @@ if (function_exists('acf_add_local_field_group')) :
         'show_in_rest' => 0,
     ));
 
-    // Termindaten
+    // Termindaten - NOT USED YET - only in CPT "Termin", but not on any page
+    /*
     acf_add_local_field_group(array(
         'key' => 'group_6357b60b1f0b7',
         'title' => 'Termindaten',
@@ -3300,5 +3301,6 @@ if (function_exists('acf_add_local_field_group')) :
         'description' => '',
         'show_in_rest' => 0,
     ));
+    */
 
 endif;
