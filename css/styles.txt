@@ -1,12 +1,12 @@
 /* 
 
 Bootstrap Breakpoints:
-  xxl:   >= 1400 px
-  xl:    >= 1200 px
-  lg:    >= 992 px
-  md:    >= 768 px
-  sm:    >= 576 px
-  (none) < 576 px
+  xxl:   >= 1400 px  - container: 1320px
+  xl:    >= 1200 px  - container: 1140px
+  lg:    >= 992 px   - container: 960px
+  md:    >= 768 px   - container: 720px
+  sm:    >= 576 px   - container: 540px
+  (none) < 576 px    - container: ful width
 
 container: sets "max-width" to respective breakpoints
 container-{bp} is 100% until breakpoint bp, e.g. container-xl is 100% until 1200, then 1200, 1400
@@ -36,25 +36,39 @@ ipad 10,5/11: logische auflösung 1112x834
 
   Some rules on screen width (27):
 
-   - For screens larger 1400 px width (1): 
-       - max container width to 1280px
+   - For screens min 1400 px width (1): 
+       - max container width to 1280px (instead of 1320px - reason unclear)
    - For screen max 1400 px (1):
-       - table padding 
+       - additional padding (50px) in each .table-data .table-col (reason unclear) 
    - For screen max 1200 px (1):  // large screens
-       - table padding 
+       - additional padding (20px) in each .table-data .table-col (reason unclear) 
    - For screen max 991 px (8): // landscape tablets
-       - Mobile menu!
-       - Reduced font sizes for headings and paragraphs
-       - A lot of margins, paddings to be tweaked
-       - Also sizes of buttons etc.
+       - Reduced font sizes for headings and paragraphs (lines 145ff)
+       - .single-post Single post margin due to menu (line 267ff)
+       - .navbar Mobile menu (line 515ff)
+       - .btn-lg Large Button sizes reduced (line 650ff)
+       - .hero section tweaks (line 743ff)
+       - .category and .news item width and margins (line 988ff)
+       - .club padding (line 1143ff)
+       - .card sizes (line 1258ff)
    - For screen max 767 px (11): // typically portrait tablets
-       - A LOT rules on padding, sizes etc.
+       - .footer reworked (lines 211ff)
+       - .btn-sm Button sizes adapted (line 666ff)
+       - .inner-hero section adaptations (line 789ff)
+       - All kind of .cards (news, propose, ...) adaptations (line 1003ff)
+       - .club, .number items (line 1149ff)
+       - .card and .management tweaks (line 1267ff)
+       - .table-data tweaks (line 1356ff)
+       - .accordion tweaks (line 1427ff)
+       - .player-item margin (line 1510ff)
+       - .team-item margin (line 1588ff)
+       - Check: css difference between player-item and team-item
    - For screen max 576 px (5):  // usually phones, might also be 600px
-       - some additional padding on containers, but reduced width
-       - some tweaks in header and nav paddings/margins to make menu fit
-       - some padding/margin tweaks on news
-       - management height fixes (TBV)
-       - some padding/margin tweaks on accordion
+       - .container-padding added, but margin reduced (line 374ff)
+       - header/navbarpadding and markings (line 568ff)
+       - .news-detail adaptations (line 1069ff)
+       - .management-cover (line 1281ff)
+       - .accordion changes (line 1453ff)
 
   General understanding on breakpoints:
     Menu:

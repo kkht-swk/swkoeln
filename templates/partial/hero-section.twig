@@ -5,32 +5,22 @@
         <div class="hero-slider mb-0">
 {% for content in contentItem %}
     {% if content.headerbild %}
-
+        {% set textcol="text-white" %}
+        {% set buttcol="btn-light" %}
             <div class="hero-slide with-overlay">
                 <img src="{{ get_image(content.headerbild).src }}" alt="hero-slide">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xl-8 offset-xl-2 text-center">
-                            <h1 class="hero-title text-white">{{content.headerheadline}}</h1>
-                            <p class="text-white mb-3 pb-xl-5">{{ content.headersubline }}</p>
-        {% if content.mitbutton %}
-                            <a class="btn btn-lg btn-light" href="{{content.link}}">{{content.buttonbeschriftung}}
-                                <svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
-                            </a>
-        {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </div>
     {% else %}
+        {% set textcol="" %}
+        {% set buttcol="btn-dark" %}
             <div class="hero-slide without-image">
+    {% endif %}
                 <div class="container">
-                    <div class="row justify-content-end ">
-                        <div class="col-xl-8 offset-xl-2 text-center pb-0">
-                            <h1 class="hero-title mb-3">{{content.headerheadline}}</h1>
-                            <p class="mb-3 pb-xl-5">{{ content.headersubline }}</p>
+                    <div class="row h-100 align-items-center justify-content-center">
+                        <div class="col-xl-10 text-center">
+                            <h1 class="hero-title {{textcol}}">{{content.headerheadline}}</h1>
+                            <p class="{{textcol}}">{{ content.headersubline }}</p>
         {% if content.mitbutton %}
-                            <a class="btn btn-lg btn-light" href="{{content.link}}">{{content.buttonbeschriftung}}
+                            <a class="btn btn-lg {{buttcol}} mt-2 mt-lg-4" href="{{content.link}}">{{content.buttonbeschriftung}}
                                 <svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
                             </a>
         {% endif %}
@@ -38,30 +28,30 @@
                     </div>
                 </div>
             </div>
-    {% endif %}
 {% endfor %}  
         </div> 
 
 {# TODO: Funktioniert aktuell NUR auf der Tennisseite, weil alles hardcodiert ist...#}
 {% if stats == true %}
+        <!-- hero-number -->
         <div class="hero-number bg-black">
             <div class="container h-auto position-relative start-0">
                 <div class="row h-auto flex-row">
                     <div class="col-md-4 text-center">
                         <div class="number text-white">20</div>
-                        <h4 class="text-white">Außenplätze</h4>
+                        <div class="number-text text-white">Außenplätze</div>
                     </div>
                     <div class="col-md-4 text-center">
                         <div class="number text-white">3</div>
-                        <h4 class="text-white">Hallenplätze</h4>
+                        <div class="number-text text-white">Hallenplätze</div>
                     </div>
                     <div class="col-md-4 text-center">
                         <div class="number text-white">33</div>
-                        <h4 class="text-white">Mannschaften</h4>
+                        <div class="number-text text-white">Mannschaften</div>
                     </div>
                 </div>
             </div>
-        </div> <!-- hero-number -->
+        </div> 
 {% endif %}
      
 
