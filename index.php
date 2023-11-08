@@ -17,14 +17,14 @@
 
 $context = Timber::context();
 
-$timber_post     = new Timber\Post();
+$timber_post     = Timber::get_post();
 $context['post1'] = $timber_post;
 
-$context['posts'] = new Timber\PostQuery();
+$context['posts'] = Timber::get_posts();
 $context['foo']   = 'bar';
 $templates        = array( 'index.twig' );
 if ( is_home() ) {
     array_unshift( $templates, 'front-page.twig', 'home.twig' );
 }
 
-Timber::render( 'index.twig ', $context );
+Timber::render( $templates, $context );

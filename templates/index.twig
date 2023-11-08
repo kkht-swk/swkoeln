@@ -3,36 +3,20 @@
 {% block content %}
 
 <!-- index.twig -->
-
-<!-- overwritten content block -->
-<section class="hero-section p-0" >
-    <div class="hero-slider mb-0">
-    {% set headerpic = post1.meta('header-slide_0_headerbild') %}
-        <div class="hero-slide with-overlay"><img src="{{ get_image(headerpic).src }}" alt="hero-slide">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-6 offset-xl-3 text-center">
-                        <h1 class="hero-title text-white">{{post1.meta('header-slide_0_headerheadline')}}</h1>
-                        <p class="text-white mb-5 pb-xl-5">{{ post1.meta('header-slide_0_headersubline') }} </p>
-                    </div>
-                </div>
-            </div>
-		</div>
-	</div>
-<section>
-
-
+{#
 <section>
     <div class="container">
-{% set b = posts.pagination %}
-{% set current = b.current  %}
+#}
+
+{% set pages = posts.pagination %}
+{% set current = pages.current  %}
+
 {% for post in posts|slice(0,7) %}
-    {% if loop.first %}
-        {% if current == 1 %}
-        <section class="propose pt-0 pt-md-5">
+    {% if loop.first and pages.current == 1 %}
+        <section class="mb-0 pb-0">
             <div class="container">
                 <div class="row">
-                    <div class="col-12 mt-5 position-relative">
+                    <div class="col position-relative">
                         <div class="propose-item news-item with-overlay overflow-hidden mw-100"><img src="{{ post.thumbnail.src }}" alt="image">
                             <div class="news-item-desc"><i class="text-white text-uppercase">{{contentItem.thema}}</i>
                                 <h2><a class="text-decoration-none text-white" href="#">{{post.title}} </a></h2>
@@ -46,11 +30,10 @@
                     </div>
                 </div>
             </div>
-        </section> <!-- propose -->
-        {% endif %}
+        </section>
     {% else %}
         {% if a == 0 %}
-        <section class="news">
+        <section class="news mb-0 pb-0">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-md-7 offset-xl-1 text-center text-md-start">
@@ -100,9 +83,11 @@
                     <div class="pattern-image"><img src="{{ site.theme.link }}/images/pattern.svg" alt="pattern-image"></div>
                 </div> <!-- row -->
             </div> <!-- container -->
-        </section> <!-- news -->
-    </div> <!-- container -->
-</section> <!-- news -->
+        </section>
+{#
+}    </div>
+</section>
+#}
             {% endif %}
         {% endif %}
     {% endif %}

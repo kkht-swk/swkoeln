@@ -1,46 +1,41 @@
-<div style="display: flex; gap:30px; justify-content: center;">
-	<ul style="display: flex; gap:30px; ">
-	{% if posts.pagination.prev %}
-		<li><a href="{{posts.pagination.prev.link}}" class="prev {{posts.pagination.prev.link|length ? '' : 'invisible'}}"><img style=" width:41px; height:41px;" src="{{ site.theme.link }}/images/arrow-left.svg"></a></li>
-	{% endif %}
-		{% for page in posts.pagination.pages %}
-			<li style="width: 41px;
-  height: 41px;
-  
-  padding: 9px 16px 0;
-  border-radius: 20.5px;
-  background-color: #000;">
-				{% if page.link %}
-					<a style=" width: 41px;
-  height: 23px;
-  font-family: Poppins;
-  font-size: 16px;
-  font-weight: bold;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: normal;
-  letter-spacing: 0.96px;
-  text-align: center;
-  text-decoration: none;
-  color: #fff;" href="{{page.link}}" class="{{page.class}}">{{page.title}}</a>
-				{% else %}
-					<span style="
-	width: 41px;height: 23px;
-	font-family: Poppins;
-  font-size: 16px;
-  font-weight: bold;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: normal;
-  letter-spacing: 0.96px;
-  text-align: center;
-  text-decoration: none;
-  color: #fff;"  class="{{page.class}}">{{page.title}}</span>
-				{% endif %}
-			</li>
-		{% endfor %}
-	{% if posts.pagination.next %}
-		<li><a href="{{posts.pagination.next.link}}" class="next {{posts.pagination.next.link|length ? '' : 'invisible'}}"><img style=" width:41px; height:41px;" src="{{ site.theme.link }}/images/arrow-right.svg"></a></li>
-	{% endif %}
-	</ul>
-</div>
+
+    <div style="display: flex; gap:30px; justify-content: center;">
+        <ul style="display: flex; gap:30px; list-style: none">
+    {% if posts.pagination.prev %}
+            <li><a href="{{posts.pagination.prev.link}}" class="prev {{posts.pagination.prev.link|length ? '' : 'invisible'}}"><img style=" width:41px; height:41px;" src="{{ site.theme.link }}/images/arrow-left.svg"></a></li>
+    {% endif %}
+    {% for page in posts.pagination.pages %}
+            <li 
+                style="
+                    width: 41px;
+                    height: 41px;
+                    padding: 7px 16px 0;
+                    border-radius: 20px;
+                    background-color: #000;
+                    "
+                >
+                {% if page.link %}
+                    <a style=" 
+                        font-size: 18px;
+                        font-weight: bold;
+                        text-decoration: none;
+                        color: #fff;" 
+                        href="{{page.link}}" class="{{page.class}}">{{page.title}}</a>
+                {% else %}
+                    <span style="
+                        font-size: 18px;
+                        font-weight: bold;
+                        text-decoration: none;
+                        color: #fff;" 
+                        class="{{page.class}}">{{page.title}}</span>
+                {% endif %}
+            </li>
+    {% endfor %}
+    {% if posts.pagination.next %}
+            <li>
+                <a href="{{posts.pagination.next.link}}" class="next {{posts.pagination.next.link|length ? '' : 'invisible'}}">
+                    <img style=" width:41px; height:41px;" src="{{ site.theme.link }}/images/arrow-right.svg"></a>
+            </li>
+    {% endif %}
+        </ul>
+    </div>
