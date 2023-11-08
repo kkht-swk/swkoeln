@@ -209,3 +209,12 @@ _Eighteenth release_
  - Fix handling of download items so that it works for non-images [#20]
  - Preliminary fix to show lists in plain texts
 
+## [2.0.3] - 2023-11-08
+
+_Nineteenth release_
+
+### Changed
+
+ - Fix hero section to follow moble first and better fit on all screen sizes
+ - Fix newsletter registration page
+
