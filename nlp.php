@@ -226,7 +226,7 @@ function process_nl_form() {
 
 function swk_form_processor() {
     if (isset($_REQUEST['action']) && $_REQUEST['action'] == "swknl" && isset($_REQUEST['nlcmd']) && !isset($_REQUEST['result'])) {
-        process_nl_form();    
+        process_nl_form();
     }
 }
 
