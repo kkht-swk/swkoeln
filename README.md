@@ -24,7 +24,7 @@ Also see BUGS.md
 
 ## ACF Namen vs Types vs twig Files ##
 
-Aus historischen Gründen werden für die ACFs Inhaltsbereichen teils merkwürdige interne Namen verwendet,was sich dann auch in den Namen der twig-Files wiederspiegeln:
+Aus historischen Gründen werden für die ACFs Inhaltsbereichen teils merkwürdige interne Namen verwendet, was sich auch in den Namen der twig-Files wiederspiegelt:
 ```
 Inhaltsbereich                interner Name
   Text einspaltig               einfachertext

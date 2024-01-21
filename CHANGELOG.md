@@ -218,3 +218,10 @@ _Nineteenth release_
  - Fix hero section to follow moble first and better fit on all screen sizes
  - Fix newsletter registration page
 
+## [2.0.4] - 2024-01-21
+
+_Twenteeth release_
+
+### Changed
+
+ - Optimized two-column layout ("Text/Bild" - "historyabschnitt")

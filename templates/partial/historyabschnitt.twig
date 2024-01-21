@@ -1,33 +1,21 @@
-<section class="pb-5 pb-sm-0">
+<section class="pt-2">
 <div class="container">
+  <div class="row py-3 align-items-center">
+    <div class="col-xl-5 order-2 pb-2 pb-xl-0">
+      <div class="news-detail">{{contentItem.text}}</div>
+    </div>
 {% if contentItem.bildlinks == true %}
-  <div class="row py-3 pb-lg-5 align-items-center">
-    <div class="col-lg-6 col-md-10 offset-md-1 offset-lg-0">
-      <div class="news-detail-slider mt-0">
-      {% for bild in contentItem.bilder %}
-        <div><img src="{{ get_image(bild.image).src }}" style="object-fit:cover; width:800px; height:auto" alt="history-slider"></div>
-        {% endfor %}
-      </div>
-    </div>
-  <div class="col-xl-4 col-lg-6 offset-lg-0 offset-xl-1">
-    <div class="news-detail">
-      {{contentItem.text}}
-    </div>
-  </div>
+  {% set order="order-xl-1" %}
 {% else %}
-<div class="row py-3 pb-lg-5 align-items-center">
-  <div class="col-xl-4 col-lg-6 offset-lg-0 offset-xl-1">
-    <div class="news-detail">
-      {{contentItem.text}}
-    </div>
-  </div>
-  <div class="col-lg-6 col-md-10 offset-md-1 offset-lg-0">
-      <div class="news-detail-slider mt-0">
+  {% set order="" %}
+{% endif %}
+    <div class="col-xl-7 order-3 {{order}}">
+      <div class="news-detail-slider my-0">
       {% for bild in contentItem.bilder %}
-        <div><img src="{{ get_image(bild.image).src }}" style="object-fit:cover; width:800px; height:auto" alt="history-slider"></div>
-        {% endfor %}
+        <img src="{{ get_image(bild.image).src }}" style="object-fit:cover; width:800px; height:auto" alt="history-slider">
+      {% endfor %}
       </div>
     </div>
-{% endif %}
+  </div>
 </div>
 </section>
