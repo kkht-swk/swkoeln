@@ -70,7 +70,7 @@ $(function () {
       slidesToScroll: 1
     });
 
-    $('.sponsor-slide').slick({
+    $('.sponsor-slider').slick({
       dots: false,
       arrows: false,
       infinite: true,
@@ -87,8 +87,6 @@ $(function () {
           settings: {
             slidesToShow: 3,
             slidesToScroll: 3,
-            infinite: true,
-            dots: true
           }
         },
         {
