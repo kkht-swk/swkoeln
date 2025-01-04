@@ -215,7 +215,7 @@ _Nineteenth release_
 
 ### Changed
 
- - Fix hero section to follow moble first and better fit on all screen sizes
+ - Fix hero section to follow mobile first and better fit on all screen sizes
  - Fix newsletter registration page
 
 ## [2.0.4] - 2024-01-21
@@ -225,3 +225,16 @@ _Twenteeth release_
 ### Changed
 
  - Optimized two-column layout ("Text/Bild" - "historyabschnitt")
+
+## [2.0.5] - 2025-01-04
+
+_Twentyfirst release_
+
+### Changed
+
+ - Some layout fixes in 404 page
+ - Use correct logo
+ - Updates to most recent PHP modules (composer)
+ - Add namespace and proper use statements
+ - Various smaller changes/fixes
+ 
