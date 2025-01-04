@@ -1,13 +1,14 @@
 <?php
-
 /**
- * Timber starter-theme
- * https://github.com/timber/starter-theme
+ * Functions and definitions
  *
- * @package  WordPress
- * @subpackage  Timber
- * @since   Timber 0.1
+ * @link https://developer.wordpress.org/themes/basics/theme-functions/
+ * @link https://github.com/timber/starter-theme
  */
+
+// namespace swkoeln;
+
+use Timber\Timber;
 
 /* **************** Timber initialization ********************************** */
 
@@ -15,7 +16,7 @@
 $composer_autoload = __DIR__ . '/vendor/autoload.php';
 if (file_exists($composer_autoload)) {
     require_once $composer_autoload;
-    Timber\Timber::init();
+    Timber::init();
 }
 
 
@@ -50,14 +51,14 @@ Timber::$dirname = array('templates');
  * By default, Timber does NOT autoescape values. Want to enable Twig's autoescape?
  * No prob! Just set this value to true
  */
-Timber::$autoescape = false;
+// Timber::$autoescape = false;
 
 
 /**
  * We're going to configure our theme inside of a subclass of Timber\Site
  * You can move this to its own file and include here via php's include("MySite.php")
  */
-class StarterSite extends Timber\Site
+class StarterSite extends \Timber\Site
 {
     /** Add timber support. */
     public function __construct()
@@ -136,7 +137,7 @@ class StarterSite extends Timber\Site
         $context['footer_menu']  = Timber::get_menu("footer_menu");
         $context['top_menu']  = Timber::get_menu("top_menu");
         $context['site']  = $this;
-        $context['options'] = get_fields('option');
+        $context['options'] = acf_get_fields('option');
         return $context;
     }
 
@@ -152,11 +153,11 @@ class StarterSite extends Timber\Site
 
     /** This is where you can add your own functions to twig.
      *
-     * @param string $twig get extension.
+     * @param object $twig get extension.
      */
     public function add_to_twig($twig)
     {
-        $twig->addExtension(new Twig\Extension\StringLoaderExtension());
+        $twig->addExtension(new \Twig\Extension\StringLoaderExtension());
         // $twig->addFilter( new Twig\TwigFilter( 'myfoo', array( $this, 'myfoo' ) ) );
         return $twig;
     }
@@ -294,7 +295,5 @@ function dequeue_acy_stuff(){
     wp_dequeue_script('acy_front_messages_js');
 }
 add_action( 'wp_enqueue_scripts', 'dequeue_acy_stuff', 999 );
-
-
 
 new StarterSite();
