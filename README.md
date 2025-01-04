@@ -9,8 +9,7 @@ Um es zu verwenden, müssen mit composer die notwendigen Bibliotheken installier
 
 > composer install
 
-Aktuell wird timber-2.0.0-rc.1 verwendet. Das kann/muss demnächst in composer.json 
-angepasst werden
+Aktuell wird timber-2.3.1 verwendet.
 
 ## TODOs ##
 
@@ -25,34 +24,48 @@ Also see BUGS.md
 ## ACF Namen vs Types vs twig Files ##
 
 Aus historischen Gründen werden für die ACFs Inhaltsbereichen teils merkwürdige interne Namen verwendet, was sich auch in den Namen der twig-Files wiederspiegelt:
-```
-Inhaltsbereich                interner Name
-  Text einspaltig               einfachertext
-  Text 4-spaltig                4grid
-  Text/Bild 2-spalter           historyabschnitt
-  Bildbeitrag/link, 1 Bild      einzelnerbeitrag
-  Bildbeitrag/link, 2 Bilder    angebot2teiler
-  Bildbeitrag/link, 3 Bilder    angebot
-  Sportartenblock               sportarten
-  Newsblock                     news
-  Neuester Beitrag              neuster_beitrag (twig: neusterbeitrag) - TODO: DOES NOT WORK
-  Vollbild mit Zahlen           vollbildmitzahlen
-  Trainingsübersicht            trainingsplan
-  Mannschaftsboxen              mannschaften  
-  Terminübersicht               terminuebersicht - TODO: Ungetestet
-  Mannschaftenslide             mannschaftenslide - TODO: Wie viele gehen hier?
-  FAQ                           faq
-  Formulare und Infos           formulareundinfos
-  Vorstandsmitglied             vorstandsmitglied   - TODO: eigentlich "mitglieder" - oder sogar: einfach eine Liste mit Bilder, Namen, Rollen
-  Sponsoren                     sponsoren - TODO: Heute eine mauell auszuüllende Liste, könnte einfach CPTs nehmen
-  Ansprechpartner               ansprechpartner - TODO: Ungetestet
-  Downloads                     downloads
-  Sponsoreninfo                 sponsoreninfo - TODO: Eigentlich: Mediainfo o.ä.
-  Infoboxen                     infoboxen - TODO: Ungetestet
-UNBENUTZ bzw. ERSETZT:
-  Slidemittext                  slidemittext -> ist ersetzt durch historyabschnitt, da besser implementiert
-  Historie Überschrift           historytitle -> ist ersetzt durch einfachertext
-```
+
+
+|Inhaltsbereich              |Page/News   |Interner Name        |
+|----------------------------|------------|---------------------|
+|**Seiten/Pages**
+|Text einspaltig             |Page        |`einfachertext`      |
+|Text 4-spaltig              |Page        |`4grid`              |
+|Text/Bild 2-Spalter         |Page        |`historyabschnitt`   |
+|Bildbeitrag/Link, 1 Bild    |Page        |`einzelnerbeitrag`   |
+|Bildbeitrag/Link, 2 Bilder  |Page        |`angebot2teiler`     |
+|Bildbeitrag/Link, 3 Bilder  |Page        |`angebot`            |
+|Sportartenblock             |Page        |`sportarten`         |
+|Newsblock                   |Page        |`news`               |
+|Vollbild mit Zahlen         |Page        |`vollbildmitzahlen`  |
+|Trainingsübersicht          |Page        |`trainingsplan`      |
+|Manschaftsboxen             |Page        |`mannschaften`       |
+|Neuester Beitrag            |BROKEN      |`neuester_beitrag`   |
+|Terminübersicht             |Page / unused |`terminuebersicht`   |
+|Mannschaftenslide           |Page        |`mannschaftenslide`  |
+|FAQ                         |Page        |`faq`                |
+|Formulare und Infos         |Page        |`formulareundinfos`  |
+|Vorstandsmitglied           |Page        |`vorstandsmitglied`  |
+|Ansprechpartner             |Page / unused |`ansprechpartner`  |
+|Downloads                   |Page        |`downloads`  |
+|Sponsoreninfo               |Page        |`sponsoreninfo`  |
+|Infoboxen                   |Page / unused |`infoboxen`  |
+|**Beiträge/News**
+|Normaler Text               |News        |`normal_text`        |
+|Bilder Slide                |News        |`bilderslide`        |
+|Links Bild mit Text rechts  |News        |`linksbildtext`      |
+
+### Klärungsbedarf ###
+- `neuester_beitrag` -  twig: `neusterbeitrag` - does not work?
+- `terminuebersicht` - ungenutzt/ungetestet
+- `mannschaftenslide` - wie viele gehen hier? 
+- `vorstandsmitglied` - eigentlich "nur" `mitglieder` oder `person`(?)
+- `sponsoren` - heute eine manuell auszufüllende Liste, könnte CPTs nehmen
+- `ansprechpartner` - ungenutzt/ungetestet
+- `sponsoreninfo` - eigentlich: "Mediakontakt"
+- `infoboxen` - ungenutzt/ungetestet
+- `slidemittext` - war ähnlich zu `historyabschnitt`, aber schlechter, durch letzteres ersetzt (trotz des doofen Namens)
+- `historytitle` - war identisch mit und wurde ersetzt durch `einfachertext`
 
 
 ## Settings/Daten ##
