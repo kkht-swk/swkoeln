@@ -1,8 +1,15 @@
 {
+    "name": "kkht-swk/swkoeln",
+    "description": "A theme for our KKHT Schwarz-Weiss Koeln WordPress site",
+    "type": "wordpress-theme",
+    "license": "MIT",
     "require": {
         "timber/timber": "^2.0.0"
     },
     "config": {
+        "platform": {
+            "php": "8.1.30"
+        },
         "allow-plugins": {
             "composer/installers": true
         }
