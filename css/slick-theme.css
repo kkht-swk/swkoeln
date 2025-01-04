@@ -220,6 +220,7 @@
 }
 
 /* specific layouts */
+/* see https://stackoverflow.com/questions/37455322/vertical-align-content-slickslider */
 .news-detail-slider .slick-track {
     display: flex;
 }
