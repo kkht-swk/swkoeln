@@ -45,7 +45,7 @@ Ups. Das ('{{result}}') hätte nicht passieren sollen. Bitte noch einmal versuch
 </section>
 {% endif %}
 
-  	{% for contentItem in post.get_field('content') %}
+  	{% for contentItem in post.meta('content') %}
         {% include "page-elements.twig" with {'contentItem': contentItem} %}
     {% endfor %}
 
