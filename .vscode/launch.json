@@ -10,7 +10,8 @@
             "request": "launch",
             "port": 9003,
             "pathMappings": {
-                "/var/www/html/wp-content/themes/swkoeln": "${workspaceFolder}",
+                "/var/www/html": "${workspaceFolder}/../../..",
+                // "/var/www/html/wp-content/themes/swkoeln": "${workspaceFolder}",
             }
         }
     ]
