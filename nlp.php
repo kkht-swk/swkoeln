@@ -21,30 +21,30 @@ function redirect_and_die($param = null) {
 
 function process_nl_form() {
 
+
+    $is_post = false;
     switch($_SERVER['REQUEST_METHOD'])
     {
     case 'GET': $the_request = &$_GET; break;
-    case 'POST': $the_request = &$_POST; break;
+    case 'POST': $the_request = &$_POST; $is_post = true; break;
     default: $the_request = null;
     }
     
     if (empty($the_request)) {
         redirect_and_die("no_request");
     }
-    
-    $botcheck = $the_request['nlreason'];
-    if (!empty($botcheck)) {
+
+    // prevent CSRF attacks - POST requests are only allowed with nlreason set
+    if ($is_post && !isset($the_request['nlreason'])) {
         redirect_and_die("bot");
     }
 
-    $command = $the_request['nlcmd'];
-    
-    if (empty($command)) {
+    if (!isset($the_request['nlcmd'])) {
         redirect_and_die("no_cmd");
     }
-
-    
-    $listClass = new AcyMailing\Classes\ListClass();
+    $command = $the_request['nlcmd'];
+ 
+ //   $listClass = new AcyMailing\Classes\ListClass();
     $userClass = new AcyMailing\Classes\UserClass();
     $userClass->sendConf = true;        // send confirmation...
     $userClass->forceConfAdmin = true;  // ... even if it is admin user 
