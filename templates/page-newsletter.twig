@@ -20,6 +20,12 @@ Wir haben den Newsletter reaktiviert - Danke dafür!
 Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
 {% elseif result == "subscribe-resubscribe" %}
 Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+{% elseif result == "subscribe-invalidname" %}
+Der angegebene Name ist ungültig. Bitte noch einmal registrieren und dabei einen korrekten Namen eingeben.
+{% elseif result == "subscribe-incomplete" %}
+Bitte noch einmal registrieren und dabei sowohl Name als auch Email-Adresse angeben.
+{% elseif result == "subscribe-notconfirmed" %}
+Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
 {% elseif result == "confirm-success" %}
 Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
 {% elseif result == "confirm-alreadydone" %}
