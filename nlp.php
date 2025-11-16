@@ -294,7 +294,7 @@ function process_nl_form()
     // }
     else {
         // should not happen, show form
-        redirect_and_die("impossible", true);
+        redirect_and_die("impossible-" . $command, true);
     }
 }
 
