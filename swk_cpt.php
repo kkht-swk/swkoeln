@@ -46,7 +46,7 @@ function create_swk_posttypes()
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-universal-access',
             'supports' => array('title', 'author', 'revisions'),
-            'publicly_queryable'  => false,
+            'publicly_queryable'  => false,   // no single display, no search, no permalink
         )
     );
 
@@ -194,7 +194,7 @@ function create_swk_posttypes()
             'menu_icon' => 'dashicons-editor-table',
             'supports' => array('title', 'author', 'revisions'),
             'taxonomies' => array('category' ),
-            'publicly_queryable'  => false,
+            'publicly_queryable'  => false,   // no single display, no search, no permalink
         )
     );
 
@@ -243,7 +243,7 @@ function create_swk_posttypes()
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-money-alt',
             'supports' => array('title', 'author', 'revisions'),
-            'publicly_queryable'  => false,
+            'publicly_queryable'  => false,   // no single display, no search, no permalink
         )
     );
 }
