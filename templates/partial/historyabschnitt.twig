@@ -1,21 +1,22 @@
-<section class="pt-2">
-<div class="container">
-  <div class="row py-3 align-items-center">
-    <div class="col-xl-5 order-2 pb-2 pb-xl-0">
-      <div class="news-detail">{{contentItem.text}}</div>
-    </div>
-{% if contentItem.bildlinks == true %}
-  {% set order="order-xl-1" %}
-{% else %}
-  {% set order="" %}
-{% endif %}
-    <div class="col-xl-7 order-3 {{order}}">
-      <div class="news-detail-slider my-0">
-      {% for bild in contentItem.bilder %}
-        <img src="{{ get_image(bild.image).src }}" alt="">
-      {% endfor %}
-      </div>
-    </div>
-  </div>
-</div>
-</section>
+    <!-- historyabschnitt.twig (text/bild 2-spalter)-->
+    <section class="historyabschnitt pt-2">
+        <div class="container">
+            <div class="row py-3 align-items-center">
+                <div class="col-xl-5 order-2 pb-2 pb-xl-0">
+                    <div class="news-detail">{{contentItem.text}}</div>
+                </div>
+                {% if contentItem.bildlinks == true %}
+                    {% set order="order-xl-1" %}
+                {% else %}
+                    {% set order="" %}
+                {% endif %}
+                <div class="col-xl-7 order-3 {{order}}">
+                    <div class="news-detail-slider my-0">
+                    {% for bild in contentItem.bilder %}
+                        <img src="{{ get_image(bild.image).src }}" alt="">
+                    {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

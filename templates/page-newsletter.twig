@@ -1,57 +1,56 @@
 {% extends "base.twig" %}
 {% block content %}
 <!-- TWIGTMPL: page-newsletter.twig -->
-
-{% if result|default %}
-<section class="einfachertext py-4">
-    <div class="container bg-grey p-3">
-		<div class="row">
-			<div class="col-xl-10 offset-xl-1">
-				<div class="fs-18">
-					<p class="m-0">
-<!-- {{ result }} -->
-{% if result == "subscribe-success" %}
-Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
-{% elseif result == "subscribe-alreadysubscribed" %}
-Unser Newsletter ist für die angegebene Email-Adresse bereits abonniert - Danke dafür!
-{% elseif result == "subscribe-reactivated" %}
-Wir haben den Newsletter reaktiviert - Danke dafür!
-{% elseif result == "subscribe-notconfirmed" %}
-Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
-{% elseif result == "subscribe-resubscribe" %}
-Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
-{% elseif result == "subscribe-invalidname" %}
-Der angegebene Name ist ungültig. Bitte noch einmal registrieren und dabei einen korrekten Namen eingeben.
-{% elseif result == "subscribe-incomplete" %}
-Bitte noch einmal registrieren und dabei sowohl Name als auch Email-Adresse angeben.
-{% elseif result == "subscribe-notconfirmed" %}
-Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
-{% elseif result == "confirm-success" %}
-Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
-{% elseif result == "confirm-alreadydone" %}
-Das Newsletter-Abonnement war bereits bestätigt.
-{% elseif result == "confirm-notsubscribed" %}
-Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
-{% elseif result == "unsubscribe-success" %}
-Die Abmeldung vom Newsletter war erfolgreich - auf Wiedersehen!
-{% elseif result == "unsubscribe-alreadydone" %}
-Die Abmeldung vom Newsletter ist bereits erfolgt - auf Wiedersehen!
-{% elseif result == "resubscribe-success" %}
-Danke für die Wiederanmeldung zum Newsletter!
-{% elseif result == "resubscribe-nouser" %}
-Leider wurden Ihre/Deine Daten zwischenzeitlich gelöscht. Bitte unten auf der Seite neu anmelden!
-{% else %}
-Ups. Das ('{{result}}') hätte nicht passieren sollen. Bitte noch einmal versuchen.
-{% endif %}
-					</p>
+    {% if result|default %}
+    <section class="einfachertext py-4">
+        <div class="container bg-grey p-3">
+            <div class="row">
+                <div class="col-xl-10 offset-xl-1">
+                    <div class="fs-18">
+                        <p class="m-0">
+    <!-- {{ result }} -->
+    {% if result == "subscribe-success" %}
+    Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+    {% elseif result == "subscribe-alreadysubscribed" %}
+    Unser Newsletter ist für die angegebene Email-Adresse bereits abonniert - Danke dafür!
+    {% elseif result == "subscribe-reactivated" %}
+    Wir haben den Newsletter reaktiviert - Danke dafür!
+    {% elseif result == "subscribe-notconfirmed" %}
+    Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+    {% elseif result == "subscribe-resubscribe" %}
+    Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+    {% elseif result == "subscribe-invalidname" %}
+    Der angegebene Name ist ungültig. Bitte noch einmal registrieren und dabei einen korrekten Namen eingeben.
+    {% elseif result == "subscribe-incomplete" %}
+    Bitte noch einmal registrieren und dabei sowohl Name als auch Email-Adresse angeben.
+    {% elseif result == "subscribe-notconfirmed" %}
+    Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
+    {% elseif result == "confirm-success" %}
+    Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
+    {% elseif result == "confirm-alreadydone" %}
+    Das Newsletter-Abonnement war bereits bestätigt.
+    {% elseif result == "confirm-notsubscribed" %}
+    Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
+    {% elseif result == "unsubscribe-success" %}
+    Die Abmeldung vom Newsletter war erfolgreich - auf Wiedersehen!
+    {% elseif result == "unsubscribe-alreadydone" %}
+    Die Abmeldung vom Newsletter ist bereits erfolgt - auf Wiedersehen!
+    {% elseif result == "resubscribe-success" %}
+    Danke für die Wiederanmeldung zum Newsletter!
+    {% elseif result == "resubscribe-nouser" %}
+    Leider wurden Ihre/Deine Daten zwischenzeitlich gelöscht. Bitte unten auf der Seite neu anmelden!
+    {% else %}
+    Ups. Das ('{{result}}') hätte nicht passieren sollen. Bitte noch einmal versuchen.
+    {% endif %}
+                        </p>
+                    </div>
                 </div>
-			</div>
-		</div>
-    </div>
-</section>
-{% endif %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
 
-  	{% for contentItem in post.meta('content') %}
+    {% for contentItem in post.meta('content') %}
         {% include "page-elements.twig" with {'contentItem': contentItem} %}
     {% endfor %}
 

@@ -1,7 +1,7 @@
 {% extends "base.twig" %}
 {% block content %}
 <!-- TWIGTMPL: page.twig -->
-	{% for contentItem in post.meta('content') %}
+    {% for contentItem in post.meta('content') %}
         {% include "page-elements.twig" with {'contentItem': contentItem} %}
     {% endfor %}
 {% endblock %}
