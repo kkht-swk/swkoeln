@@ -23,7 +23,8 @@ Also see BUGS.md
 
 ## ACF Namen vs Types vs twig Files ##
 
-Aus historischen Gründen werden für die ACFs Inhaltsbereichen teils merkwürdige interne Namen verwendet, was sich auch in den Namen der twig-Files wiederspiegelt:
+Aus historischen Gründen werden für die ACFs Inhaltsbereichen teils merkwürdige 
+interne Namen verwendet, was sich auch in den Namen der twig-Files wiederspiegelt:
 
 
 |Inhaltsbereich              |Page/News   |Interner Name        |
@@ -91,3 +92,20 @@ Folgende Bilder sind im Code aktuell "hart verdrahtet":
 /icons/** 
  - various favicons
  
+
+## Ablauf beim Request 
+
+Es wird zunächst die index.php von Wordpress geladen. Diese übergibt dann die 
+Kontrolle gemäß der [Template Hierachy](https://developer.wordpress.org/themes/classic-themes/basics/template-hierarchy/) an die entsprechenden Files im Template:
+
+| Seite        | Zweck  |
+|--------------|--------|
+| archive.php  | Archivseite - hier unbenutzt      |
+| author.php   | Autorseite - hier unbenutzt       |
+| index.php    | The loop, aktuell nicht verwendet |
+| page.php     | Seite, Standard bei swkoeln       |
+| single.php   | Einzelbeitrag                     |
+
+### page.php
+
+Lädt den aktuellen Post (also: die aktuelle Seite), sowie alle letzten Posts (Beiträge)
