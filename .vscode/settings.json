@@ -38,10 +38,6 @@
         "pcntl",
         "pcre",
         "PDO",
-        "pdo_ibm",
-        "pdo_mysql",
-        "pdo_pgsql",
-        "pdo_sqlite",
         "pgsql",
         "Phar",
         "posix",
@@ -75,10 +71,10 @@
         "zlib",
         "wordpress"
     ],
-    "intelephense.environment.phpVersion": "8.1.30",
-    // "intelephense.environment.includePaths": [
-    //     "vendor/**",
-    // ],
+    "intelephense.environment.phpVersion": "8.4.19",
     "intelephense.environment.documentRoot": "../../..",
+    "intelephense.environment.includePaths": [
+        "../../plugins/acymailing"
+    ],
     // "intelephense.diagnostics.undefinedTypes": false,
 }
