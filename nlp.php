@@ -2,8 +2,11 @@
 
 /* https://wpmudev.com/blog/handling-form-submissions/ */
 
-if (!include_once(WP_PLUGIN_DIR . DIRECTORY_SEPARATOR . 'acymailing' . DIRECTORY_SEPARATOR . 'back' . DIRECTORY_SEPARATOR . 'helpers' . DIRECTORY_SEPARATOR . 'helper.php')) {
-    echo 'This code can not work without the AcyMailing Component';
+/* https://docs.acymailing.com/developers/custom-script-using-our-code#load-the-acymailing-library */
+$ds = DIRECTORY_SEPARATOR;
+$initFile = WP_PLUGIN_DIR . $ds .'acymailing' . $ds . 'back' . $ds . 'Core' . $ds . 'init.php';
+if (!include_once($initFile)) {
+    echo 'This code can not work without the AcyMailing plugin';
     return false;
 }
 
