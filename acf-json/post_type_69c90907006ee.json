@@ -46,7 +46,7 @@
     "public": true,
     "hierarchical": false,
     "exclude_from_search": false,
-    "publicly_queryable": false,
+    "publicly_queryable": true,
     "show_ui": true,
     "show_in_menu": true,
     "admin_menu_parent": "",
@@ -76,7 +76,8 @@
     "has_archive": false,
     "has_archive_slug": "",
     "rewrite": {
-        "permalink_rewrite": "post_type_key",
+        "permalink_rewrite": "custom_permalink",
+        "slug": "team",
         "with_front": "1",
         "feeds": "0",
         "pages": "1"
@@ -87,5 +88,5 @@
     "delete_with_user": false,
     "register_meta_box_cb": "",
     "enter_title_here": "Name des neuen Teams",
-    "modified": 1774791308
+    "modified": 1774793554
 }
