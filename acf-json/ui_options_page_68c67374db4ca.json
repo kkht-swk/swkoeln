@@ -1,0 +1,26 @@
+{
+    "key": "ui_options_page_68c67374db4ca",
+    "title": "SWK Daten",
+    "active": false,
+    "menu_order": 0,
+    "page_title": "SWK Daten",
+    "menu_slug": "options",
+    "parent_slug": "none",
+    "advanced_configuration": 1,
+    "icon_url": "",
+    "menu_title": "",
+    "position": "",
+    "redirect": 0,
+    "description": "",
+    "menu_icon": {
+        "type": "dashicons",
+        "value": "dashicons-admin-generic"
+    },
+    "update_button": "Aktualisieren",
+    "updated_message": "Optionen aktualisiert",
+    "capability": "edit_posts",
+    "data_storage": "options",
+    "post_id": "",
+    "autoload": 0,
+    "modified": 1774785598
+}

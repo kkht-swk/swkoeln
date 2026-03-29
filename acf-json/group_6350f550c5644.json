@@ -1,0 +1,232 @@
+{
+    "key": "group_6350f550c5644",
+    "title": "Seitenheader",
+    "fields": [
+        {
+            "key": "field_635272c1c91ed",
+            "label": "Header-Slides",
+            "name": "header-slide",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "Füge ein oder mehrere Slides hinzu. Wenn mehr als ein Header-Slide eingefügt wird, werden diese in einem \"Karousell\" dargestelt, d.h. man kann seitlich wechseln.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "layout_63527ab656a3b": {
+                    "key": "layout_63527ab656a3b",
+                    "name": "content",
+                    "label": "Header Slide",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_63529387a0bb1",
+                            "label": "Überschrift",
+                            "name": "headerheadline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wird groß und fett angezeigt",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_635293a4a0bb2",
+                            "label": "Unterüberschrift",
+                            "name": "headersubline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wird etwas kleiner und nicht fett angezeigt",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_635293b2a0bb3",
+                            "label": "Hintergrundbild",
+                            "name": "headerbild",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Optionales Bild, das leicht ausgegraut hinter den Überschriften angezeigt wird",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "allow_in_bindings": 1,
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_63529479a0bb4",
+                            "label": "Button mit Link hinterlegen?",
+                            "name": "mitbutton",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "Zeige Button mit hinterlegtem Link an",
+                            "default_value": 0,
+                            "allow_in_bindings": 1,
+                            "ui": 0,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        },
+                        {
+                            "key": "field_63529491a0bb5",
+                            "label": "Buttonbeschriftung",
+                            "name": "buttonbeschriftung",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Was soll auf dem Button stehen?",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_63529479a0bb4",
+                                        "operator": "==",
+                                        "value": "1"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_635295e76a004",
+                            "label": "Buttonlink",
+                            "name": "link",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "Wohin soll der Link auf dem Button gehen?",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_63529479a0bb4",
+                                        "operator": "==",
+                                        "value": "1"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 1,
+                            "placeholder": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Eintrag hinzufügen"
+        },
+        {
+            "key": "field_637f8b07c8a2f",
+            "label": "Mit Statistiken (nur für Tennis!)?",
+            "name": "stats",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Zeige 3 (feste, nicht variable) Tennis Statistiken im unteren Bereich des Headers",
+            "default_value": 0,
+            "allow_in_bindings": 1,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "featured_image"
+    ],
+    "active": true,
+    "description": "Der Header einer Seite, optional mit mehrere Bildern und Statistiken",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1774789098
+}

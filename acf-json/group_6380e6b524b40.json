@@ -1,0 +1,117 @@
+{
+    "key": "group_6380e6b524b40",
+    "title": "Sponsordaten",
+    "fields": [
+        {
+            "key": "field_64ea3ca60d23e",
+            "label": "Priorität",
+            "name": "priority",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Priorität in der Sortierung",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "min": "",
+            "max": "",
+            "step": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_64ea3c88462d0",
+            "label": "Roster Bild",
+            "name": "roster_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Bild mit schwarzem Logo\/Text vor transparentem Hintergrund, 500x500px",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": 500,
+            "min_height": 500,
+            "max_width": 500,
+            "max_height": 500,
+            "min_size": 0,
+            "max_size": 0,
+            "mime_types": ""
+        },
+        {
+            "key": "field_6380e71b79e50",
+            "label": "Slider Bild",
+            "name": "slider_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Bild mit weißem Logo\/Text vor schwarzem Hintergrund, 240px hoch",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "min_height": 240,
+            "max_height": 240,
+            "min_width": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_size": 0,
+            "mime_types": ""
+        },
+        {
+            "key": "field_6380e73a79e51",
+            "label": "Homepage-Link",
+            "name": "homepage",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Link zur Homepage des Sponsors",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "sponsor"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "Daten und Bilder von Sponsoren. Wird aktuell nur auf der Sponsorenseite verwendet, nicht im Karusell  unten",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1774780689
+}

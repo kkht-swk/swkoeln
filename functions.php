@@ -173,10 +173,10 @@ class StarterSite extends \Timber\Site
 }
 
 /* load custom types */
-require_once 'swk_cpt.php';
+// require_once 'swk_cpt.php';
 
 /* load advanced custom field groups and layout */
-require_once 'swk_acf.php';
+// require_once 'swk_acf.php';
 
 /* handle newsletter form request */
 require_once 'nlp.php';
@@ -237,6 +237,36 @@ function remove_block_css()
 }
 add_action('wp_enqueue_scripts', 'remove_block_css', 100);
 
+/* We do not use posts or comments/trackbacks for now, disable them */
+add_action('admin_init', function () {
+    // Disable support for comments + trackbacks
+    foreach (get_post_types() as $post_type) {
+        if (post_type_supports($post_type, 'comments')) {
+            remove_post_type_support($post_type, 'comments');
+            remove_post_type_support($post_type, 'trackbacks');
+        }
+    }
+
+    // Close comments on the frontend
+    add_filter('comments_open', '__return_false', 20, 2);
+    add_filter('pings_open', '__return_false', 20, 2);
+
+    // Hide existing comments
+    add_filter('comments_array', '__return_empty_array', 10, 2);
+});
+
+add_action('admin_menu', function () {
+    remove_menu_page('edit.php');       
+    remove_menu_page('edit-comments.php');
+});
+
+add_action('admin_bar_menu', function ($wp_admin_bar) {
+    $wp_admin_bar->remove_node('new-post');
+}, 999);
+
+
+
+
 /* Remove feed links as we do not use them anyway */
 remove_action( 'wp_head', 'feed_links_extra', 3 );
 remove_action( 'wp_head', 'feed_links', 2 );
@@ -274,13 +304,28 @@ function myprefix_query_offset(&$query)
 }
 add_action('pre_get_posts', 'myprefix_query_offset', 1);
 
+/* Sort custom post types alphabetically by title */
+function sort_alphabetically($query) {
+
+    if (!$query->is_main_query()) {
+        return;
+    }
+
+    $pt = get_query_var( 'post_type' );
+    if ( 'spieler' === $pt || 'mannschaft' === $pt || "sponsor" === $pt || "trainingsplan" === $pt ) { 
+        $query->set( 'order', 'ASC' );
+        $query->set( 'orderby', 'title' );
+    };
+}
+add_action( 'pre_get_posts', 'sort_alphabetically');
+
 /**
  * Remove the content editor from ALL pages 
  */
 function remove_content_editor()
 { 
-    remove_post_type_support('page', 'editor');        
-    remove_post_type_support('post', 'editor');        
+    remove_post_type_support('page', 'editor');
+    remove_post_type_support('post', 'editor');
 }
 add_action('admin_head', 'remove_content_editor');
 
