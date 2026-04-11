@@ -301,6 +301,10 @@ footer .footer-links a {
   background-image: linear-gradient(to bottom, #4e3737, #4e3737);
 }
 
+ 
+.banner {
+  flex: 0 0 auto; /* prevents shrinking */
+}
   
 .pattern-image {
   position: absolute;

@@ -2384,6 +2384,107 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_69cbff4f913fd": {
+                    "key": "layout_69cbff4f913fd",
+                    "name": "bannerblock",
+                    "label": "Bannerblock",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_69cbff6b913ff",
+                            "label": "Banneritems",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "min": 1,
+                            "max": 3,
+                            "collapsed": "",
+                            "button_label": "Eintrag hinzufügen",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_69cbff9391400",
+                                    "label": "Banner-Image",
+                                    "name": "image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "min_width": 300,
+                                    "min_height": 50,
+                                    "min_size": "",
+                                    "max_width": 486,
+                                    "max_height": 60,
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "allow_in_bindings": 0,
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_69cbff6b913ff"
+                                },
+                                {
+                                    "key": "field_69cbffbd91401",
+                                    "label": "Banner-URL",
+                                    "name": "link",
+                                    "aria-label": "",
+                                    "type": "url",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "parent_repeater": "field_69cbff6b913ff"
+                                },
+                                {
+                                    "key": "field_69d9282b187ec",
+                                    "label": "Banner Alt-Text",
+                                    "name": "alt_text",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Überschreibt ein etwaiges ALT tag des Bildes",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_69cbff6b913ff"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": 1,
@@ -2419,5 +2520,7 @@
     "description": "Der Inhalt einer Seite, mit vielen verschiedenen Inhaltstypen",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774790424
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1775914741
 }

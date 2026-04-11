@@ -1,0 +1,40 @@
+    
+    {% set banners = contentItem.items %}
+    {# {{ dump(banners) }} #}
+    {% if banners|length > 0 %}
+    <section class="bannerblock py-4">
+        <div class="container">
+        {# <p style="font-size: 0.5rem; font-style: italic;">Danke an unsere Sponsoren</p> #}
+            <div class="d-flex flex-wrap gap-2 justify-content-evenly px-4">
+            
+                {% for banner in banners %}
+                {# {{ dump(banner) }} #}
+                    {% set bild = get_image(banner.image) %}
+                    {% if bild is not empty %}
+                        {% if banner.alt_text is not empty %}
+                            {% set alttext = banner.alt_text  %}
+                        {% elseif bild.alt is not empty %}
+                            {% set alttext = bild.alt  %}
+                        {% else %}
+                            {% set alttext = '#'  %}
+                        {% endif %}
+                <div><a href="{{ banner.link }}" class="text-decoration-none">
+                    <img src="{{ bild.src }}" alt="{{ alttext }}" >
+                </a> </div>
+                    {% endif %}
+                {% endfor %}
+
+        {#
+                <div class="col-xl-10 offset-xl-1">
+                    <div class="fs-18">
+                        <a href="{{ banner.link }}" class="text-decoration-none">
+                        <img src="{{ bild.src }}" alt="{{ bild.alt }}">
+                        </a> 
+                    </div>
+                {% endfor %}
+        #}
+
+            </div>
+        </div>
+    </section>
+    {% endif %}
