@@ -18,6 +18,7 @@
                     <form action="{{ site.link }}/" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation" novalidate>
                     {# <form action="{{ site.link }}/wp-admin/admin-post.php" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation" novalidate> #}
                         <div class="col-lg-7">
+                            {% do function('wp_nonce_field', 'nl_register_submit', 'nl_register_nonce') %}
                             <input class="py-2 ps-2 border-bottom form-control " style="border: none; border-radius: 0px; color: white;" type="text" name="nlname" placeholder="Name" required>
                             <input class="py-2 ps-2 border-bottom form-control" style="border: none; border-radius: 0px;color: white;" type="email" name="nlemail" placeholder="E-Mail" required>
                             <input class="py-2 ps-2 border-bottom form-control" style="border: none; border-radius: 0px; color: black;" type="text" name="nlreason" placeholder="Grund">

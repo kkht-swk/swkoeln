@@ -12,6 +12,12 @@ if (!include_once($initFile)) {
 
 define('REDIR_LOCATION', "/klub/newsletter");
 
+/**
+ * Return the IP address of the user.
+ * 
+ * Try to identify the user's IP address accounting for proxies and shared internet connections.
+ * This function is needed for logging to SimpleHistory.
+ */
 
 // Display User IP in WordPress
 function get_the_user_ip()
@@ -28,6 +34,11 @@ function get_the_user_ip()
     return apply_filters('wpb_get_ip', $ip);
 }
 
+/**
+ * Shorten a string to a specified maximum length, adding ellipsis if it exceeds that length.
+ * 
+ * If the input string is null, return "n/a".
+ */
 function shortenString($str, $maxLength = 80) {
     if ($str === null) return "n/a";
     return (strlen($str) > $maxLength)
@@ -35,7 +46,15 @@ function shortenString($str, $maxLength = 80) {
         : $str;
 }
 
-
+/**
+ * Check if a string looks like a person's name (lenient).
+ * 
+ * This function uses a lenient regular expression to check if the input string resembles a person's name.
+ * It is needed to prevent abuse of the newsletter subscription form, while still allowing a wide variety of valid names, including international ones with particles, hyphens, apostrophes, etc.
+ *
+ * @param string $s The string to check.
+ * @return bool True if the string looks like a person's name, false otherwise.
+ */
 function looksLikePersonNameLenient(string $s): bool
 {
     // Lenient "person-like name" regex (Unicode).
@@ -64,34 +83,58 @@ function looksLikePersonNameLenient(string $s): bool
     return (bool)preg_match($re, $s);
 }
 
-
+/**
+ * Redirect to the newsletter page with an optional result parameter and log the event if needed.
+ *
+ * @param string|null $param An optional parameter to include in the redirect URL for indicating the result of the operation.
+ * @param bool $logit Whether to log the redirection event using Simple History.
+ */
 function redirect_and_die($param = null, $logit = false)
 {
     $redir = REDIR_LOCATION;
 
     if (!empty($param)) {
         $redir .= "?result=" . $param;
-        if ($logit) {
-            // log to Simple History, see https://simple-history.com/docs/logging-api/
-            apply_filters(
-                'simple_history_log',
-                'Redirection with parameter \'{param}\' triggered',
-                [
-                    'param' => $param,
-                    '_occasionID' => $param
-                ],
-                'info'
-            );
+        if (str_starts_with($param, "error_")) {
+            error_log("[swkoeln-theme] Redirection with error parameter '{$param}' triggered");
+        } 
+        else {
+            if ($logit) {
+                // log to Simple History, see https://simple-history.com/docs/logging-api/
+                apply_filters(
+                    'simple_history_log',
+                    'Redirection with parameter \'{param}\' triggered',
+                    [
+                        'param' => $param,
+                        '_occasionID' => $param
+                    ],
+                    'info'
+                );
+            }       
         }
     }
     wp_safe_redirect(home_url() . $redir, 308);
     exit;
 }
 
+function fail_and_die($status_code = 400)
+{
+    status_header($status_code);
+    nocache_headers();    // Prevents caching of the error page
+    exit;                 // Stop further output if you don’t want to render anything
+}
+
+/**
+ * Process the newsletter form submission based on the command specified in the request.
+ * 
+ * This function handles the various commands:
+ *   - subscribe/resubscribe
+ *   - confirm
+ *   - unsubscribe
+ * performing the appropriate actions using the AcyMailing library and then redirecting the user with a result parameter indicating the outcome.
+ */
 function process_nl_form()
 {
-
-
     $is_post = false;
     switch ($_SERVER['REQUEST_METHOD']) {
         case 'GET': $the_request = &$_GET; break;
@@ -99,24 +142,50 @@ function process_nl_form()
         default: $the_request = null;
     }
 
+    // if there is no request data at all, something is wrong - redirect with error
     if (empty($the_request)) {
-        redirect_and_die("no_request", true);
+        swk_log("process_nl_form called with empty request data - invalid");
+        redirect_and_die("error_no_request");
     }
 
-    // prevent CSRF attacks - POST requests are only allowed with nlreason set
-    if ($is_post && !isset($the_request['nlreason'])) {
-        redirect_and_die("bot", true);
-    }
-
+    // the nlcmd parameter is mandatory for both GET and POST - if not set, we do not know what to do, so redirect with error
     if (!isset($the_request['nlcmd'])) {
-        redirect_and_die("no_cmd", true);
+        swk_log("process_nl_form called without nlcmd parameter - invalid");
+        redirect_and_die("error_no_cmd");
     }
+
+    if ($is_post) {
+        // form was submitted
+
+        if (!isset($the_request['nl_register_nonce'])) {
+            swk_log("process_nl_form called without nonce - invalid");
+            redirect_and_die("error_no_nonce");
+        }
+
+        // Nonce check
+        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($the_request['nl_register_nonce'])), 'nl_register_submit')) {
+            swk_log("process_nl_form called with invalid nonce - invalid");
+            redirect_and_die("error_invalid_nonce");
+        }
+
+        // honeypot! - POST requests are only allowed with nlreason set, but needs to be empty
+        if (!empty($the_request['nlreason'])) {
+            swk_log("process_nl_form called with POST request but without proper nlreason parameter ({$the_request['nlreason']}) - invalid");
+            redirect_and_die("error_bot-no-nlreason", true);
+        }
+    }
+
+
     $command = $the_request['nlcmd'];
+    $reason = isset($the_request['nlreason']) ? $the_request['nlreason'] : 'n/a';
 
     if (!$is_post && ($command == "subscribe")) {
         // subscribe must be POST
-        redirect_and_die("invalid_method", true);
+        swk_log("process_nl_form called with GET request for subscribe command - invalid");
+        redirect_and_die("error_invalid_method");
     }
+
+    swk_log("process_nl_form starts processing command '{$command}' with reason '{$reason}' from " . ($is_post ? 'POST' : 'GET') . " request");
 
     //   $listClass = new AcyMailing\Classes\ListClass();
     $userClass = new AcyMailing\Classes\UserClass();
@@ -133,33 +202,36 @@ function process_nl_form()
         $invalidname = !($incomplete ? false : looksLikePersonNameLenient($username));
         $hasreferrer = isset($_SERVER['HTTP_REFERER']) && !empty($_SERVER['HTTP_REFERER']);
 
-        // log to Simple History, see https://simple-history.com/docs/logging-api/
-        apply_filters(
-            'simple_history_log',
-            'Newsletter {command} request received for [{name} <{email}>] from IP {client_ip} via {cmd}, UA: "{user-agent}", referrer: "{referrer}"',
-            [
-                'command' => $command,
-                'name' => $username,
-                'email' => $usermail,
-                'client_ip' => get_the_user_ip(),
-                'cmd' => $is_post ? 'POST' : 'GET',
-                'user-agent' => shortenString($_SERVER['HTTP_USER_AGENT']),
-                'referrer' => shortenString($_SERVER['HTTP_REFERER']),
-                '_occasionsID' => !$hasreferrer ? 'bot-no-referrer' : ($incomplete ? 'subscribe-incomplete' : ($invalidname ? 'subscribe-invalidname' : $command))
-            ],
-            'info'
-        );
-
         if (!$hasreferrer) {
-            status_header(422);   // Or 404, 500, etc.
-            nocache_headers();    // Prevents caching of the error page
-            exit;                 // Stop further output if you don’t want to render anything
-            // redirect_and_die("bot");
+            // if there is no referrer, this is most likely a bot - log and fail immediately
+            swk_log("process_nl_form subscribe command called without referrer (most likely bot) - invalid");
+            redirect_and_die("error_bot-no-referrer", true);
         } elseif ($incomplete) {
-            redirect_and_die("subscribe-incomplete");
+            swk_log("process_nl_form subscribe command called with incomplete data - invalid");
+            redirect_and_die("error_subscribe-incomplete", true);
         } elseif ($invalidname) {
-            redirect_and_die("subscribe-invalidname");
+            swk_log("process_nl_form subscribe command called with invalid name - invalid");
+            redirect_and_die("error_subscribe-invalidname", true);
         } else {
+
+            // log to Simple History, see https://simple-history.com/docs/logging-api/
+            apply_filters(
+                'simple_history_log',
+                'Newsletter {command} request received with reason "{reason}" for [{name} <{email}>] from IP {client_ip} via {cmd}, UA: "{user-agent}", referrer: "{referrer}"',
+                [
+                    'command' => $command,
+                    'reason' => $reason,
+                    'name' => $username,
+                    'email' => $usermail,
+                    'client_ip' => get_the_user_ip(),
+                    'cmd' => $is_post ? 'POST' : 'GET',
+                    'user-agent' => shortenString($_SERVER['HTTP_USER_AGENT']),
+                    'referrer' => shortenString($_SERVER['HTTP_REFERER']),
+                    '_occasionsID' => !$hasreferrer ? 'bot-no-referrer' : ($incomplete ? 'subscribe-incomplete' : ($invalidname ? 'subscribe-invalidname' : $command))
+                ],
+                'info'
+            );
+
             $user = $userClass->getOneByEmail($usermail);
 
             if (is_null($user)) {
@@ -168,6 +240,7 @@ function process_nl_form()
                 $newUser->email = $usermail;
                 $userId = $userClass->save($newUser);
                 $userClass->subscribe($userId, [$nl_list_id], true, true);
+                swk_log("process_nl_form subscribe command: new user created with ID {$userId} and subscribed to list {$nl_list_id}");
                 redirect_and_die("subscribe-success");
             } else {
                 $validSubscription = !empty($userClass->getSubscriptionStatus($user->id, [$nl_list_id], 1));
@@ -175,23 +248,27 @@ function process_nl_form()
                 if ($user->confirmed == 1) {
                     if ($validSubscription) {
                         // nothing to do
+                        swk_log("process_nl_form subscribe command: user with ID {$user->id} already has a valid subscription to list {$nl_list_id}");
                         redirect_and_die("subscribe-alreadysubscribed");
                     } else {
                         // error_log("JRT: user has NO valid subscription");
                         // TODO: does not work yet - subscribed, but not confirmed user who registers again is getting here?
                         // user confirmed, but subscription not active?  TBD
                         $userClass->subscribe($user->id, [$nl_list_id], true, true);
+                        swk_log("process_nl_form subscribe command: user with ID {$user->id} reactivated subscription to list {$nl_list_id}");
                         redirect_and_die("subscribe-reactivated");
                     }
                 } else {
                     if ($validSubscription) {
                         // subscribed, but confirmation pending
                         $userClass->sendConfirmation($user->id);
+                        swk_log("process_nl_form subscribe command: user with ID {$user->id} has a valid subscription to list {$nl_list_id} but confirmation is pending");
                         redirect_and_die("subscribe-notconfirmed");
                     } else {
                         // not confirmed, no more subscribed...
                         $userClass->subscribe($user->id, [$nl_list_id], true, true);
                         $userClass->sendConfirmation($user->id);
+                        swk_log("process_nl_form subscribe command: user with ID {$user->id} is not confirmed and has been resubscribed to list {$nl_list_id}");
                         redirect_and_die("subscribe-resubscribe");
                     }
                 }
@@ -203,16 +280,20 @@ function process_nl_form()
         $incomplete = empty($userId) || empty($userKey);
 
         if ($incomplete) {
-            redirect_and_die("resubscribe-incomplete");
+            swk_log("process_nl_form resubscribe command called with incomplete data - invalid");
+            redirect_and_die("error_resubscribe-incomplete");
         } else {
             $user = $userClass->getOneById($userId);
             if (empty($user)) {
                 // user has been deleted - ask to re-register
-                redirect_and_die("resubscribe-nouser");
+                swk_log("process_nl_form resubscribe command called for non-existent user with ID {$userId} - invalid");
+                redirect_and_die("error_resubscribe-nouser");
             } else if ($user->key != $userKey) {
-                redirect_and_die("resubscribe-invalidkey");
+                swk_log("process_nl_form resubscribe command called with invalid key for user with ID {$user->id} - invalid");
+                redirect_and_die("error_resubscribe-invalidkey");
             } else {
                 $userClass->subscribe($user->id, [$nl_list_id], true, true);
+                swk_log("process_nl_form resubscribe command: user with ID {$user->id} has been resubscribed to list {$nl_list_id}");
                 redirect_and_die("resubscribe-success");
             }
         }
@@ -222,25 +303,31 @@ function process_nl_form()
         $incomplete = empty($userId) || empty($userKey);
 
         if ($incomplete) {
-            redirect_and_die("confirm-incomplete");
+            swk_log("process_nl_form confirm command called with incomplete data - invalid");
+            redirect_and_die("error_confirm-incomplete");
         } else {
             $user = $userClass->getOneById($userId);
             if (empty($user)) {
-                redirect_and_die("confirm-nouser");
+                swk_log("process_nl_form confirm command called for non-existent user with ID {$userId} - invalid");
+                redirect_and_die("error_confirm-nouser");
             } else if ($user->key != $userKey) {
-                redirect_and_die("confirm-invalidkey");
+                swk_log("process_nl_form confirm command called with invalid key for user with ID {$user->id} - invalid");
+                redirect_and_die("error_confirm-invalidkey");
             } else {
                 $user = $userClass->getAllUserFields($user);
                 if (!isset($user->confirmed) || $user->confirmed == 0) {
                     $userClass->confirm($user->id);
                     // $listClass->sendWelcome($user->id, [$nl_list_id], true);
+                    swk_log("process_nl_form confirm command: user with ID {$user->id} has confirmed subscription to list {$nl_list_id}");
                     redirect_and_die("confirm-success");
                 } else { // isset and == 1
                     $validSubscription = !empty($userClass->getSubscriptionStatus($user->id, [$nl_list_id], 1));
                     if ($validSubscription) {
+                        swk_log("process_nl_form confirm command: user with ID {$user->id} has already confirmed subscription to list {$nl_list_id}");
                         redirect_and_die("confirm-alreadydone");
                     } else {
                         $userClass->subscribe($user->id, [$nl_list_id], true, true);
+                        swk_log("process_nl_form confirm command: user with ID {$user->id} is not confirmed and has been resubscribed to list {$nl_list_id}");
                         redirect_and_die("confirm-notsubscribed");
                     }
                 }
@@ -252,22 +339,27 @@ function process_nl_form()
         $incomplete = empty($userId) || empty($userKey);
 
         if ($incomplete) {
-            redirect_and_die("unsubscribe-incomplete");
+            swk_log("process_nl_form unsubscribe command called with incomplete data - invalid");
+            redirect_and_die("error_unsubscribe-incomplete");
         } else {
             $user = $userClass->getOneById($userId);
             if (empty($user)) {
-                redirect_and_die("unsubscribe-nouser");
+                swk_log("process_nl_form unsubscribe command called for non-existent user with ID {$userId} - invalid");
+                redirect_and_die("error_unsubscribe-nouser");
             } else if ($user->key != $userKey) {
-                redirect_and_die("unsubscribe-invalidkey");
+                swk_log("process_nl_form unsubscribe command called with invalid key for user with ID {$user->id} - invalid");
+                redirect_and_die("error_unsubscribe-invalidkey");
             } else {
                 $validSubscription = !empty($userClass->getSubscriptionStatus($user->id, [$nl_list_id], 1));
                 if ($validSubscription) {
                     $userClass->unsubscribe($user->id, [$nl_list_id]);
                     // $listClass->sendUnsubscribe($user->id, [$nl_list_id]);
+                    swk_log("process_nl_form unsubscribe command: user with ID {$user->id} has unsubscribed from list {$nl_list_id}");
                     redirect_and_die("unsubscribe-success");
                 } else {
                     // user exists and has not active subscription -> nothing to do
                     //                    $context['result'] = "Die Abmeldung vom Newsletter ist bereits erfolgt - auf Wiedersehen!";
+                    swk_log("process_nl_form unsubscribe command: user with ID {$user->id} is not subscribed to list {$nl_list_id}");
                     redirect_and_die("unsubscribe-alreadydone");
                 }
             }
@@ -297,17 +389,22 @@ function process_nl_form()
     // }
     else {
         // should not happen, show form
-        redirect_and_die("impossible-" . $command, true);
+        swk_log("process_nl_form called with unknown command '{$command}' - invalid");
+        redirect_and_die("error_impossible-cmd-" . $command, true);
     }
 }
 
 // add_action('admin_post_swknl', 'process_nl_form');
 // add_action('admin_post_nopriv_swknl', 'process_nl_form');
 
+/**
+ * Process the newsletter form submission based on the command specified in the request.
+ */
 function swk_form_processor()
 {
     if (isset($_REQUEST['action']) && $_REQUEST['action'] == "swknl" && isset($_REQUEST['nlcmd']) && !isset($_REQUEST['result'])) {
         process_nl_form();
+
     }
 }
 

@@ -42,6 +42,22 @@ if (!class_exists('Timber')) {
     return;
 }
 
+if ( ! function_exists( 'swk_log' ) ) {
+	function swk_log(  $message, $context = [] ) {
+        if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
+            return;
+        }
+
+        $prefix = '[swkoeln-theme] ';
+
+        if ( $context ) {
+            $message .= ' ' . wp_json_encode( $context );
+        }
+
+        error_log( $prefix . $message );
+    }
+}
+
 /**
  * Sets the directories (inside your theme) to find .twig files
  */
