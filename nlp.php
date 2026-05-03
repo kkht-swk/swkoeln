@@ -39,7 +39,7 @@ function get_the_user_ip()
  * 
  * If the input string is null, return "n/a".
  */
-function shortenString($str, $maxLength = 80) {
+function shortenString(string $str, int $maxLength = 80) {
     if ($str === null) return "n/a";
     return (strlen($str) > $maxLength)
         ? substr($str, 0, $maxLength - 3) . '...'
@@ -96,16 +96,17 @@ function redirect_and_die($param = null, $logit = false)
     if (!empty($param)) {
         $redir .= "?result=" . $param;
         if (str_starts_with($param, "error_")) {
-            error_log("[swkoeln-theme] Redirection with error parameter '{$param}' triggered");
+            error_log("[swkoeln-theme] Redirection '{$param}' triggered by IP " . get_the_user_ip());
         } 
         else {
             if ($logit) {
                 // log to Simple History, see https://simple-history.com/docs/logging-api/
                 apply_filters(
                     'simple_history_log',
-                    'Redirection with parameter \'{param}\' triggered',
+                    'Redirection \'{param}\' triggered by IP {client_ip}',
                     [
                         'param' => $param,
+                        'client_ip' => get_the_user_ip(),
                         '_occasionID' => $param
                     ],
                     'info'
@@ -117,7 +118,7 @@ function redirect_and_die($param = null, $logit = false)
     exit;
 }
 
-function fail_and_die($status_code = 400)
+function fail_and_die(int $status_code = 400)
 {
     status_header($status_code);
     nocache_headers();    // Prevents caching of the error page
@@ -201,6 +202,7 @@ function process_nl_form()
         $incomplete = empty($username) || empty($usermail);
         $invalidname = !($incomplete ? false : looksLikePersonNameLenient($username));
         $hasreferrer = isset($_SERVER['HTTP_REFERER']) && !empty($_SERVER['HTTP_REFERER']);
+        $occasions_id = !$hasreferrer ? 'bot-no-referrer' : ($incomplete ? 'subscribe-incomplete' : ($invalidname ? 'subscribe-invalidname' : 'subscribe'));
 
         if (!$hasreferrer) {
             // if there is no referrer, this is most likely a bot - log and fail immediately
@@ -217,17 +219,15 @@ function process_nl_form()
             // log to Simple History, see https://simple-history.com/docs/logging-api/
             apply_filters(
                 'simple_history_log',
-                'Newsletter {command} request received with reason "{reason}" for [{name} <{email}>] from IP {client_ip} via {cmd}, UA: "{user-agent}", referrer: "{referrer}"',
+                'Newsletter {command} request received for [{name} <{email}>] from IP {client_ip}, UA: "{user-agent}", referrer: "{referrer}"',
                 [
                     'command' => $command,
-                    'reason' => $reason,
                     'name' => $username,
                     'email' => $usermail,
                     'client_ip' => get_the_user_ip(),
-                    'cmd' => $is_post ? 'POST' : 'GET',
                     'user-agent' => shortenString($_SERVER['HTTP_USER_AGENT']),
                     'referrer' => shortenString($_SERVER['HTTP_REFERER']),
-                    '_occasionsID' => !$hasreferrer ? 'bot-no-referrer' : ($incomplete ? 'subscribe-incomplete' : ($invalidname ? 'subscribe-invalidname' : $command))
+                    '_occasionsID' => $occasions_id
                 ],
                 'info'
             );
