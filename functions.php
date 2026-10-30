@@ -43,7 +43,7 @@ if (!class_exists('Timber')) {
 }
 
 if ( ! function_exists( 'swk_log' ) ) {
-	function swk_log(  $message, $context = [] ) {
+	function swk_log(  string $message, array $context = [] ) {
         if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
             return;
         }
@@ -145,9 +145,9 @@ class StarterSite extends \Timber\Site
 
     /** This is where you add some context
      *
-     * @param string $context context['this'] Being the Twig's {{ this }}.
+     * @param array $context context['this'] Being the Twig's {{ this }}.
      */
-    public function add_to_context($context)
+    public function add_to_context(array $context)
     {
         $context['menu']  = Timber::get_menu("main_menu");
         $context['footer_menu']  = Timber::get_menu("footer_menu");
@@ -161,7 +161,7 @@ class StarterSite extends \Timber\Site
      *
      * @param string $text being 'foo', then returned 'foo bar!'.
      */
-    public function myfoo($text)
+    public function myfoo(string $text)
     {
         $text .= ' bar!';
         return $text;
@@ -171,7 +171,7 @@ class StarterSite extends \Timber\Site
      *
      * @param object $twig get extension.
      */
-    public function add_to_twig($twig)
+    public function add_to_twig(\Twig\Environment $twig): \Twig\Environment
     {
         $twig->addExtension(new \Twig\Extension\StringLoaderExtension());
         // $twig->addFilter( new Twig\TwigFilter( 'myfoo', array( $this, 'myfoo' ) ) );
@@ -218,7 +218,7 @@ add_action('after_setup_theme', 'register_swk_menus');
 
 /* Register a button shortcode to be used in editor: [...] */
 /* Example: `[button url="http://www.tennis04.com/kkht" target="_blank" size="large"]Zur Anmeldung[/button]` */
-function button_shortcode($atts, $content = null)
+function button_shortcode(array $atts, ?string $content = null)
 {
     extract(shortcode_atts(array(
         'url' => '#',
@@ -289,7 +289,7 @@ remove_action( 'wp_head', 'feed_links', 2 );
 
 /* On start page, make sure not to show more than 6 posts and enable paging */
 /* TODO: Does this work? offset always initialized to 0 */
-function myprefix_query_offset(&$query)
+function myprefix_query_offset(WP_Query $query)
 {
 
     //Before anything else, make sure this is the right query...
@@ -321,7 +321,7 @@ function myprefix_query_offset(&$query)
 add_action('pre_get_posts', 'myprefix_query_offset', 1);
 
 /* Sort custom post types alphabetically by title */
-function sort_alphabetically($query) {
+function sort_alphabetically(WP_Query $query) {
 
     if (!$query->is_main_query()) {
         return;
@@ -351,7 +351,7 @@ if ( wp_get_environment_type() === 'production' ) {
     add_filter( 'acf/settings/show_admin', '__return_false' );
 }
 
-function dequeue_acy_stuff(){
+function dequeue_acy_stuff() {
     wp_dequeue_style( 'acy_front_messages_css' );
     wp_dequeue_script('acy_front_messages_js');
 }
