@@ -10,9 +10,10 @@
                     {% set b = 1 %}
                     {% for download in contentItem.downloads %}
                         {% if (b%2)==1 %}
+                        {% set print_url = download.datei.url|default(download.url) %}
                         <div class="accordion-item small-item px-0">
                             <h2 class="accordion-header">
-                                <a class="accordion-button collapsed text-decoration-none" href="{{download.datei.url}}" download>{{download.beschreibung}} </a>
+                                <a class="accordion-button collapsed text-decoration-none" href="{{print_url}}" download>{{download.beschreibung}} </a>
                             </h2>
                         </div> 
                         {% endif %} 
@@ -25,9 +26,10 @@
                     {% set b = 1 %}
                     {% for download in contentItem.downloads %}
                         {% if (b%2)==0 %}
+                        {% set print_url = download.datei.url|default(download.url) %}
                         <div class="accordion-item small-item px-0">
                             <h2 class="accordion-header">
-                                <a class="accordion-button collapsed text-decoration-none" href="{{download.datei.url}}" download>{{download.beschreibung}}</a>
+                                <a class="accordion-button collapsed text-decoration-none" href="{{print_url}}" download>{{download.beschreibung}}</a>
                             </h2>
                         </div>
                         {% endif %} 

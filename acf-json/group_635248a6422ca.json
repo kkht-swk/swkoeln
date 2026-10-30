@@ -2140,10 +2140,10 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "collapsed": "",
+                            "layout": "table",
                             "min": 0,
                             "max": 0,
-                            "layout": "table",
+                            "collapsed": "",
                             "button_label": "Eintrag hinzufügen",
                             "rows_per_page": 20,
                             "sub_fields": [
@@ -2188,10 +2188,38 @@
                                     "max_size": "",
                                     "mime_types": "",
                                     "parent_repeater": "field_63569f321c262"
+                                },
+                                {
+                                    "key": "field_6a0e136a439b4",
+                                    "label": "URL",
+                                    "name": "url",
+                                    "aria-label": "",
+                                    "type": "url",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "allow_in_bindings": 1,
+                                    "placeholder": "",
+                                    "parent_repeater": "field_63569f321c262"
                                 }
                             ]
                         }
                     ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_6a0e165f58d11": {
+                    "key": "layout_6a0e165f58d11",
+                    "name": "",
+                    "label": "",
+                    "display": "block",
+                    "sub_fields": [],
                     "min": "",
                     "max": ""
                 },
@@ -2522,5 +2550,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1775914741
+    "modified": 1779308208
 }
