@@ -114,7 +114,7 @@ function redirect_and_die($param = null, $logit = false)
             }       
         }
     }
-    wp_safe_redirect(home_url() . $redir, 308);
+    wp_safe_redirect(home_url() . $redir, 303);
     exit;
 }
 
@@ -158,7 +158,7 @@ function process_nl_form()
     if ($is_post) {
         // form was submitted
 
-        if (!isset($the_request['nl_register_nonce'])) {
+        if (!isset($the_request['nl_register_nonce']) || !is_string($the_request['nl_register_nonce'])) {
             swk_log("process_nl_form called without nonce - invalid");
             redirect_and_die("error_no_nonce");
         }
