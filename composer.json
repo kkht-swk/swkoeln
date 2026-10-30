@@ -4,7 +4,8 @@
     "type": "wordpress-theme",
     "license": "MIT",
     "require": {
-        "timber/timber": "^2.0.0"
+        "timber/timber": "^2.0.0",
+        "altcha-org/altcha": "^2.0"
     },
     "config": {
         "platform": {

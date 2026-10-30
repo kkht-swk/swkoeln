@@ -195,6 +195,7 @@ class StarterSite extends \Timber\Site
 // require_once 'swk_acf.php';
 
 /* handle newsletter form request */
+require_once 'newsletter-altcha.php';
 require_once 'nlp.php';
 
 /* Remove the "post format" (Beitragsformat) selection at new posts */

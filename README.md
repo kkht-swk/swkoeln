@@ -11,6 +11,36 @@ Um es zu verwenden, müssen mit composer die notwendigen Bibliotheken installier
 
 Aktuell wird timber-2.3.1 verwendet.
 
+## Newsletter-Sicherheitsprüfung ##
+
+Die Anmeldung im Footer erfolgt in zwei Schritten: Name, E-Mail und Einwilligung
+eingeben, dann ALTCHA abschließen und „Jetzt anmelden“ wählen. Erst der letzte
+POST darf AcyMailing erreichen. Double-Opt-in bleibt bestehen.
+
+ALTCHA wird lokal ausgeliefert (`js/vendor/altcha`, Version 3.5.0); die
+Serverbibliothek wird mit `composer install` installiert. Kein externer Dienst
+und kein zusätzlicher API-Schlüssel sind nötig. Die Signaturschlüssel werden aus
+den WordPress-Salts abgeleitet. HTTPS und JavaScript sind erforderlich.
+
+Challenges laufen nach zehn Minuten ab und sind nur einmal verwendbar.
+Nicht verwendete Tickets werden täglich durch WP-Cron entfernt; WP-Cron muss
+daher regelmäßig ausgeführt werden. `admin-ajax.php?action=swk_nl_altcha` darf
+nicht gecacht werden. Bei strikter CSP müssen die Widget-Styles und `blob:`-Worker
+erlaubt sein. Nach dem Deployment den Seiten-/Asset-Cache leeren.
+
+Test ohne WordPress oder E-Mail-Versand: `php tests/newsletter-altcha.php`.
+Zusätzlich auf einer HTTPS-Testseite prüfen:
+
+- Ohne gültige Angaben/Einwilligung ist Schritt zwei nicht erreichbar.
+- Vor der ALTCHA-Prüfung und dem abschließenden Absenden wird keine E-Mail versendet.
+- Mit gültiger Prüfung wird eine Double-Opt-in-E-Mail angefordert.
+- Fehlende, manipulierte, abgelaufene und wiederverwendete Proofs werden abgelehnt.
+- Bestätigungs- und Abmeldelinks funktionieren weiterhin ohne ALTCHA.
+
+ALTCHA ist keine Prüfung der E-Mail-Inhaberschaft und kein Rate-Limit. Gegen
+gezielte Wiederholungen mit jeweils neu gelösten Challenges sind zusätzlich
+E-Mail-Cooldowns bzw. serverseitige Rate-Limits sinnvoll.
+
 ## TODOs ##
 
 Also see BUGS.md

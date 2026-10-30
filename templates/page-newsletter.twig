@@ -19,9 +19,15 @@
     Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
     {% elseif result == "subscribe-resubscribe" %}
     Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
-    {% elseif result == "subscribe-invalidname" %}
+    {% elseif result == "error_subscribe-altcha" %}
+    Die Sicherheitsprüfung fehlt, ist abgelaufen oder wurde bereits verwendet. Bitte unten erneut anmelden und die Sicherheitsprüfung abschließen.
+    {% elseif result == "error_subscribe-consent" %}
+    Bitte die Datenschutzerklärung akzeptieren und erneut anmelden.
+    {% elseif result == "error_subscribe-invalidemail" %}
+    Bitte eine gültige E-Mail-Adresse eingeben und erneut anmelden.
+    {% elseif result == "error_subscribe-invalidname" %}
     Der angegebene Name ist ungültig. Bitte noch einmal registrieren und dabei einen korrekten Namen eingeben.
-    {% elseif result == "subscribe-incomplete" %}
+    {% elseif result == "error_subscribe-incomplete" %}
     Bitte noch einmal registrieren und dabei sowohl Name als auch Email-Adresse angeben.
     {% elseif result == "subscribe-notconfirmed" %}
     Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!

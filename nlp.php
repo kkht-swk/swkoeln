@@ -186,6 +186,29 @@ function process_nl_form()
         redirect_and_die("error_invalid_method");
     }
 
+    // Gate every public registration before constructing AcyMailing's mail-sending class.
+    if ($command === 'subscribe') {
+        if (($the_request['nlconsent'] ?? null) !== '1') {
+            redirect_and_die('error_subscribe-consent');
+        }
+        if (!isset($the_request['nlname'], $the_request['nlemail'])
+            || !is_string($the_request['nlname']) || !is_string($the_request['nlemail'])) {
+            redirect_and_die('error_subscribe-incomplete');
+        }
+        $the_request['nlname'] = sanitize_text_field(wp_unslash($the_request['nlname']));
+        $the_request['nlemail'] = trim(wp_unslash($the_request['nlemail']));
+        if (!is_email($the_request['nlemail'])) {
+            redirect_and_die('error_subscribe-invalidemail');
+        }
+        if (!looksLikePersonNameLenient($the_request['nlname'])) {
+            redirect_and_die('error_subscribe-invalidname');
+        }
+        $payload = $the_request['altcha'] ?? null;
+        if (!swk_verify_newsletter_altcha(is_string($payload) ? wp_unslash($payload) : null)) {
+            redirect_and_die('error_subscribe-altcha');
+        }
+    }
+
     swk_log("process_nl_form starts processing command '{$command}' with reason '{$reason}' from " . ($is_post ? 'POST' : 'GET') . " request");
 
     //   $listClass = new AcyMailing\Classes\ListClass();

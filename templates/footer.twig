@@ -15,7 +15,7 @@
                 <div class="col-md-6">
                     <h5>Newsletter abonnieren</h5>
                     <p style="width: 80%;">Immer gut informiert mit dem legendären Newsletter des SWK - hier registrieren:</p>
-                    <form action="{{ site.link }}/" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation" novalidate>
+                    <form action="{{ site.link }}/" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation" data-newsletter-form novalidate>
                     {# <form action="{{ site.link }}/wp-admin/admin-post.php" method="post" class="row g-2 d-flex justify-content-between flex-column flex-lg-row needs-validation" novalidate> #}
                         <div class="col-lg-7">
                             {% do function('wp_nonce_field', 'nl_register_submit', 'nl_register_nonce') %}
@@ -25,12 +25,16 @@
                             <input type="hidden" name="action" value="swknl">
                             <input type="hidden" name="nlcmd" value="subscribe">
                             <div class="py-3 ms-2 me-4 form-check">
-                                <input class="form-check-input p-0" type="checkbox" id="dsgvo" required>
+                                <input class="form-check-input p-0" type="checkbox" id="dsgvo" name="nlconsent" value="1" required>
                                 <label class="form-check-label" for="dsgvo">Ich akzeptiere die <a class="" href="/datenschutzerklaerung">Datenschutzerklärung</a> des SWK.</label>
                             </div>
+                            <div data-newsletter-verification hidden data-challenge-url="{{ function('admin_url', 'admin-ajax.php?action=swk_nl_altcha')|e('html_attr') }}">
+                                <p>Bitte die Sicherheitsprüfung abschließen. Erst danach wird die Bestätigungs-E-Mail angefordert.</p>
+                            </div>
+                            <p data-newsletter-status role="status">Für die Sicherheitsprüfung wird JavaScript benötigt.</p>
                         </div>
                         <div class="col-lg-5 align-self-end">
-                            <button class="btn btn-light text-start me-4 align-self-end" type="submit">Jetzt anmelden
+                            <button class="btn btn-light text-start me-4 align-self-end" type="submit" disabled><span data-newsletter-button-label>Weiter zur Sicherheitsprüfung</span>
                                 <svg><use xlink:href="{{ site.theme.link }}/images/sprite.svg#arrow-right-black"></use></svg>
                             </button>
                         </div>
