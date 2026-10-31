@@ -19,12 +19,6 @@
     Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
     {% elseif result == "subscribe-resubscribe" %}
     Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
-    {% elseif result == "subscribe-invalidname" %}
-    Der angegebene Name ist ungültig. Bitte noch einmal registrieren und dabei einen korrekten Namen eingeben.
-    {% elseif result == "subscribe-incomplete" %}
-    Bitte noch einmal registrieren und dabei sowohl Name als auch Email-Adresse angeben.
-    {% elseif result == "subscribe-notconfirmed" %}
-    Danke für die Bestellung unseres Newsletters - bitte noch das Abonnement per Email bestätigen, dann geht es bald los!
     {% elseif result == "confirm-success" %}
     Danke für die Bestätigung des Newsletter-Abonnements. Bald geht es los!
     {% elseif result == "confirm-alreadydone" %}
@@ -37,8 +31,8 @@
     Die Abmeldung vom Newsletter ist bereits erfolgt - auf Wiedersehen!
     {% elseif result == "resubscribe-success" %}
     Danke für die Wiederanmeldung zum Newsletter!
-    {% elseif result == "resubscribe-nouser" %}
-    Leider wurden Ihre/Deine Daten zwischenzeitlich gelöscht. Bitte unten auf der Seite neu anmelden!
+    {% elseif result == "nl-service-unavailable" %}
+    Der Newsletter-Service ist momentan leider nicht verfügbar. Bitte später noch einmal versuchen.
     {% else %}
     Danke für die Eingabe.
     {% endif %}
