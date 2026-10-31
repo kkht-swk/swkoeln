@@ -37,7 +37,16 @@
             <div class="col-xl-3 col-lg-4 col-sm-6">
                 <div class="player-item with-overlay">
                 {% set img = get_image(spieler.bild) %}
-                    <div class="player-item-image text-center"><img src="{{ img.src }}" style="object-fit:cover; width:250px; height:340px" alt="{{ img.alt }}"></div>
+                {% if img %}
+                    {# Preserve the displayed crop without upscaling smaller source images. #}
+                    {% set portrait_scale = min(1, img.width / 1000, img.height / 1360) %}
+                    {% set portrait_width = (1000 * portrait_scale)|round(0, 'floor') %}
+                    {% set portrait_height = (1360 * portrait_scale)|round(0, 'floor') %}
+                    {% set portrait = img.src|resize(portrait_width, portrait_height, 'center')|towebp(82) %}
+                    <div class="player-item-image text-center">
+                        <img src="{{ portrait }}" width="250" height="340" loading="lazy" decoding="async" style="object-fit:cover; width:250px; height:340px" alt="{{ img.alt }}">
+                    </div>
+                {% endif %}
                     <div class="player-item-info bg-black d-flex align-items-center justify-content-between text-white position-absolute"><span>{{ spieler.post_title }}</span>
         {% if (spieler.rueckennummer == "0") %}
                         <div class="player-item-number">&nbsp;</div>
