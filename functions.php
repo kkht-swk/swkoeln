@@ -243,6 +243,23 @@ function button_shortcode(array $atts, ?string $content = null)
 }
 add_shortcode('button', 'button_shortcode');
 
+function html_shortcode(array $atts, ?string $content = null)
+{
+    $output = html_entity_decode(
+        $content ?? '',
+        ENT_QUOTES | ENT_HTML5,
+        'UTF-8'
+    );
+    return $output;
+}
+add_shortcode('html_content', 'html_shortcode');
+
+add_filter('no_texturize_shortcodes', function ($shortcodes) {
+    $shortcodes[] = 'html_content';
+    return $shortcodes;
+});
+
+
 // Unload Gutenberg-related stylesheets - they are not needed in this template
 function remove_block_css()
 {
@@ -272,7 +289,7 @@ add_action('admin_init', function () {
 });
 
 add_action('admin_menu', function () {
-    remove_menu_page('edit.php');       
+    remove_menu_page('edit.php');
     remove_menu_page('edit-comments.php');
 });
 
@@ -328,7 +345,7 @@ function sort_alphabetically(WP_Query $query) {
     }
 
     $pt = get_query_var( 'post_type' );
-    if ( 'spieler' === $pt || 'mannschaft' === $pt || "sponsor" === $pt || "trainingsplan" === $pt ) { 
+    if ( 'spieler' === $pt || 'mannschaft' === $pt || "sponsor" === $pt || "trainingsplan" === $pt ) {
         $query->set( 'order', 'ASC' );
         $query->set( 'orderby', 'title' );
     };
@@ -336,10 +353,10 @@ function sort_alphabetically(WP_Query $query) {
 add_action( 'pre_get_posts', 'sort_alphabetically');
 
 /**
- * Remove the content editor from ALL pages 
+ * Remove the content editor from ALL pages
  */
 function remove_content_editor()
-{ 
+{
     remove_post_type_support('page', 'editor');
     remove_post_type_support('post', 'editor');
 }
